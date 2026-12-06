@@ -159,3 +159,11 @@ table.lb th { color: var(--muted); font-size: 0.8rem; text-transform: uppercase;
   .opts { grid-template-columns: 1fr; }
   .tv .prompt { font-size: 2rem; }
 }
+
+.room-item { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--card-border); }
+.room-item:last-child { border-bottom: none; }
+.room-item .code { font-family: monospace; font-weight: 700; letter-spacing: 0.08em; color: var(--accent); }
+.badge { padding: 2px 10px; border-radius: 999px; border: 1px solid var(--card-border); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+.badge.live { border-color: var(--good); color: var(--good); }
+.flex-spacer { flex: 1; }
+.paused-banner { font-size: 1.4rem; color: var(--accent); margin: 10px 0; }

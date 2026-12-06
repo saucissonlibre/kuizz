@@ -16,7 +16,9 @@ export default function Home() {
   const [user, setUser] = useState(null);
   const [name, setName] = useState("");
   const [numQ, setNumQ] = useState(10);
+  const [qTimeout, setQTimeout] = useState(20);
   const [partyCode, setPartyCode] = useState(null);
+  const [live, setLive] = useState([]);
   const [joinCode, setJoinCode] = useState("");
   const [opponent, setOpponent] = useState("");
   const [incoming, setIncoming] = useState(null);
@@ -30,7 +32,10 @@ export default function Home() {
 
   useEffect(() => {
     if (!user) return;
-    const load = () => api("/api/leaderboard").then((d) => setBoard(d.players ?? []));
+    const load = () => {
+      api("/api/leaderboard").then((d) => setBoard(d.players ?? []));
+      api("/api/rooms").then((d) => setLive(d.rooms ?? []));
+    };
     load();
     const t = setInterval(load, 5000);
     return () => clearInterval(t);
@@ -54,7 +59,7 @@ export default function Home() {
   };
 
   const createParty = async () => {
-    const d = await api("/api/party/create", { username: user, numQuestions: Number(numQ) });
+    const d = await api("/api/party/create", { username: user, numQuestions: Number(numQ), questionMs: Number(qTimeout) * 1000 });
     if (d.code) setPartyCode(d.code);
     else setNotice(d.error || "error");
   };
@@ -114,6 +119,9 @@ export default function Home() {
           <select value={numQ} onChange={(e) => setNumQ(e.target.value)}>
             {[5, 10, 15, 20, 30].map((n) => <option key={n} value={n}>{n} questions</option>)}
           </select>
+          <select value={qTimeout} onChange={(e) => setQTimeout(e.target.value)}>
+            {[10, 15, 20, 30, 45, 60].map((s) => <option key={s} value={s}>{s}s per question</option>)}
+          </select>
           <button onClick={createParty}>Create party</button>
           <input value={joinCode} onChange={(e) => setJoinCode(e.target.value.toUpperCase())} placeholder="CODE" maxLength={6} style={{ width: 110 }} />
           <button className="ghost" onClick={joinParty}>Join party</button>
@@ -124,6 +132,22 @@ export default function Home() {
             <a href={`/tv?code=${partyCode}&host=${user}`} target="_blank" rel="noreferrer"><button className="ghost">📺 Open TV screen</button></a>
           </div>
         )}
+      </div>
+
+      <h2>Live parties</h2>
+      <div className="card">
+        {live.length === 0 && <p className="tagline">No live parties right now — create one!</p>}
+        {live.map((r) => (
+          <div key={r.code} className="room-item">
+            <span className="code">{r.code}</span>
+            <span className={`badge ${r.phase === "question" || r.phase === "paused" ? "live" : ""}`}>{r.phase}</span>
+            <span>🎁 {r.host}</span>
+            <span>👥 {r.players}</span>
+            {r.phase !== "lobby" && <span className="tagline">Q{Math.max(1, r.qIndex + 1)}/{r.numQuestions}</span>}
+            <span className="flex-spacer" />
+            <button className="ghost" onClick={() => (window.location.href = `/play?code=${r.code}`)}>Join</button>
+          </div>
+        ))}
       </div>
 
       <h2>Duel mode — challenge a friend</h2>

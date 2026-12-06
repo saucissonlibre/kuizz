@@ -103,16 +103,17 @@ export default function PlayerPad() {
 
       {state.phase === "lobby" && state.mode === "duel" && <p>⚔️ Duel starting…</p>}
 
-      {(state.phase === "question" || state.phase === "reveal") && q && (
+      {(state.phase === "question" || state.phase === "reveal" || state.phase === "paused") && q && (
         <div className="card question-wrap">
           <div className="owner-tag">{q.owner ? `${q.owner}'s question` : q.theme} · {state.qIndex + 1}/{state.numQuestions}</div>
           <QuestionVisual type={q.type} visual={q.visual} />
           <div className="prompt">{q.prompt}</div>
-          <TimerBar deadline={q.deadline} total={q.total} />
+          <TimerBar deadline={q.deadline} total={q.total} paused={state.paused} />
+          {state.paused && <p className="notice">⏸ Paused by the host…</p>}
           <div className="opts">
             {q.options.map((opt, i) => {
               let cls = `opt opt-${i % 4}`;
-              if (state.phase === "reveal") {
+              if (q.answer !== undefined) {
                 if (i === q.answer) cls += " correct";
                 else if (myAnswered) cls += " dim";
               }

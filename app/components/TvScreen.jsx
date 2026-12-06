@@ -46,7 +46,7 @@ export default function TvScreen() {
         </div>
       )}
 
-      {(state.phase === "question" || state.phase === "reveal") && state.question && (
+      {(state.phase === "question" || state.phase === "reveal" || state.phase === "paused") && state.question && (
         <div className="question-wrap">
           <div className="owner-tag">
             Question {state.qIndex + 1}/{state.numQuestions}
@@ -54,22 +54,36 @@ export default function TvScreen() {
           </div>
           <QuestionVisual type={state.question.type} visual={state.question.visual} />
           <div className="prompt">{state.question.prompt}</div>
-          <TimerBar deadline={state.question.deadline} total={state.question.total} />
+          <TimerBar deadline={state.question.deadline} total={state.question.total} paused={state.paused} />
           <div className="opts">
             {state.question.options.map((opt, i) => {
               let cls = `opt opt-${i % 4}`;
-              if (state.phase === "reveal") {
+              if (state.question.answer !== undefined) {
                 if (i === state.question.answer) cls += " correct";
                 else cls += " dim";
               }
               return <div key={i} className={cls}>{opt}</div>;
             })}
           </div>
+          {state.paused && <div className="paused-banner">⏸ Paused</div>}
           <p className="tagline">{state.question.answered.length}/{state.players.length} answered</p>
-          {state.phase === "reveal" && state.host === host && (
-            <button onClick={() => api("/api/party/next", { code: state.code, username: host })} style={{ fontSize: "1.3rem", padding: "16px 28px" }}>
-              Next ▶
-            </button>
+          {state.host === host && (
+            <div className="row" style={{ justifyContent: "center", marginTop: 12 }}>
+              {state.paused ? (
+                <button onClick={() => api("/api/party/resume", { code: state.code, username: host })} style={{ fontSize: "1.3rem", padding: "16px 28px" }}>
+                  ▶ Resume
+                </button>
+              ) : (
+                <button className="ghost" onClick={() => api("/api/party/pause", { code: state.code, username: host })} style={{ fontSize: "1.1rem", padding: "12px 22px" }}>
+                  ⏸ Pause
+                </button>
+              )}
+              {state.phase === "reveal" && (
+                <button onClick={() => api("/api/party/next", { code: state.code, username: host })} style={{ fontSize: "1.3rem", padding: "16px 28px" }}>
+                  Next ▶
+                </button>
+              )}
+            </div>
           )}
         </div>
       )}

@@ -71,9 +71,12 @@ try {
   const themes = await api("/api/themes");
   check("themes endpoint", Array.isArray(themes.themes) && themes.themes.length >= 8);
 
-  const created = await api("/api/party/create", { username: "alice", numQuestions: 6 });
+  const created = await api("/api/party/create", { username: "alice", numQuestions: 6, questionMs: 6000 });
   check("party created", Boolean(created.code));
   const code = created.code;
+
+  const roomsList = await api("/api/rooms");
+  check("rooms list", Array.isArray(roomsList.rooms) && roomsList.rooms.some((r) => r.code === code && r.questionMs === 6000));
 
   check("bob joins", Boolean((await api("/api/party/join", { code, username: "bob" })).code));
   check("carol joins", Boolean((await api("/api/party/join", { code, username: "carol" })).code));
@@ -86,6 +89,14 @@ try {
 
   let s = await waitPhase(code, "question");
   check("question phase with sanitized payload", s.question && s.question.answer === undefined && s.question.options.length >= 2);
+
+  check("non-host cannot pause", !(await api("/api/party/pause", { code, username: "bob" })).ok);
+  check("host pauses", (await api("/api/party/pause", { code, username: "alice" })).ok);
+  s = await state(code);
+  check("paused state", s.phase === "paused" && s.paused === true && s.question && s.question.answer === undefined);
+  check("host resumes", (await api("/api/party/resume", { code, username: "alice" })).ok);
+  s = await waitPhase(code, "question");
+  check("resumed question", s.phase === "question");
 
   for (let i = 0; i < 6; i++) {
     s = await waitPhase(code, "question");
