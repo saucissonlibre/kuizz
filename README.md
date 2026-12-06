@@ -40,3 +40,11 @@ Open `/` on the TV for the shared screen (`/tv?code=CODE&host=NAME`), and `/play
 npm run build
 npm test           # end-to-end smoke test on loopback (spawns next start)
 ```
+
+## Deploy on Railway
+
+1. Push this repo to GitHub and create a new Railway project from it — `railway.json` sets the build (`npm run build`) and start (`npm start`) commands, with `/api/leaderboard` as healthcheck.
+2. Optional but recommended: add the **Postgres** plugin. Railway injects `DATABASE_URL` automatically and the app switches the Elo/leaderboard store to Postgres (see `.env.example`); without it, players are kept in `data/players.json`, so mount a **volume** on `/app/data` to keep them across restarts.
+3. Open the generated `*.railway.app` URL on the TV (`/tv?code=...`) and on phones (`/play?code=...`).
+
+Note: the game server keeps rooms in memory, so run a **single replica**.

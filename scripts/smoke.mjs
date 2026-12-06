@@ -93,9 +93,6 @@ try {
     await api("/api/answer", { code, username: "bob", answer: 1 });
     await api("/api/answer", { code, username: "carol", answer: 2 });
     s = await waitPhase(code, "reveal");
-    if (!(Number.isInteger(s.question?.answer) && !!s.results)) {
-      console.log("debug q" + (i + 1), JSON.stringify({ phase: s.phase, qIndex: s.qIndex, hasQ: !!s.question, ans: s.question?.answer, res: !!s.results }));
-    }
     check(`q${i + 1} reveal has answer + results`, Number.isInteger(s.question?.answer) && !!s.results);
     if (i < 5) await api("/api/party/next", { code, username: "alice" });
   }
