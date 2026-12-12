@@ -100,7 +100,7 @@ export default function PlayerPad() {
       {(state.phase === "question" || state.phase === "reveal" || state.phase === "paused") && q && (
         <div className="card question-wrap">
           <div className="owner-tag">{q.owner ? `${q.owner}'s question` : q.theme} · {state.qIndex + 1}/{state.numQuestions}</div>
-          <QuestionVisual type={q.type} visual={q.visual} />
+          <QuestionVisual type={q.type} visual={q.visual} silent />
           <div className="prompt">{q.prompt}</div>
           <TimerBar deadline={q.deadline} total={q.total} paused={state.paused} />
           {state.paused && <p className="notice">⏸ Paused by the host…</p>}

@@ -5,6 +5,9 @@ Multiplayer trivia game to play with friends, built with Next.js (App Router, ze
 - **Party mode** — a host creates a quiz (number of questions + per-question timeout), everyone joins with a room code on their phone, the big screen goes on the TV, and each player picks their own theme (or random). Questions are served turn by turn from each player's theme. The host can **pause/resume** the game at any time.
 - **Live parties** — the home page lists every ongoing party (code, host, players, progress) with a one-tap join.
 - **Duel mode** — challenge a specific player by username (no matchmaking). 1v1, timed questions, Elo rating updates after every duel.
+- **Blindtest** — `audio` questions play a 30-second Deezer preview on the TV screen; the phones only show the
+  prompt and options, so nobody can read the track title. Music themes ask for the artist, movie themes for the film
+  behind the score. The host can pause, which pauses the clip too.
 - **Leaderboard** — global Elo rankings.
 - **Room lifecycle** — ended rooms are cleaned up automatically, and stale lobbies/paused rooms are swept after 2h of inactivity.
 - **Question gallery** (`/gallery`) — every question in the bank, grouped by type and filtered by theme, rendered with the
@@ -18,10 +21,13 @@ Multiplayer trivia game to play with friends, built with Next.js (App Router, ze
 ```
 questions/bank.json        # data-only question bank — easy to regenerate/extend
 lib/auth.js                # accounts: scrypt password hashes + signed-in session helpers
-lib/questions/types.js     # question TYPE registry (text, truefalse, flag, emoji, map)
+lib/questions/types.js     # question TYPE registry (text, truefalse, flag, emoji, map, audio)
 lib/questions/loader.js    # validates bank.json against the type registry
 lib/questions/countries.js # generated silhouette paths (Natural Earth 50m)
 scripts/build-country-paths.mjs # regenerates them — npm run countries
+lib/questions/clips.js     # generated Deezer track catalogue for `audio` questions — npm run clips
+scripts/build-audio-clips.mjs # resolves/validates them against the Deezer API
+app/api/clip/[id]/route.js # turns a track id into a fresh preview stream, cached until the signed URL expires
 lib/game/engine.js         # generic quiz flow: phases, timers, scoring, public state
 lib/game/modes/            # MODE plugins (party.js, duel.js) registered in modes/index.js
 lib/game/bus.js            # pub/sub interface (in-memory; swap for Redis later)
@@ -31,7 +37,7 @@ lib/store/players.js       # player/Elo store + password hashes (SQLite or Postg
 lib/store/sessions.js      # session tokens (hashed) for the sign-in cookie
 app/api/*/route.js         # REST + SSE endpoints, dispatching to game modes
 app/api/questions/route.js # full answer key for /gallery — signed-in accounts only
-app/components/question/   # client visual registry: one component per question type
+app/components/question/   # client visual registry: one component per question type (AudioVisual plays the clip)
 app/components/Gallery.jsx # /gallery: all questions, grouped by type, click to reveal
 ```
 
@@ -45,6 +51,27 @@ question. Each country is squeezed by its mean latitude and normalised into its 
 islands near the mainland, then simplified with Douglas–Peucker (`KUIZZ_MAP_TOLERANCE`, default `0.25`;
 `KUIZZ_MAP_SOURCE` picks another resolution, e.g. `countries-110m.json`). A `map` question whose `visual` has no
 silhouette fails the loader at startup, so re-run the script after adding one.
+
+## Blindtest clips
+
+`audio` questions store a Deezer track id in `visual` and a human-readable credit in `source`:
+
+```json
+{ "theme": "movies", "type": "audio", "prompt": "Which film is this music from?", "visual": "6524423",
+  "source": "Inception (2010) — Time, Hans Zimmer",
+  "options": ["Interstellar", "The Dark Knight", "Inception", "Blade Runner 2049"], "answer": 2 }
+```
+
+Deezer preview URLs are signed and expire, so the bank never stores a URL: the TV plays `/api/clip/<id>`, which asks
+the Deezer API for a fresh 30-second preview and caches it until shortly before it expires. Only track ids listed in
+`lib/questions/clips.js` are served, so the route is not an open proxy. Playback needs outbound HTTPS to
+`api.deezer.com` and the Deezer CDN at runtime, but no API key — Deezer previews are free and keyless.
+
+`npm run clips` regenerates `lib/questions/clips.js` from every `audio` question in the bank and fails loudly when a
+track id is unknown, has no preview stream, or when the `answer` option does not appear in the `source` credit — that
+last check is what keeps a blindtest answer from drifting away from the actual clip. `--force` writes anyway.
+
+Audio questions credit the artist/label on screen at reveal; the previews still belong to their rights holders.
 
 ## Run
 

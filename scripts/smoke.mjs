@@ -121,6 +121,9 @@ try {
   check("every question type has at least one question", catalogue.types.every((t) => t.count > 0));
   check("catalogue carries answers for the gallery", catalogue.questions.every((q) => Number.isInteger(q.answer) && q.options.length >= 2));
   check("catalogue carries themes and visuals", Array.isArray(catalogue.themes) && catalogue.questions.some((q) => q.type === "map" && q.visual));
+  check("catalogue carries blindtest clips", catalogue.questions.some((q) => q.type === "audio" && q.visual && q.source));
+  check("unknown clip rejected", (await fetch(base + "/api/clip/999999999999")).status === 404);
+  check("non-numeric clip id rejected", (await fetch(base + "/api/clip/nope")).status === 404);
 
   const themes = await api("/api/themes");
   check("themes endpoint", Array.isArray(themes.themes) && themes.themes.length >= 8);
@@ -142,7 +145,7 @@ try {
   check("host starts", (await api("/api/party/start", { code }, "alice")).ok);
 
   let s = await waitPhase(code, "question");
-  check("question phase with sanitized payload", s.question && s.question.answer === undefined && s.question.options.length >= 2);
+  check("question phase with sanitized payload", s.question && s.question.answer === undefined && s.question.source === undefined && s.question.options.length >= 2);
 
   check("non-host cannot pause", !(await api("/api/party/pause", { code }, "bob")).ok);
   check("host pauses", (await api("/api/party/pause", { code }, "alice")).ok);

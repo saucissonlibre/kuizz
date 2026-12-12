@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "test": "node scripts/smoke.mjs",
-    "countries": "node scripts/build-country-paths.mjs"
+    "countries": "node scripts/build-country-paths.mjs",
+    "clips": "node scripts/build-audio-clips.mjs"
   },
   "dependencies": {
     "next": "^16.5.1",

@@ -30,6 +30,7 @@ function QuestionCard({ q, themeName, picked, revealed, onPick }) {
           );
         })}
       </div>
+      {revealed && q.source && <p className="notice">🎵 {q.source}</p>}
       {revealed && (
         <p className="notice">
           {picked === undefined ? "Answer" : picked === q.answer ? "✅ Correct" : "❌ Wrong"} — <b>{q.options[q.answer]}</b>

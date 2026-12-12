@@ -66,7 +66,12 @@ export default function TvScreen() {
             Question {state.qIndex + 1}/{state.numQuestions}
             {state.question.owner ? ` · ${state.question.owner}'s pick (${state.question.theme})` : ` · ${state.question.theme}`}
           </div>
-          <QuestionVisual type={state.question.type} visual={state.question.visual} />
+          <QuestionVisual
+            type={state.question.type}
+            visual={state.question.visual}
+            autoplay
+            stop={state.phase === "reveal" || state.paused}
+          />
           <div className="prompt">{state.question.prompt}</div>
           <TimerBar deadline={state.question.deadline} total={state.question.total} paused={state.paused} />
           <div className="opts">
@@ -79,6 +84,9 @@ export default function TvScreen() {
               return <div key={i} className={cls}>{opt}</div>;
             })}
           </div>
+          {state.phase === "reveal" && state.question.source && (
+            <p className="notice">🎵 {state.question.source}</p>
+          )}
           {state.paused && <div className="paused-banner">⏸ Paused</div>}
           <p className="tagline">{state.question.answered.length}/{state.players.length} answered</p>
           {isHost && (
