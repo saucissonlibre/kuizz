@@ -2,13 +2,12 @@
 
 import { useEffect, useRef, useState } from "react";
 
-export function useEvents({ username, code, onEvent }) {
+export function useEvents({ code, onEvent, enabled = true }) {
   const cb = useRef(onEvent);
   cb.current = onEvent;
   useEffect(() => {
-    if (!username && !code) return;
+    if (!enabled) return;
     const params = new URLSearchParams();
-    if (username) params.set("username", username);
     if (code) params.set("code", code);
     const es = new EventSource(`/api/events?${params}`);
     es.onmessage = (m) => {
@@ -19,10 +18,10 @@ export function useEvents({ username, code, onEvent }) {
       }
     };
     return () => es.close();
-  }, [username, code]);
+  }, [code, enabled]);
 }
 
-export function useRoomState(code, username) {
+export function useRoomState(code) {
   const [state, setState] = useState(null);
   useEffect(() => {
     if (!code) return;
@@ -38,8 +37,8 @@ export function useRoomState(code, username) {
     };
   }, [code]);
   useEvents({
-    username,
     code,
+    enabled: Boolean(code),
     onEvent: (ev) => {
       if (ev.type === "state") setState(ev.state);
     },

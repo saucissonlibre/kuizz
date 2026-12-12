@@ -1,12 +1,13 @@
 import { bus, userKey, roomKey } from "../../../lib/game/bus.js";
 import { roomState } from "../../../lib/game/index.js";
+import { currentName } from "../../../lib/auth.js";
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
 
 export async function GET(req) {
   const { searchParams } = new URL(req.url);
-  const username = searchParams.get("username") || "";
   const code = (searchParams.get("code") || "").toUpperCase();
+  const username = await currentName();
 
   const stream = new ReadableStream({
     start(controller) {
