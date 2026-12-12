@@ -183,8 +183,11 @@ try {
 
   s = await waitPhase(dcode, "question");
   check("duel queue alternates owners with picked themes", s.question.owner === "alice" && s.question.theme === "history");
+  await api("/api/answer", { code: dcode, answer: 0 }, "alice");
+  s = await waitPhase(dcode, "reveal");
+  check("a duelist who did not answer is marked unanswered, not wrong", s.results?.bob?.answered === false && s.results?.bob?.correct === false);
 
-  for (let i = 0; i < 10; i++) {
+  for (let i = 1; i < 10; i++) {
     await waitPhase(dcode, "question");
     await api("/api/answer", { code: dcode, answer: 0 }, "alice");
     await api("/api/answer", { code: dcode, answer: 0 }, "bob");

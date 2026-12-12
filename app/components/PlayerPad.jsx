@@ -141,7 +141,11 @@ export default function PlayerPad() {
           {state.phase === "question" && myAnswered && <p className="notice">Answer locked in ✅</p>}
           {state.phase === "reveal" && state.results && (
             <p className="notice">
-              {state.results[user]?.correct ? `Correct! +${state.results[user].gained}` : "Wrong 😅"}
+              {state.results[user]?.correct
+                ? `Correct! +${state.results[user].gained}`
+                : state.results[user]?.answered
+                  ? "Wrong 😅"
+                  : "No answer ⏱️"}
             </p>
           )}
         </div>
