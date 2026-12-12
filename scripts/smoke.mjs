@@ -1,5 +1,5 @@
 import { spawn } from "node:child_process";
-import { rmSync } from "node:fs";
+import { existsSync, rmSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -53,12 +53,25 @@ async function waitPhase(code, phase, timeout = 20000) {
   throw new Error(`timeout waiting for phase ${phase} in ${code}`);
 }
 
-const child = spawn(path.join(root, "node_modules/.bin/next"), ["start", "-p", String(PORT)], {
-  cwd: root,
-  env: { ...process.env, KUIZZ_FAST: "1", PORT: String(PORT), KUIZZ_DATA_DIR: DATA_DIR },
-  stdio: ["ignore", "pipe", "pipe"],
-});
-child.stderr.on("data", (d) => process.stderr.write(d));
+let child = null;
+
+function startServer() {
+  child = spawn(path.join(root, "node_modules/.bin/next"), ["start", "-p", String(PORT)], {
+    cwd: root,
+    env: { ...process.env, KUIZZ_FAST: "1", PORT: String(PORT), KUIZZ_DATA_DIR: DATA_DIR },
+    stdio: ["ignore", "pipe", "pipe"],
+  });
+  child.stderr.on("data", (d) => process.stderr.write(d));
+  return child;
+}
+
+function stopServer() {
+  return new Promise((resolve) => {
+    if (!child) return resolve();
+    child.once("exit", () => resolve());
+    child.kill("SIGTERM");
+  });
+}
 
 async function waitUp() {
   const t0 = Date.now();
@@ -75,6 +88,7 @@ async function waitUp() {
 }
 
 try {
+  startServer();
   await waitUp();
   console.log("server up");
 
@@ -176,12 +190,24 @@ try {
   await api("/api/auth/logout", {}, "dave");
   check("logout drops the session", Boolean((await api("/api/me", null, "dave")).error));
 
+  check("store is a sqlite file", existsSync(path.join(root, DATA_DIR, "kuizz.db")));
+  const before = (await api("/api/leaderboard")).players.find((p) => p.name === "alice");
+
+  await stopServer();
+  startServer();
+  await waitUp();
+
+  const after = (await api("/api/leaderboard")).players.find((p) => p.name === "alice");
+  check("accounts and elo survive a restart", before && after && after.elo === before.elo && after.wins === before.wins && after.draws === before.draws);
+  check("sessions survive a restart", (await api("/api/me", null, "alice")).player?.name === "alice");
+  check("logged out sessions stay gone after a restart", Boolean((await api("/api/me", null, "dave")).error));
+
   console.log(failures ? `\n${failures} failure(s)` : "\nall good");
 } catch (e) {
   failures += 1;
   console.error("ERROR", e.message);
 } finally {
-  child.kill("SIGTERM");
+  child?.kill("SIGTERM");
 }
 
 process.exit(failures ? 1 : 0);

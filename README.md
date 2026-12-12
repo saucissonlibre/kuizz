@@ -24,10 +24,11 @@ lib/game/engine.js         # generic quiz flow: phases, timers, scoring, public 
 lib/game/modes/            # MODE plugins (party.js, duel.js) registered in modes/index.js
 lib/game/bus.js            # pub/sub interface (in-memory; swap for Redis later)
 lib/game/rooms.js          # in-memory room registry
-lib/store/players.js       # player/Elo store + password hashes (JSON file or Postgres)
+lib/store/sqlite.js        # opens data/kuizz.db, creates the tables, imports legacy players.json
+lib/store/players.js       # player/Elo store + password hashes (SQLite or Postgres)
 lib/store/sessions.js      # session tokens (hashed) for the sign-in cookie
 app/api/*/route.js         # REST + SSE endpoints, dispatching to game modes
-app/api/questions/route.js # full answer key for /gallery — password-gated when set
+app/api/questions/route.js # full answer key for /gallery — signed-in accounts only
 app/components/question/   # client visual registry: one component per question type
 app/components/Gallery.jsx # /gallery: all questions, grouped by type, click to reveal
 ```
@@ -55,8 +56,17 @@ per-account salt; session tokens are stored hashed, so nothing readable is kept 
 Host controls (start, pause, next) live on the TV screen and work when that browser is signed in as the host — the usual
 "create a party, open the TV link" flow shares the same browser session.
 
-Names that exist in `players.json` / Postgres from before accounts existed have no password yet: the first sign-up for
-such a name claims it and sets the password.
+Names that exist in the store from before accounts existed have no password yet: the first sign-up for such a name
+claims it and sets the password.
+
+## Storage
+
+Accounts, sessions and Elo live in a single SQLite database at `data/kuizz.db` (WAL mode), opened through Node's
+built-in `node:sqlite` — no extra dependency, and Node 22.13 or newer is required. `KUIZZ_DATA_DIR` moves the folder
+(used by the smoke test). On first open, a legacy `data/players.json` is imported and renamed to `players.json.migrated`.
+
+Set `DATABASE_URL` and both stores switch to Postgres instead (`players` and `sessions` tables, created on boot), which
+is the option that allows more than one replica.
 
 ## Test
 
@@ -65,13 +75,14 @@ npm run build
 npm test           # end-to-end smoke test on loopback (spawns next start)
 ```
 
-The smoke test covers the account flow (sign-up, wrong password, duplicate username, sign-out), the gallery catalogue
-being closed to anonymous requests, and the full party + duel flows using per-player session cookies.
+The smoke test runs on its own SQLite file (`KUIZZ_DATA_DIR=data/test`) and covers the account flow (sign-up, wrong
+password, duplicate username, sign-out), the gallery catalogue being closed to anonymous requests, the full party + duel
+flows using per-player session cookies, and a server restart to prove accounts, Elo and sessions survive it.
 
 ## Deploy on Railway
 
 1. Push this repo to GitHub and create a new Railway project from it — `railway.json` sets the build (`npm run build`) and start (`npm start`) commands, with `/api/leaderboard` as healthcheck.
-2. Optional but recommended: add the **Postgres** plugin. Railway injects `DATABASE_URL` automatically and the app switches the Elo/leaderboard store to Postgres (see `.env.example`); without it, players are kept in `data/players.json`, so mount a **volume** on `/app/data` to keep them across restarts.
+2. Mount a **volume** at `/app/data` so the SQLite database survives deploys and restarts — without it every deploy wipes accounts, sessions and Elo. Alternatively add the **Postgres** plugin and let Railway inject `DATABASE_URL`; the stores then use Postgres and no volume is needed (see `.env.example`).
 3. Open the generated `*.railway.app` URL on the TV (`/tv?code=...`) and on phones (`/play?code=...`).
 
 Note: the game server keeps rooms in memory, so run a **single replica**.
