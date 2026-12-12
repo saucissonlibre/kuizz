@@ -40,6 +40,7 @@ Adding a game mode: create `lib/game/modes/<mode>.js` and register it in `lib/ga
 ## Run
 
 ```bash
+mise install       # or: proto install — Node 26 is pinned in .mise.toml / .prototools / .node-version
 npm install
 npm run dev        # http://localhost:3000
 ```
@@ -62,7 +63,7 @@ claims it and sets the password.
 ## Storage
 
 Accounts, sessions and Elo live in a single SQLite database at `data/kuizz.db` (WAL mode), opened through Node's
-built-in `node:sqlite` — no extra dependency, and Node 22.13 or newer is required. `KUIZZ_DATA_DIR` moves the folder
+built-in `node:sqlite` — no extra dependency, Node 26 on the pinned toolchain. `KUIZZ_DATA_DIR` moves the folder
 (used by the smoke test). On first open, a legacy `data/players.json` is imported and renamed to `players.json.migrated`.
 
 Set `DATABASE_URL` and both stores switch to Postgres instead (`players` and `sessions` tables, created on boot), which
