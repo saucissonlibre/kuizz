@@ -1,10 +1,13 @@
 import { spawn } from "node:child_process";
+import { existsSync, rmSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const PORT = 4123;
 const base = `http://127.0.0.1:${PORT}`;
+const DATA_DIR = "data/test";
+rmSync(path.join(root, DATA_DIR), { recursive: true, force: true });
 
 let failures = 0;
 function check(label, cond) {
@@ -15,12 +18,24 @@ function check(label, cond) {
   }
 }
 
-async function api(p, data) {
+const sessions = new Map();
+
+async function api(p, data, as = null) {
+  const headers = { "Content-Type": "application/json" };
+  const cookie = as ? sessions.get(as) : "";
+  if (cookie) headers.Cookie = cookie;
   const r = await fetch(base + p, {
     method: data ? "POST" : "GET",
-    headers: { "Content-Type": "application/json" },
+    headers,
     body: data ? JSON.stringify(data) : undefined,
   });
+  if (as) {
+    for (const raw of r.headers.getSetCookie?.() ?? []) {
+      const [pair] = raw.split(";");
+      const [name, ...rest] = pair.split("=");
+      if (name.trim() === "kuizz_session") sessions.set(as, pair.trim());
+    }
+  }
   return r.json();
 }
 
@@ -38,12 +53,25 @@ async function waitPhase(code, phase, timeout = 20000) {
   throw new Error(`timeout waiting for phase ${phase} in ${code}`);
 }
 
-const child = spawn(path.join(root, "node_modules/.bin/next"), ["start", "-p", String(PORT)], {
-  cwd: root,
-  env: { ...process.env, KUIZZ_FAST: "1", PORT: String(PORT) },
-  stdio: ["ignore", "pipe", "pipe"],
-});
-child.stderr.on("data", (d) => process.stderr.write(d));
+let child = null;
+
+function startServer() {
+  child = spawn(path.join(root, "node_modules/.bin/next"), ["start", "-p", String(PORT)], {
+    cwd: root,
+    env: { ...process.env, KUIZZ_FAST: "1", PORT: String(PORT), KUIZZ_DATA_DIR: DATA_DIR },
+    stdio: ["ignore", "pipe", "pipe"],
+  });
+  child.stderr.on("data", (d) => process.stderr.write(d));
+  return child;
+}
+
+function stopServer() {
+  return new Promise((resolve) => {
+    if (!child) return resolve();
+    child.once("exit", () => resolve());
+    child.kill("SIGTERM");
+  });
+}
 
 async function waitUp() {
   const t0 = Date.now();
@@ -60,66 +88,92 @@ async function waitUp() {
 }
 
 try {
+  startServer();
   await waitUp();
   console.log("server up");
 
-  for (const n of ["alice", "bob", "carol"]) {
-    const d = await api("/api/register", { username: n });
-    check(`register ${n}`, d.player?.name === n && d.player.elo === 1200);
+  check("me needs a session", Boolean((await api("/api/me")).error));
+  check("signup needs a username", Boolean((await api("/api/auth/signup", { password: "alice-pass" })).error));
+  check("signup rejects a short password", Boolean((await api("/api/auth/signup", { username: "alice", password: "abc" })).error));
+
+  const alice = await api("/api/auth/signup", { username: "alice", password: "alice-pass" }, "alice");
+  check("alice creates an account", alice.player?.name === "alice" && alice.player.elo === 1200);
+  check("player payload hides credentials", alice.player && !("hash" in alice.player) && !("salt" in alice.player));
+  check("duplicate username rejected", Boolean((await api("/api/auth/signup", { username: "alice", password: "another" }, "try1")).error));
+  check("login with wrong password rejected", Boolean((await api("/api/auth/login", { username: "alice", password: "nope" }, "try2")).error));
+  check("login with the right password works", (await api("/api/auth/login", { username: "alice", password: "alice-pass" }, "alice2")).player?.name === "alice");
+  check("me returns the signed-in player", (await api("/api/me", null, "alice")).player?.name === "alice");
+  check("gameplay needs a session", Boolean((await api("/api/party/create", { numQuestions: 3 })).error));
+
+  for (const n of ["bob", "carol"]) {
+    const d = await api("/api/auth/signup", { username: n, password: `${n}-pass` }, n);
+    check(`${n} creates an account`, d.player?.name === n);
   }
+  check("a password only opens its own account", Boolean((await api("/api/auth/login", { username: "bob", password: "alice-pass" }, "try3")).error));
+
+  const galleryPage = await fetch(base + "/gallery");
+  check("gallery page served", galleryPage.status === 200);
+  check("question catalogue needs an account", (await fetch(base + "/api/questions")).status === 401);
+
+  const catalogue = await api("/api/questions", null, "alice");
+  check("question catalogue unlocked for a player", Array.isArray(catalogue.questions));
+  check("catalogue exposes every registered type", catalogue.types?.length >= 5 && catalogue.questions.every((q) => catalogue.types.some((t) => t.id === q.type)));
+  check("every question type has at least one question", catalogue.types.every((t) => t.count > 0));
+  check("catalogue carries answers for the gallery", catalogue.questions.every((q) => Number.isInteger(q.answer) && q.options.length >= 2));
+  check("catalogue carries themes and visuals", Array.isArray(catalogue.themes) && catalogue.questions.some((q) => q.type === "map" && q.visual));
 
   const themes = await api("/api/themes");
   check("themes endpoint", Array.isArray(themes.themes) && themes.themes.length >= 8);
 
-  const created = await api("/api/party/create", { username: "alice", numQuestions: 6, questionMs: 6000 });
+  const created = await api("/api/party/create", { numQuestions: 6, questionMs: 6000 }, "alice");
   check("party created", Boolean(created.code));
   const code = created.code;
 
   const roomsList = await api("/api/rooms");
   check("rooms list", Array.isArray(roomsList.rooms) && roomsList.rooms.some((r) => r.code === code && r.questionMs === 6000));
 
-  check("bob joins", Boolean((await api("/api/party/join", { code, username: "bob" })).code));
-  check("carol joins", Boolean((await api("/api/party/join", { code, username: "carol" })).code));
-  check("pick geography", (await api("/api/party/pick-theme", { code, username: "alice", theme: "geography" })).ok);
-  check("pick random", (await api("/api/party/pick-theme", { code, username: "bob", theme: "random" })).ok);
-  check("bad theme rejected", !(await api("/api/party/pick-theme", { code, username: "carol", theme: "nope" })).ok);
+  check("bob joins", Boolean((await api("/api/party/join", { code }, "bob")).code));
+  check("carol joins", Boolean((await api("/api/party/join", { code }, "carol")).code));
+  check("pick geography", (await api("/api/party/pick-theme", { code, theme: "geography" }, "alice")).ok);
+  check("pick random", (await api("/api/party/pick-theme", { code, theme: "random" }, "bob")).ok);
+  check("bad theme rejected", !(await api("/api/party/pick-theme", { code, theme: "nope" }, "carol")).ok);
 
-  check("non-host cannot start", !(await api("/api/party/start", { code, username: "bob" })).ok);
-  check("host starts", (await api("/api/party/start", { code, username: "alice" })).ok);
+  check("non-host cannot start", !(await api("/api/party/start", { code }, "bob")).ok);
+  check("host starts", (await api("/api/party/start", { code }, "alice")).ok);
 
   let s = await waitPhase(code, "question");
   check("question phase with sanitized payload", s.question && s.question.answer === undefined && s.question.options.length >= 2);
 
-  check("non-host cannot pause", !(await api("/api/party/pause", { code, username: "bob" })).ok);
-  check("host pauses", (await api("/api/party/pause", { code, username: "alice" })).ok);
+  check("non-host cannot pause", !(await api("/api/party/pause", { code }, "bob")).ok);
+  check("host pauses", (await api("/api/party/pause", { code }, "alice")).ok);
   s = await state(code);
   check("paused state", s.phase === "paused" && s.paused === true && s.question && s.question.answer === undefined);
-  check("host resumes", (await api("/api/party/resume", { code, username: "alice" })).ok);
+  check("host resumes", (await api("/api/party/resume", { code }, "alice")).ok);
   s = await waitPhase(code, "question");
   check("resumed question", s.phase === "question");
 
   for (let i = 0; i < 6; i++) {
     s = await waitPhase(code, "question");
-    await api("/api/answer", { code, username: "alice", answer: 0 });
-    await api("/api/answer", { code, username: "bob", answer: 1 });
-    await api("/api/answer", { code, username: "carol", answer: 2 });
+    await api("/api/answer", { code, answer: 0 }, "alice");
+    await api("/api/answer", { code, answer: 1 }, "bob");
+    await api("/api/answer", { code, answer: 2 }, "carol");
     s = await waitPhase(code, "reveal");
     check(`q${i + 1} reveal has answer + results`, Number.isInteger(s.question?.answer) && !!s.results);
-    if (i < 5) await api("/api/party/next", { code, username: "alice" });
+    if (i < 5) await api("/api/party/next", { code }, "alice");
   }
 
   s = await waitPhase(code, "ended");
   check("party ended with ranking", Array.isArray(s.final?.ranking) && s.final.ranking.length === 3 && Boolean(s.final.winner));
 
-  await api("/api/duel/challenge", { from: "alice", to: "bob" });
-  const resp = await api("/api/duel/respond", { from: "alice", to: "bob", accept: true });
+  await api("/api/duel/challenge", { to: "bob" }, "alice");
+  const resp = await api("/api/duel/respond", { from: "alice", accept: true }, "bob");
   check("duel accepted with code", Boolean(resp.code));
   const dcode = resp.code;
 
   for (let i = 0; i < 10; i++) {
     await waitPhase(dcode, "question");
-    await api("/api/answer", { code: dcode, username: "alice", answer: 0 });
-    await api("/api/answer", { code: dcode, username: "bob", answer: 0 });
+    await api("/api/answer", { code: dcode, answer: 0 }, "alice");
+    await api("/api/answer", { code: dcode, answer: 0 }, "bob");
     await waitPhase(dcode, "reveal");
   }
 
@@ -127,16 +181,33 @@ try {
   check("duel ended with elo", !!s.final?.elo?.a && !!s.final?.elo?.b && Number.isInteger(s.final.elo.a.elo));
 
   const lb = await api("/api/leaderboard");
-  const alice = lb.players.find((p) => p.name === "alice");
-  const bob = lb.players.find((p) => p.name === "bob");
-  check("elo persisted (alice+bob != 2x1200 or draw)", alice && bob && (alice.wins + alice.losses + alice.draws + bob.wins + bob.losses + bob.draws > 0));
+  const aliceRow = lb.players.find((p) => p.name === "alice");
+  const bobRow = lb.players.find((p) => p.name === "bob");
+  check("elo persisted (alice+bob != 2x1200 or draw)", aliceRow && bobRow && (aliceRow.wins + aliceRow.losses + aliceRow.draws + bobRow.wins + bobRow.losses + bobRow.draws > 0));
+
+  await api("/api/auth/signup", { username: "dave", password: "dave-pass" }, "dave");
+  check("dave is signed in", (await api("/api/me", null, "dave")).player?.name === "dave");
+  await api("/api/auth/logout", {}, "dave");
+  check("logout drops the session", Boolean((await api("/api/me", null, "dave")).error));
+
+  check("store is a sqlite file", existsSync(path.join(root, DATA_DIR, "kuizz.db")));
+  const before = (await api("/api/leaderboard")).players.find((p) => p.name === "alice");
+
+  await stopServer();
+  startServer();
+  await waitUp();
+
+  const after = (await api("/api/leaderboard")).players.find((p) => p.name === "alice");
+  check("accounts and elo survive a restart", before && after && after.elo === before.elo && after.wins === before.wins && after.draws === before.draws);
+  check("sessions survive a restart", (await api("/api/me", null, "alice")).player?.name === "alice");
+  check("logged out sessions stay gone after a restart", Boolean((await api("/api/me", null, "dave")).error));
 
   console.log(failures ? `\n${failures} failure(s)` : "\nall good");
 } catch (e) {
   failures += 1;
   console.error("ERROR", e.message);
 } finally {
-  child.kill("SIGTERM");
+  child?.kill("SIGTERM");
 }
 
 process.exit(failures ? 1 : 0);
