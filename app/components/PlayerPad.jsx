@@ -5,6 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { useRoomState } from "./useEvents.js";
 import QuestionVisual from "./question/index.jsx";
 import TimerBar from "./TimerBar.jsx";
+import AuthCard from "./AuthCard.jsx";
 
 async function api(path, data) {
   const r = await fetch(path, {
@@ -19,15 +20,14 @@ export default function PlayerPad() {
   const params = useSearchParams();
   const code = (params.get("code") || "").toUpperCase();
   const [user, setUser] = useState(null);
-  const [name, setName] = useState("");
   const [themes, setThemes] = useState([]);
   const [picked, setPicked] = useState(null);
-  const [notice, setNotice] = useState("");
-  const state = useRoomState(code, user);
+  const state = useRoomState(code);
 
   useEffect(() => {
-    const u = localStorage.getItem("kuizz_user");
-    if (u) setUser(u);
+    api("/api/me")
+      .then((d) => setUser(d.player?.name ?? null))
+      .catch(() => {});
     api("/api/themes").then((d) => setThemes(d.themes ?? []));
   }, []);
 
@@ -38,27 +38,21 @@ export default function PlayerPad() {
     }
   }, [state, user]);
 
-  if (!code) return <main><p>Missing room code.</p></main>;
+  useEffect(() => {
+    if (!user || !state || state.phase !== "lobby") return;
+    if (state.players.some((p) => p.name === user)) return;
+    api("/api/party/join", { code });
+  }, [user, state, code]);
 
-  const register = async () => {
-    const d = await api("/api/register", { username: name });
-    if (d.player) {
-      setUser(d.player.name);
-      localStorage.setItem("kuizz_user", d.player.name);
-      if (state?.phase === "lobby") await api("/api/party/join", { code, username: d.player.name });
-    } else setNotice(d.error || "error");
-  };
+  if (!code) return <main><p>Missing room code.</p></main>;
 
   if (!user) {
     return (
       <main>
-        <div className="card" style={{ maxWidth: 420, margin: "8vh auto" }}>
-          <h1>🎮 Join {code}</h1>
-          <div className="row">
-            <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Your username" maxLength={20} />
-            <button onClick={register}>Join</button>
-          </div>
-          <div className="notice">{notice}</div>
+        <div style={{ maxWidth: 420, margin: "8vh auto" }}>
+          <h1 style={{ fontSize: "1.6rem" }}>🎮 Join {code}</h1>
+          <p className="tagline">Sign in with your account to play this room.</p>
+          <AuthCard onAuth={(p) => setUser(p.name)} />
         </div>
       </main>
     );
@@ -83,7 +77,7 @@ export default function PlayerPad() {
               <button
                 key={t.id}
                 className={`theme-btn ${picked === t.id ? "picked" : ""}`}
-                onClick={async () => { await api("/api/party/pick-theme", { code, username: user, theme: t.id }); setPicked(t.id); }}
+                onClick={async () => { await api("/api/party/pick-theme", { code, theme: t.id }); setPicked(t.id); }}
               >
                 <span className="icon">{t.icon}</span>
                 {t.name}
@@ -91,7 +85,7 @@ export default function PlayerPad() {
             ))}
             <button
               className={`theme-btn ${picked === "random" ? "picked" : ""}`}
-              onClick={async () => { await api("/api/party/pick-theme", { code, username: user, theme: "random" }); setPicked("random"); }}
+              onClick={async () => { await api("/api/party/pick-theme", { code, theme: "random" }); setPicked("random"); }}
             >
               <span className="icon">🎲</span>
               Random
@@ -122,7 +116,7 @@ export default function PlayerPad() {
                   key={i}
                   className={cls}
                   disabled={state.phase !== "question" || myAnswered}
-                  onClick={() => api("/api/answer", { code, username: user, answer: i })}
+                  onClick={() => api("/api/answer", { code, answer: i })}
                 >
                   {opt}
                 </button>
