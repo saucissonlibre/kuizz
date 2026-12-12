@@ -20,6 +20,8 @@ questions/bank.json        # data-only question bank — easy to regenerate/exte
 lib/auth.js                # accounts: scrypt password hashes + signed-in session helpers
 lib/questions/types.js     # question TYPE registry (text, truefalse, flag, emoji, map)
 lib/questions/loader.js    # validates bank.json against the type registry
+lib/questions/countries.js # generated silhouette paths (Natural Earth 50m)
+scripts/build-country-paths.mjs # regenerates them — npm run countries
 lib/game/engine.js         # generic quiz flow: phases, timers, scoring, public state
 lib/game/modes/            # MODE plugins (party.js, duel.js) registered in modes/index.js
 lib/game/bus.js            # pub/sub interface (in-memory; swap for Redis later)
@@ -36,6 +38,13 @@ app/components/Gallery.jsx # /gallery: all questions, grouped by type, click to 
 Adding a question type: add an entry in `lib/questions/types.js`, a visual component in
 `app/components/question/` (registered in its `index.jsx`), and questions in `questions/bank.json`.
 Adding a game mode: create `lib/game/modes/<mode>.js` and register it in `lib/game/modes/index.js`.
+
+Map silhouettes are generated rather than hand-drawn: `npm run countries` reads Natural Earth 50m TopoJSON
+(`world-atlas`, a dev dependency) and writes `lib/questions/countries.js` for every country referenced by a `map`
+question. Each country is squeezed by its mean latitude and normalised into its own 100×100 frame, keeping only
+islands near the mainland, then simplified with Douglas–Peucker (`KUIZZ_MAP_TOLERANCE`, default `0.25`;
+`KUIZZ_MAP_SOURCE` picks another resolution, e.g. `countries-110m.json`). A `map` question whose `visual` has no
+silhouette fails the loader at startup, so re-run the script after adding one.
 
 ## Run
 

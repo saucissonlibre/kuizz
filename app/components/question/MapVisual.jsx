@@ -1,6 +1,6 @@
 "use client";
 
-import { COUNTRY_PATHS } from "../../countries.js";
+import { COUNTRY_PATHS } from "../../../lib/questions/countries.js";
 
 export default function MapVisual({ visual }) {
   const d = COUNTRY_PATHS[visual];
