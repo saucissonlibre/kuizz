@@ -6,10 +6,10 @@ const questions = ALL_QUESTIONS;
 
 for (const theme of THEMES) {
   const themed = questions.filter((q) => q.theme === theme.id);
-  if (themed.length < 30) errors.push(`${theme.id}: ${themed.length} questions, at least 30 required`);
+  if (themed.length < 60) errors.push(`${theme.id}: ${themed.length} questions, at least 60 required`);
   for (const level of Object.keys(LEVELS)) {
     const count = themed.filter((q) => q.level === level).length;
-    if (count < 10) errors.push(`${theme.id}/${level}: ${count} questions, at least 10 required`);
+    if (count < 20) errors.push(`${theme.id}/${level}: ${count} questions, at least 20 required`);
   }
   const trueFalse = themed.filter((q) => q.type === "truefalse");
   const answers = new Set(trueFalse.map((q) => q.answer));
@@ -26,7 +26,9 @@ const seen = new Set();
 for (const [index, q] of questions.entries()) {
   const where = `question #${index} (${q.prompt})`;
   if (!q.prompt?.trim()) errors.push(`${where}: empty prompt`);
-  if (![2, 4].includes(q.options.length)) errors.push(`${where}: expected 2 or 4 options`);
+  const expectedOptions = q.type === "truefalse" ? 2 : 4;
+  if (q.options.length !== expectedOptions) errors.push(`${where}: expected ${expectedOptions} options for ${q.type}`);
+  if (q.type === "odd" && !q.visual) errors.push(`${where}: Intrus question requires a visual`);
   if (!Number.isInteger(q.answer) || q.answer < 0 || q.answer >= q.options.length) errors.push(`${where}: invalid answer`);
   const options = q.options.map((option) => String(option).trim().toLowerCase());
   if (new Set(options).size !== options.length) errors.push(`${where}: duplicate options`);
