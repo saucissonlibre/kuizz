@@ -200,6 +200,9 @@ button.danger { background: linear-gradient(140deg, #ff7076, var(--bad)); color:
   to { opacity: 1; transform: scale(1); }
 }
 .map-svg { width: min(46vh, 340px); fill: var(--accent); stroke: #00000060; stroke-width: 1; filter: drop-shadow(0 10px 30px #0008); }
+.odd-visual .visual { margin-bottom: 0; }
+.odd-hint { color: var(--muted); font-size: 0.95rem; margin: 0 0 8px; }
+.tv .odd-hint { font-size: 1.35rem; }
 
 .audio { display: flex; justify-content: center; margin: 10px 0; }
 .audio-btn { font-size: 1.1rem; padding: 14px 26px; }

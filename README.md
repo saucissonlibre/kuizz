@@ -8,6 +8,7 @@ Multiplayer trivia game to play with friends, built with Next.js (App Router), R
 - **Fair results** — options are shuffled server-side at draw time with the answer index remapped. Ties produce shared ranks and an explicit draw; Elo updates are zero-sum and transactional.
 - **Blindtest** — audio questions use 30-second Deezer previews. Party phones direct players to the TV; duel phones can play the clip themselves. Pause/resume preserves the clip position, and blocked autoplay offers a manual retry button.
 - **Leaderboard** — global Elo rankings.
+- **Question bank** — 795 questions across 9 themes and 7 formats. The **Intrus** format asks players to find the option that does not share the category of the other three.
 - **Admin gallery** (`/gallery`) — the complete answer key, grouped by type and filtered by theme/level. It is restricted to configured admins so ordinary players cannot look up answers during ranked games.
 - **Accounts** — username + password sign-up/sign-in (scrypt hashes, 30-day HttpOnly cookie sessions). New passwords require at least 8 characters; login and signup resolve case-variant usernames to the existing account.
 - **PWA + notifications** — installable app, static-shell caching, and Web Push duel challenges. Notification opt-out survives reloads. Offline caching does not make live gameplay available without a server connection.
@@ -18,7 +19,7 @@ Multiplayer trivia game to play with friends, built with Next.js (App Router), R
 questions/bank.json        # data-only question bank
 lib/auth.js                # accounts, admin checks, scrypt hashes + session helpers
 lib/rate-limit.js          # fixed-window in-memory rate limits
-lib/questions/types.js     # question TYPE registry (text, truefalse, flag, emoji, map, audio)
+lib/questions/types.js     # question TYPE registry (text, odd, truefalse, flag, emoji, map, audio)
 lib/questions/loader.js    # validates bank.json against the type registry
 lib/game/questions.js      # server-side option shuffling with answer remapping
 lib/game/engine.js         # generic quiz flow, timers, scoring, ties, public state
@@ -44,8 +45,9 @@ Map silhouettes are generated with `npm run countries`; audio catalogue metadata
 
 `npm run lint:questions` checks:
 
-- valid answers, 2/4 options, no duplicate options or duplicate questions;
-- at least 30 questions per theme and 10 per theme/difficulty, covering the maximum party/duel draw without repetition;
+- valid answers, two options for true/false and four for every other format, no duplicate options or duplicate questions;
+- a visual and exactly four options for every Intrus question;
+- at least 60 questions per theme and 20 per theme/difficulty, covering the maximum party/duel draw without repetition;
 - true/false balance globally and within each theme.
 
 The raw bank does not need balanced answer positions because every served question is shuffled server-side. The unit and smoke tests verify that shuffling always preserves the correct option.
