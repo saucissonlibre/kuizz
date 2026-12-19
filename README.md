@@ -2,7 +2,7 @@
 
 Multiplayer trivia game to play with friends, built with Next.js (App Router), React, SQLite/Postgres and Web Push.
 
-- **Party mode** — a host creates a quiz (number of questions + per-question timeout), everyone joins with a room code on their phone, and the big screen goes on the TV. Each player picks a theme or random; questions alternate between players. The host can pause/resume, skip the reveal, or cancel a lobby. Guests can leave a lobby, and latecomers can follow as spectators.
+- **Party mode** — a host creates a quiz (number of questions + per-question timeout), everyone joins with a room code on their phone, and the big screen goes on the TV. Each player picks a theme or random; questions alternate between players. The question timer runs to the end even after everyone answers, then the correct answer and scores stay visible for 10 seconds. The host can pause/resume, skip the reveal, or cancel a lobby. Guests can leave a lobby, and latecomers can follow as spectators.
 - **Live parties** — signed-in players see ongoing parties (code, host, players, progress) on the home page. The room-list API also requires an account.
 - **Duel mode** — challenge a registered player from live autocomplete. Challenges have configurable question count/difficulty, expire after one hour by default, and persist across restarts. The home page restores incoming challenges and offers a Reprendre link for active duels, including after a push notification opened a closed app.
 - **Fair results** — options are shuffled server-side at draw time with the answer index remapped. Ties produce shared ranks and an explicit draw; Elo updates are zero-sum and transactional.

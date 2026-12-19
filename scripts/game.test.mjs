@@ -2,7 +2,9 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import { shuffleQuestion } from "../lib/game/questions.js";
-import { clearTimers, endRoom, pauseRoom, publicState, resumeRoom, submitAnswer } from "../lib/game/engine.js";
+import { FAST, clearTimers, endRoom, pauseRoom, publicState, resumeRoom, reveal, submitAnswer } from "../lib/game/engine.js";
+import { rooms } from "../lib/game/rooms.js";
+import party from "../lib/game/modes/party.js";
 import { eloDelta } from "../lib/game/elo.js";
 import { rateLimit } from "../lib/rate-limit.js";
 
@@ -16,6 +18,39 @@ function answerRoom() {
     order: ["alice", "bob"],
     answers: new Map(),
     current: { options: ["a", "b", "c", "d"], answer: 2, deadline: Date.now() + 10_000 },
+  };
+}
+
+function questionRoom(waitForQuestionEnd) {
+  return {
+    code: "P-QUESTION",
+    mode: "party",
+    phase: "question",
+    host: "alice",
+    players: new Map([
+      ["alice", { name: "alice", theme: "arts", score: 0 }],
+      ["bob", { name: "bob", theme: "arts", score: 0 }],
+    ]),
+    order: ["alice", "bob"],
+    queue: [{}],
+    numQuestions: 1,
+    qIndex: 0,
+    current: {
+      options: ["a", "b", "c", "d"],
+      answer: 2,
+      deadline: Date.now() + 10_000,
+      theme: "arts",
+      owner: "alice",
+      type: "text",
+      prompt: "Question",
+    },
+    answers: new Map(),
+    results: null,
+    rounds: [],
+    timers: [],
+    config: { questionMs: 10_000, revealMs: 10_000, waitForQuestionEnd },
+    meta: {},
+    scoreRemaining: null,
   };
 }
 
@@ -67,6 +102,45 @@ test("answer submission rejects invalid indexes and duplicate answers", () => {
   assert.equal(submitAnswer(room, "stranger", 1), false);
 });
 
+test("party waits for the question deadline before revealing the answer", () => {
+  const room = questionRoom(true);
+  assert.equal(submitAnswer(room, "alice", 2), true);
+  assert.equal(submitAnswer(room, "bob", 1), true);
+  assert.equal(room.phase, "question");
+  assert.equal(publicState(room).question.answer, undefined);
+  const remaining = room.scoreRemaining;
+  assert.ok(remaining > 0 && remaining <= 10_000);
+
+  reveal(room);
+  clearTimers(room);
+  const state = publicState(room);
+  assert.equal(state.phase, "reveal");
+  assert.equal(state.question.answer, 2);
+  assert.equal(state.question.total, 10_000);
+  assert.equal(state.results.alice.gained, 50 + Math.round((remaining / 10_000) * 50));
+  assert.equal(state.results.bob.gained, 0);
+});
+
+test("modes without the party delay still reveal when everyone has answered", () => {
+  const room = questionRoom(false);
+  submitAnswer(room, "alice", 2);
+  submitAnswer(room, "bob", 1);
+  assert.equal(room.phase, "reveal");
+  assert.equal(publicState(room).question.answer, 2);
+  clearTimers(room);
+});
+
+test("party creation configures a ten-second reveal and a full question timer", () => {
+  const room = party.create({ username: "alice", numQuestions: 3, questionMs: 20_000 });
+  try {
+    assert.equal(room.config.waitForQuestionEnd, true);
+    assert.equal(room.config.revealMs, FAST ? 1500 : 10_000);
+  } finally {
+    clearTimers(room);
+    rooms.delete(room.code);
+  }
+});
+
 test("ties produce shared ranks and no arbitrary winner", () => {
   const room = endedRoom({ alice: 50, bob: 50, carol: 20 });
   endRoom(room);
@@ -110,6 +184,25 @@ test("pause preserves the remaining duration in public state", () => {
   assert.ok(state.question.remaining > 0 && state.question.remaining <= 5000);
   assert.equal(resumeRoom(room), true);
   assert.ok(room.current.deadline > Date.now());
+  clearTimers(room);
+});
+
+test("pause preserves the answer and remaining reveal time", () => {
+  const room = questionRoom(true);
+  submitAnswer(room, "alice", 2);
+  submitAnswer(room, "bob", 1);
+  reveal(room);
+
+  assert.equal(pauseRoom(room), true);
+  const paused = publicState(room);
+  assert.equal(paused.phase, "paused");
+  assert.equal(paused.question.answer, 2);
+  assert.ok(paused.results);
+  assert.ok(paused.question.remaining > 0 && paused.question.remaining <= 10_000);
+
+  assert.equal(resumeRoom(room), true);
+  assert.equal(room.phase, "reveal");
+  assert.ok(room.revealDeadline > Date.now());
   clearTimers(room);
 });
 

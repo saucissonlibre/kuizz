@@ -236,8 +236,13 @@ export default function PlayerPad() {
               );
             })}
           </div>
-          {state.phase === "question" && myAnswered && <p className="notice">Réponse verrouillée ✅</p>}
-          {state.phase === "reveal" && state.results && me && (
+          {state.phase === "question" && myAnswered && state.question.answered.length === state.players.length && (
+            <p className="notice">Tous ont répondu ! La correction arrive à la fin du temps.</p>
+          )}
+          {state.phase === "question" && myAnswered && state.question.answered.length < state.players.length && (
+            <p className="notice">Réponse verrouillée ✅</p>
+          )}
+          {(state.phase === "reveal" || state.paused) && state.results && me && (
             <p className="notice">
               {!result?.answered
                 ? `Pas de réponse · La bonne réponse était ${q.options[q.answer]}`

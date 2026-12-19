@@ -154,8 +154,16 @@ export default function TvScreen() {
               return <div key={i} className={cls}>{opt}</div>;
             })}
           </div>
-          {state.phase === "reveal" && state.question.source && (
+          {state.question.answer !== undefined && (
+            <p className="notice" role="status">
+              ✅ La bonne réponse était <strong>{state.question.options[state.question.answer]}</strong>
+            </p>
+          )}
+          {state.question.answer !== undefined && state.question.source && (
             <p className="notice">🎵 {state.question.source}</p>
+          )}
+          {state.phase === "question" && state.question.answered.length === state.players.length && (
+            <p className="tagline">Tous ont répondu ! La correction s'affichera à la fin du temps.</p>
           )}
           {state.paused && <div className="paused-banner">⏸ Pause</div>}
           <p className="tagline">{state.question.answered.length}/{state.players.length} ont répondu</p>
@@ -180,7 +188,7 @@ export default function TvScreen() {
         </div>
       )}
 
-      {state.phase === "reveal" && state.results && (
+      {(state.phase === "reveal" || state.paused) && state.results && (
         <div className="scoreboard">
           {state.players.map((p) => {
             const r = state.results[p.name];
