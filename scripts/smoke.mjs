@@ -194,6 +194,8 @@ try {
     await api("/api/answer", { code, answer: 0 }, "alice");
     await api("/api/answer", { code, answer: 1 }, "bob");
     await api("/api/answer", { code, answer: 2 }, "carol");
+    s = await state(code);
+    check(`q${i + 1} waits for the question timer after all answers`, s.phase === "question" && s.question?.answer === undefined);
     s = await waitPhase(code, "reveal");
     check(`q${i + 1} reveal has answer + results`, Number.isInteger(s.question?.answer) && !!s.results);
     const original = catalogue.questions.find((q) => q.theme === s.question.theme && q.prompt === s.question.prompt && (q.visual ?? null) === (s.question.visual ?? null));
