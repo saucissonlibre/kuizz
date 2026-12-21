@@ -1774,10 +1774,10 @@
       "type": "text",
       "prompt": "Qui est surnommé le 'Roi de la pop' ?",
       "options": [
-        "Elvis Presley",
-        "Michael Jackson",
         "Prince",
-        "Freddie Mercury"
+        "Michael Jackson",
+        "George Michael",
+        "Lionel Richie"
       ],
       "answer": 1
     },
@@ -2031,9 +2031,9 @@
       "prompt": "Quelle chanteuse a remporté l'Eurovision 1988 pour la Suisse ?",
       "options": [
         "Céline Dion",
-        "ABBA",
         "Lara Fabian",
-        "Patricia Kaas"
+        "Patricia Kaas",
+        "Nana Mouskouri"
       ],
       "answer": 0
     },
@@ -4706,7 +4706,7 @@
         "Adele",
         "Amy Winehouse",
         "Duffy",
-        "Sam Smith"
+        "Joss Stone"
       ],
       "answer": 0
     },
@@ -15738,9 +15738,9 @@
       "source": "Daft Punk — Get Lucky",
       "options": [
         "Daft Punk",
-        "Pharrell Williams",
-        "Ed Sheeran",
-        "ZAZ"
+        "Justice",
+        "Cassius",
+        "The Chemical Brothers"
       ],
       "answer": 0
     },
@@ -15752,10 +15752,10 @@
       "visual": "394338442",
       "source": "Pharrell Williams — Happy",
       "options": [
-        "Umbrella",
+        "Freedom",
         "Happy",
-        "Balance ton quoi",
-        "Macarena"
+        "Frontin'",
+        "Marilyn Monroe"
       ],
       "answer": 1
     },
@@ -15767,10 +15767,10 @@
       "visual": "2525537871",
       "source": "Dua Lipa — Houdini",
       "options": [
-        "Imagine Dragons",
-        "Bigflo & Oli",
+        "Ava Max",
+        "Zara Larsson",
         "Dua Lipa",
-        "Black M"
+        "Ellie Goulding"
       ],
       "answer": 2
     },
@@ -15782,9 +15782,9 @@
       "visual": "908604632",
       "source": "The Weeknd — Save Your Tears",
       "options": [
-        "Dernière danse",
-        "Réseaux",
-        "Je t'aime... moi non plus",
+        "Blinding Lights",
+        "Can't Feel My Face",
+        "The Hills",
         "Save Your Tears"
       ],
       "answer": 3
@@ -15798,9 +15798,9 @@
       "source": "Billie Eilish — Bad Guy",
       "options": [
         "Billie Eilish",
-        "Ninho",
-        "Johnny Hallyday",
-        "Michael Jackson"
+        "Lorde",
+        "Lana Del Rey",
+        "Halsey"
       ],
       "answer": 0
     },
@@ -15812,10 +15812,10 @@
       "visual": "4601933",
       "source": "Lady Gaga — Bad Romance",
       "options": [
-        "Le coach",
+        "Poker Face",
         "Bad Romance",
-        "Dreams",
-        "Là-bas"
+        "Just Dance",
+        "Paparazzi"
       ],
       "answer": 1
     },
@@ -15827,10 +15827,10 @@
       "visual": "8011850",
       "source": "Bruno Mars — Just the Way You Are",
       "options": [
-        "Charles Aznavour",
-        "Whitney Houston",
+        "Ne-Yo",
+        "Jason Derulo",
         "Bruno Mars",
-        "Lady Gaga"
+        "Justin Timberlake"
       ],
       "answer": 2
     },
@@ -15842,9 +15842,9 @@
       "visual": "71645431",
       "source": "Katy Perry — Roar",
       "options": [
-        "Stayin' Alive",
-        "Happy",
-        "Rolling in the Deep",
+        "Firework",
+        "Dark Horse",
+        "California Gurls",
         "Roar"
       ],
       "answer": 3
@@ -15858,9 +15858,9 @@
       "source": "Rihanna — Umbrella",
       "options": [
         "Rihanna",
-        "Patrick Bruel",
         "Beyoncé",
-        "Aya Nakamura"
+        "Shakira",
+        "Christina Aguilera"
       ],
       "answer": 0
     },
@@ -15872,10 +15872,10 @@
       "visual": "609244",
       "source": "Beyoncé — Crazy in Love",
       "options": [
-        "Bad Guy",
+        "Single Ladies (Put a Ring on It)",
         "Crazy in Love",
-        "Sugar",
-        "Reuf"
+        "Halo",
+        "Irreplaceable"
       ],
       "answer": 1
     },
@@ -15887,10 +15887,10 @@
       "visual": "3663852612",
       "source": "Shakira — Hips Don't Lie",
       "options": [
-        "Ed Sheeran",
-        "ZAZ",
+        "Jennifer Lopez",
+        "Thalía",
         "Shakira",
-        "Booba"
+        "Paulina Rubio"
       ],
       "answer": 2
     },
@@ -15902,9 +15902,9 @@
       "visual": "124237488",
       "source": "Justin Timberlake — Can't Stop the Feeling!",
       "options": [
-        "Balance ton quoi",
-        "Macarena",
-        "Non, je ne regrette rien",
+        "SexyBack",
+        "Rock Your Body",
+        "Mirrors",
         "Can't Stop the Feeling!"
       ],
       "answer": 3
@@ -15918,9 +15918,9 @@
       "source": "Ed Sheeran — Shape of You",
       "options": [
         "Ed Sheeran",
-        "Bigflo & Oli",
-        "Black M",
-        "Earth, Wind & Fire"
+        "James Blunt",
+        "Jason Mraz",
+        "Passenger"
       ],
       "answer": 0
     },
@@ -15932,10 +15932,10 @@
       "visual": "8086126",
       "source": "Adele — Rolling in the Deep",
       "options": [
-        "Réseaux",
+        "Someone Like You",
         "Rolling in the Deep",
-        "Je t'aime... moi non plus",
-        "Pour que tu m'aimes encore"
+        "Hello",
+        "Set Fire to the Rain"
       ],
       "answer": 1
     },
@@ -15947,10 +15947,10 @@
       "visual": "13444256",
       "source": "Coldplay — Viva la Vida",
       "options": [
-        "Johnny Hallyday",
-        "Michael Jackson",
+        "Keane",
+        "Snow Patrol",
         "Coldplay",
-        "Dua Lipa"
+        "The Fray"
       ],
       "answer": 2
     },
@@ -15962,9 +15962,9 @@
       "visual": "528330441",
       "source": "Imagine Dragons — Believer",
       "options": [
-        "Dreams",
-        "Là-bas",
-        "Crazy in Love",
+        "Radioactive",
+        "Demons",
+        "Thunder",
         "Believer"
       ],
       "answer": 3
@@ -15978,9 +15978,9 @@
       "source": "Maroon 5 — Sugar",
       "options": [
         "Maroon 5",
-        "Whitney Houston",
-        "Lady Gaga",
-        "Taylor Swift"
+        "OneRepublic",
+        "The Script",
+        "Train"
       ],
       "answer": 0
     },
@@ -15992,10 +15992,10 @@
       "visual": "89077555",
       "source": "Taylor Swift — Shake It Off",
       "options": [
-        "Happy",
+        "Blank Space",
         "Shake It Off",
-        "Shape of You",
-        "Tilted"
+        "Love Story",
+        "Bad Blood"
       ],
       "answer": 1
     },
@@ -16007,10 +16007,10 @@
       "visual": "69879250",
       "source": "Stromae — Papaoutai",
       "options": [
-        "Rihanna",
-        "Aya Nakamura",
+        "Angèle",
+        "Maître Gims",
         "Stromae",
-        "Hamza"
+        "Orelsan"
       ],
       "answer": 2
     },
@@ -16022,9 +16022,9 @@
       "visual": "546875572",
       "source": "Angèle — Balance ton quoi",
       "options": [
-        "Believer",
-        "Reuf",
-        "Andalouse",
+        "Ta reine",
+        "Tout oublier",
+        "La loi de Murphy",
         "Balance ton quoi"
       ],
       "answer": 3
@@ -16038,9 +16038,9 @@
       "source": "Aya Nakamura — Djadja",
       "options": [
         "Aya Nakamura",
-        "ZAZ",
-        "Booba",
-        "France Gall"
+        "Eva",
+        "Shay",
+        "Wejdene"
       ],
       "answer": 0
     },
@@ -16052,10 +16052,10 @@
       "visual": "72717420",
       "source": "GIMS — Bella",
       "options": [
-        "Macarena",
+        "Sapés comme jamais",
         "Bella",
-        "Non, je ne regrette rien",
-        "Purple Rain"
+        "Est-ce que tu m'aimes ?",
+        "Kismet"
       ],
       "answer": 1
     },
@@ -16067,10 +16067,10 @@
       "visual": "74427067",
       "source": "Indila — Dernière danse",
       "options": [
-        "Black M",
-        "Earth, Wind & Fire",
+        "ZAZ",
+        "Tal",
         "Indila",
-        "Charles Trenet"
+        "Zaho"
       ],
       "answer": 2
     },
@@ -16082,9 +16082,9 @@
       "visual": "17199784",
       "source": "ZAZ — Je veux",
       "options": [
-        "Je t'aime... moi non plus",
-        "Pour que tu m'aimes encore",
-        "Just the Way You Are",
+        "On ira",
+        "Si",
+        "Comme ci comme ça",
         "Je veux"
       ],
       "answer": 3
@@ -16098,9 +16098,9 @@
       "source": "Christine and the Queens — Tilted",
       "options": [
         "Christine and the Queens",
-        "Michael Jackson",
-        "Dua Lipa",
-        "Adele"
+        "Angèle",
+        "Charlotte Cardin",
+        "Clara Luciani"
       ],
       "answer": 0
     },
@@ -16112,10 +16112,10 @@
       "visual": "414838122",
       "source": "Orelsan — Basique",
       "options": [
-        "Là-bas",
+        "Tout va bien",
         "Basique",
-        "Crazy in Love",
-        "Djadja"
+        "La pluie",
+        "Saint-Valentin"
       ],
       "answer": 1
     },
@@ -16127,10 +16127,10 @@
       "visual": "422283402",
       "source": "Bigflo & Oli — Dommage",
       "options": [
-        "Lady Gaga",
-        "Maroon 5",
+        "L'Entourage",
+        "1995",
         "Bigflo & Oli",
-        "Jul"
+        "Casseurs Flowters"
       ],
       "answer": 2
     },
@@ -16142,9 +16142,9 @@
       "visual": "121125880",
       "source": "Nekfeu — Reuf",
       "options": [
-        "Shape of You",
-        "Je veux",
-        "Zoo",
+        "Égérie",
+        "Rêve d'ailleurs",
+        "Princesse",
         "Reuf"
       ],
       "answer": 3
@@ -16158,9 +16158,9 @@
       "source": "Jul — Je suis Marseille",
       "options": [
         "Jul",
-        "Angèle",
-        "Hamza",
-        "Jacques Brel"
+        "SCH",
+        "Ninho",
+        "Lacrim"
       ],
       "answer": 0
     },
@@ -16172,10 +16172,10 @@
       "visual": "652380182",
       "source": "Ninho — Goutte d'eau",
       "options": [
-        "Dommage",
+        "Mamacita",
         "Goutte d'eau",
-        "Andalouse",
-        "Le Freak"
+        "Lettre à une femme",
+        "Mode avion"
       ],
       "answer": 1
     },
@@ -16188,9 +16188,9 @@
       "source": "Damso — Macarena",
       "options": [
         "Booba",
-        "France Gall",
+        "Kaaris",
         "Damso",
-        "Garou"
+        "Nekfeu"
       ],
       "answer": 2
     },
@@ -16202,9 +16202,9 @@
       "visual": "417195042",
       "source": "Hamza — Life",
       "options": [
-        "Non, je ne regrette rien",
-        "Purple Rain",
-        "Save Your Tears",
+        "Daytona",
+        "4J",
+        "T'es pas sérieux",
         "Life"
       ],
       "answer": 3
@@ -16218,9 +16218,9 @@
       "source": "SCH — A7",
       "options": [
         "SCH",
-        "Earth, Wind & Fire",
-        "Charles Trenet",
-        "Shakira"
+        "Jul",
+        "Ninho",
+        "Lacrim"
       ],
       "answer": 0
     },
@@ -16232,10 +16232,10 @@
       "visual": "408868832",
       "source": "Niska — Réseaux",
       "options": [
-        "Pour que tu m'aimes encore",
+        "Commando",
         "Réseaux",
-        "Just the Way You Are",
-        "Shake It Off"
+        "On doit",
+        "El Chapo"
       ],
       "answer": 1
     },
@@ -16247,10 +16247,10 @@
       "visual": "133165774",
       "source": "Booba — DKR",
       "options": [
-        "Dua Lipa",
-        "Adele",
+        "Kaaris",
+        "Damso",
         "Booba",
-        "Christine and the Queens"
+        "Rohff"
       ],
       "answer": 2
     },
@@ -16262,9 +16262,9 @@
       "visual": "71678124",
       "source": "Kaaris — Zoo",
       "options": [
-        "Crazy in Love",
-        "Djadja",
-        "Life",
+        "Tchoin",
+        "2.7.0",
+        "Okay Oklm",
         "Zoo"
       ],
       "answer": 3
@@ -16278,9 +16278,9 @@
       "source": "Soprano — Le coach",
       "options": [
         "Soprano",
-        "Maroon 5",
-        "Nekfeu",
-        "Charlotte Cardin"
+        "Black M",
+        "Maître Gims",
+        "Bigflo & Oli"
       ],
       "answer": 0
     },
@@ -16292,10 +16292,10 @@
       "visual": "76395825",
       "source": "Black M — Mme Pavoshko",
       "options": [
-        "Je veux",
+        "Sur ma route",
         "Mme Pavoshko",
-        "DKR",
-        "Heroes"
+        "Le prince Aladin",
+        "Ça ne vaut pas des milliards"
       ],
       "answer": 1
     },
@@ -16307,10 +16307,10 @@
       "visual": "98356864",
       "source": "Kendji Girac — Andalouse",
       "options": [
-        "Damso",
-        "Jacques Brel",
+        "Christophe Maé",
+        "Vianney",
         "Kendji Girac",
-        "Madonna"
+        "Amir"
       ],
       "answer": 2
     },
@@ -16322,9 +16322,9 @@
       "visual": "2402734245",
       "source": "Charlotte Cardin — Confetti",
       "options": [
-        "Mme Pavoshko",
-        "Le Freak",
-        "Get Lucky",
+        "Main Girl",
+        "Feather",
+        "Meau",
         "Confetti"
       ],
       "answer": 3
@@ -16338,9 +16338,9 @@
       "source": "Johnny Hallyday — Que je t'aime",
       "options": [
         "Johnny Hallyday",
-        "France Gall",
-        "Garou",
-        "Katy Perry"
+        "Eddy Mitchell",
+        "Dick Rivers",
+        "Jacques Dutronc"
       ],
       "answer": 0
     },
@@ -16352,10 +16352,10 @@
       "visual": "3156614",
       "source": "Édith Piaf — Non, je ne regrette rien",
       "options": [
-        "Purple Rain",
+        "La Vie en rose",
         "Non, je ne regrette rien",
-        "Save Your Tears",
-        "Viva la Vida"
+        "Milord",
+        "Hymne à l'amour"
       ],
       "answer": 1
     },
@@ -16367,10 +16367,10 @@
       "visual": "2296855",
       "source": "Jacques Brel — Ne me quitte pas",
       "options": [
-        "Charles Trenet",
-        "Shakira",
+        "Georges Brassens",
+        "Léo Ferré",
         "Jacques Brel",
-        "GIMS"
+        "Charles Aznavour"
       ],
       "answer": 2
     },
@@ -16382,9 +16382,9 @@
       "visual": "3413187",
       "source": "Charles Aznavour — La Bohème",
       "options": [
-        "Just the Way You Are",
-        "Shake It Off",
-        "Je suis Marseille",
+        "Emmenez-moi",
+        "Hier encore",
+        "Les plaisirs démodés",
         "La Bohème"
       ],
       "answer": 3
@@ -16398,9 +16398,9 @@
       "source": "Serge Gainsbourg — Je t'aime... moi non plus",
       "options": [
         "Serge Gainsbourg",
-        "Adele",
-        "Christine and the Queens",
-        "Kaaris"
+        "Jacques Dutronc",
+        "Alain Bashung",
+        "Jean-Louis Murat"
       ],
       "answer": 0
     },
@@ -16412,10 +16412,10 @@
       "visual": "61397214",
       "source": "France Gall — Ella, elle l'a",
       "options": [
-        "Djadja",
+        "Résiste",
         "Ella, elle l'a",
-        "Life",
-        "Ne me quitte pas"
+        "Évidemment",
+        "Bébé requin"
       ],
       "answer": 1
     },
@@ -16427,10 +16427,10 @@
       "visual": "461043312",
       "source": "David Bowie — Heroes",
       "options": [
-        "Nekfeu",
-        "Kendji Girac",
+        "Iggy Pop",
+        "Lou Reed",
         "David Bowie",
-        "Bee Gees"
+        "Bryan Ferry"
       ],
       "answer": 2
     },
@@ -16442,9 +16442,9 @@
       "visual": "664450",
       "source": "Fleetwood Mac — Dreams",
       "options": [
-        "DKR",
-        "Ella, elle l'a",
-        "Casser la voix",
+        "Go Your Own Way",
+        "The Chain",
+        "Everywhere",
         "Dreams"
       ],
       "answer": 3
@@ -16458,9 +16458,9 @@
       "source": "Earth, Wind & Fire — September",
       "options": [
         "Earth, Wind & Fire",
-        "Édith Piaf",
-        "Madonna",
-        "Billie Eilish"
+        "Kool & The Gang",
+        "The Commodores",
+        "The Isley Brothers"
       ],
       "answer": 0
     },
@@ -16472,10 +16472,10 @@
       "visual": "72060062",
       "source": "Chic — Le Freak",
       "options": [
-        "September",
+        "Good Times",
         "Le Freak",
-        "Get Lucky",
-        "Can't Stop the Feeling!"
+        "I Want Your Love",
+        "My Forbidden Lover"
       ],
       "answer": 1
     },
@@ -16487,10 +16487,10 @@
       "visual": "139138743",
       "source": "Bee Gees — Stayin' Alive",
       "options": [
-        "Garou",
-        "Katy Perry",
+        "ABBA",
+        "Boney M.",
         "Bee Gees",
-        "Stromae"
+        "The Jackson 5"
       ],
       "answer": 2
     },
@@ -16502,9 +16502,9 @@
       "visual": "555639",
       "source": "Michael Jackson — Thriller",
       "options": [
-        "Save Your Tears",
-        "Viva la Vida",
-        "Basique",
+        "Billie Jean",
+        "Beat It",
+        "Smooth Criminal",
         "Thriller"
       ],
       "answer": 3
@@ -16518,9 +16518,9 @@
       "source": "Prince — Purple Rain",
       "options": [
         "Prince",
-        "Shakira",
-        "GIMS",
-        "SCH"
+        "Michael Jackson",
+        "George Michael",
+        "Terence Trent D'Arby"
       ],
       "answer": 0
     },
@@ -16532,10 +16532,10 @@
       "visual": "664507",
       "source": "Madonna — Like a Prayer",
       "options": [
-        "Shake It Off",
+        "Vogue",
         "Like a Prayer",
-        "Je suis Marseille",
-        "Confetti"
+        "Material Girl",
+        "Like a Virgin"
       ],
       "answer": 1
     },
@@ -16547,10 +16547,10 @@
       "visual": "7675403",
       "source": "Whitney Houston — I Will Always Love You",
       "options": [
-        "Christine and the Queens",
-        "Kaaris",
+        "Mariah Carey",
+        "Céline Dion",
         "Whitney Houston",
-        "David Bowie"
+        "Tina Turner"
       ],
       "answer": 2
     },
@@ -16562,9 +16562,9 @@
       "visual": "4762933",
       "source": "Céline Dion — Pour que tu m'aimes encore",
       "options": [
-        "Life",
-        "Ne me quitte pas",
-        "Like a Prayer",
+        "My Heart Will Go On",
+        "S'il suffisait d'aimer",
+        "Je sais pas",
         "Pour que tu m'aimes encore"
       ],
       "answer": 3
@@ -16578,9 +16578,9 @@
       "source": "Garou — Seul",
       "options": [
         "Garou",
-        "Kendji Girac",
-        "Chic",
-        "Pharrell Williams"
+        "Patrick Bruel",
+        "Jean-Jacques Goldman",
+        "Francis Cabrel"
       ],
       "answer": 0
     },
@@ -16592,10 +16592,10 @@
       "visual": "600876",
       "source": "Patrick Bruel — Casser la voix",
       "options": [
-        "Ella, elle l'a",
+        "Alors regarde",
         "Casser la voix",
-        "Seul",
-        "Umbrella"
+        "Place des grands hommes",
+        "Qui a le droit"
       ],
       "answer": 1
     },
@@ -16607,10 +16607,10 @@
       "visual": "582157",
       "source": "Jean-Jacques Goldman — Là-bas",
       "options": [
-        "Prince",
-        "Billie Eilish",
+        "Francis Cabrel",
+        "Patrick Bruel",
         "Jean-Jacques Goldman",
-        "Imagine Dragons"
+        "Garou"
       ],
       "answer": 2
     },
@@ -16622,12 +16622,462 @@
       "visual": "16485670",
       "source": "Charles Trenet — La Mer",
       "options": [
-        "Get Lucky",
-        "Can't Stop the Feeling!",
-        "Dernière danse",
+        "Boum!",
+        "Douce France",
+        "Y'a d'la joie",
         "La Mer"
       ],
       "answer": 3
+    },
+    {
+      "theme": "blind_test",
+      "level": "easy",
+      "type": "audio",
+      "prompt": "Quel artiste interprète ce titre ?",
+      "visual": "4092312801",
+      "source": "Queen — We Will Rock You",
+      "options": [
+        "Elton John",
+        "Queen",
+        "David Bowie",
+        "Rod Stewart"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "blind_test",
+      "level": "easy",
+      "type": "audio",
+      "prompt": "Quel est le titre de ce morceau ?",
+      "visual": "884030",
+      "source": "ABBA — Mamma Mia",
+      "options": [
+        "Waterloo",
+        "Take a Chance on Me",
+        "Mamma Mia",
+        "The Winner Takes It All"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "blind_test",
+      "level": "easy",
+      "type": "audio",
+      "prompt": "Quel artiste interprète ce titre ?",
+      "visual": "75981528",
+      "source": "Whitney Houston — I Wanna Dance with Somebody",
+      "options": [
+        "Mariah Carey",
+        "Tina Turner",
+        "Céline Dion",
+        "Whitney Houston"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "blind_test",
+      "level": "easy",
+      "type": "audio",
+      "prompt": "Quel est le titre de ce morceau ?",
+      "visual": "139138751",
+      "source": "Bee Gees — Night Fever",
+      "options": [
+        "Night Fever",
+        "How Deep Is Your Love",
+        "More Than a Woman",
+        "You Should Be Dancing"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "blind_test",
+      "level": "easy",
+      "type": "audio",
+      "prompt": "Quel artiste interprète ce titre ?",
+      "visual": "1144863",
+      "source": "Elton John — Rocket Man",
+      "options": [
+        "Billy Joel",
+        "Phil Collins",
+        "Elton John",
+        "George Michael"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "blind_test",
+      "level": "easy",
+      "type": "audio",
+      "prompt": "Quel est le titre de ce morceau ?",
+      "visual": "4763165",
+      "source": "Michael Jackson — Beat It",
+      "options": [
+        "Bad",
+        "Beat It",
+        "Man in the Mirror",
+        "The Way You Make Me Feel"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "blind_test",
+      "level": "easy",
+      "type": "audio",
+      "prompt": "Quel artiste interprète ce titre ?",
+      "visual": "1583148",
+      "source": "Bob Marley & The Wailers — No Woman, No Cry",
+      "options": [
+        "Bob Marley & The Wailers",
+        "Peter Tosh",
+        "Jimmy Cliff",
+        "Burning Spear"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "blind_test",
+      "level": "easy",
+      "type": "audio",
+      "prompt": "Quel est le titre de ce morceau ?",
+      "visual": "906625",
+      "source": "Louis Armstrong — What a Wonderful World",
+      "options": [
+        "Hello, Dolly!",
+        "La Vie en rose",
+        "Mack the Knife",
+        "What a Wonderful World"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "blind_test",
+      "level": "easy",
+      "type": "audio",
+      "prompt": "Quel artiste interprète ce titre ?",
+      "visual": "3155839",
+      "source": "Norah Jones — Don't Know Why",
+      "options": [
+        "Diana Krall",
+        "Norah Jones",
+        "Alicia Keys",
+        "Katie Melua"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "blind_test",
+      "level": "easy",
+      "type": "audio",
+      "prompt": "Quel est le titre de ce morceau ?",
+      "visual": "2425807",
+      "source": "Mylène Farmer — Désenchantée",
+      "options": [
+        "Sans contrefaçon",
+        "Pourvu qu'elles soient douces",
+        "Désenchantée",
+        "XXL"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "blind_test",
+      "level": "medium",
+      "type": "audio",
+      "prompt": "Quel artiste interprète ce titre ?",
+      "visual": "10284909",
+      "source": "Justice — D.A.N.C.E.",
+      "options": [
+        "Daft Punk",
+        "Cassius",
+        "SebastiAn",
+        "Justice"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "blind_test",
+      "level": "medium",
+      "type": "audio",
+      "prompt": "Quel est le titre de ce morceau ?",
+      "visual": "3129775",
+      "source": "Daft Punk — Around the World",
+      "options": [
+        "Digital Love",
+        "Around the World",
+        "Aerodynamic",
+        "Face to Face"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "blind_test",
+      "level": "medium",
+      "type": "audio",
+      "prompt": "Quel artiste interprète ce titre ?",
+      "visual": "536485",
+      "source": "MGMT — Kids",
+      "options": [
+        "Empire of the Sun",
+        "Foster the People",
+        "MGMT",
+        "Passion Pit"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "blind_test",
+      "level": "medium",
+      "type": "audio",
+      "prompt": "Quel est le titre de ce morceau ?",
+      "visual": "2176852",
+      "source": "Amy Winehouse — Rehab",
+      "options": [
+        "Rehab",
+        "You Know I'm No Good",
+        "Back to Black",
+        "Valerie"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "blind_test",
+      "level": "medium",
+      "type": "audio",
+      "prompt": "Quel artiste interprète ce titre ?",
+      "visual": "725274",
+      "source": "Red Hot Chili Peppers — Californication",
+      "options": [
+        "Foo Fighters",
+        "Green Day",
+        "The Offspring",
+        "Red Hot Chili Peppers"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "blind_test",
+      "level": "medium",
+      "type": "audio",
+      "prompt": "Quel est le titre de ce morceau ?",
+      "visual": "3590185",
+      "source": "Muse — Starlight",
+      "options": [
+        "Uprising",
+        "Hysteria",
+        "Starlight",
+        "Supermassive Black Hole"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "blind_test",
+      "level": "medium",
+      "type": "audio",
+      "prompt": "Quel artiste interprète ce titre ?",
+      "visual": "677232",
+      "source": "Linkin Park — Numb",
+      "options": [
+        "Limp Bizkit",
+        "Linkin Park",
+        "Korn",
+        "Slipknot"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "blind_test",
+      "level": "medium",
+      "type": "audio",
+      "prompt": "Quel est le titre de ce morceau ?",
+      "visual": "62847142",
+      "source": "David Guetta — Titanium",
+      "options": [
+        "Titanium",
+        "Without You",
+        "When Love Takes Over",
+        "Memories"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "blind_test",
+      "level": "medium",
+      "type": "audio",
+      "prompt": "Quel artiste interprète ce titre ?",
+      "visual": "69879256",
+      "source": "Stromae — Carmen",
+      "options": [
+        "Angèle",
+        "Christine and the Queens",
+        "Clara Luciani",
+        "Stromae"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "blind_test",
+      "level": "medium",
+      "type": "audio",
+      "prompt": "Quel est le titre de ce morceau ?",
+      "visual": "74427068",
+      "source": "Indila — Tourner dans le vide",
+      "options": [
+        "Love Story",
+        "Tourner dans le vide",
+        "S.O.S",
+        "Comme un bateau"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "blind_test",
+      "level": "hard",
+      "type": "audio",
+      "prompt": "Quel artiste interprète ce titre ?",
+      "visual": "78652582",
+      "source": "Led Zeppelin — Immigrant Song",
+      "options": [
+        "Deep Purple",
+        "Black Sabbath",
+        "Led Zeppelin",
+        "The Who"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "blind_test",
+      "level": "hard",
+      "type": "audio",
+      "prompt": "Quel est le titre de ce morceau ?",
+      "visual": "116914042",
+      "source": "Pink Floyd — Wish You Were Here",
+      "options": [
+        "Wish You Were Here",
+        "Comfortably Numb",
+        "Time",
+        "Money"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "blind_test",
+      "level": "hard",
+      "type": "audio",
+      "prompt": "Quel artiste interprète ce titre ?",
+      "visual": "709830092",
+      "source": "Nina Simone — Feeling Good",
+      "options": [
+        "Ella Fitzgerald",
+        "Billie Holiday",
+        "Etta James",
+        "Nina Simone"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "blind_test",
+      "level": "hard",
+      "type": "audio",
+      "prompt": "Quel est le titre de ce morceau ?",
+      "visual": "3155539",
+      "source": "David Bowie — Life on Mars?",
+      "options": [
+        "Starman",
+        "Life on Mars?",
+        "Ashes to Ashes",
+        "Space Oddity"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "blind_test",
+      "level": "hard",
+      "type": "audio",
+      "prompt": "Quel artiste interprète ce titre ?",
+      "visual": "3129748",
+      "source": "Massive Attack — Teardrop",
+      "options": [
+        "Portishead",
+        "Tricky",
+        "Massive Attack",
+        "DJ Shadow"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "blind_test",
+      "level": "hard",
+      "type": "audio",
+      "prompt": "Quel est le titre de ce morceau ?",
+      "visual": "2806039672",
+      "source": "Prince — When Doves Cry",
+      "options": [
+        "When Doves Cry",
+        "Kiss",
+        "1999",
+        "Little Red Corvette"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "blind_test",
+      "level": "hard",
+      "type": "audio",
+      "prompt": "Quel artiste interprète ce titre ?",
+      "visual": "7024972",
+      "source": "Barbara — Göttingen",
+      "options": [
+        "Juliette Gréco",
+        "Françoise Hardy",
+        "Édith Piaf",
+        "Barbara"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "blind_test",
+      "level": "hard",
+      "type": "audio",
+      "prompt": "Quel est le titre de ce morceau ?",
+      "visual": "723903",
+      "source": "Madonna — Vogue",
+      "options": [
+        "Material Girl",
+        "Vogue",
+        "Like a Virgin",
+        "Express Yourself"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "blind_test",
+      "level": "hard",
+      "type": "audio",
+      "prompt": "Quel artiste interprète ce titre ?",
+      "visual": "2711778",
+      "source": "Miles Davis — So What",
+      "options": [
+        "John Coltrane",
+        "Charles Mingus",
+        "Miles Davis",
+        "Bill Evans"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "blind_test",
+      "level": "hard",
+      "type": "audio",
+      "prompt": "Quel est le titre de ce morceau ?",
+      "visual": "119874072",
+      "source": "Serge Gainsbourg — Initials B.B.",
+      "options": [
+        "Initials B.B.",
+        "La Javanaise",
+        "Bonnie and Clyde",
+        "Requiem pour un con"
+      ],
+      "answer": 0
     }
   ]
 }
