@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { galleryExamples } from "../../lib/questions/gallery.js";
 import QuestionVisual from "./question/index.jsx";
 
 async function fetchCatalogue() {
@@ -42,7 +43,6 @@ function QuestionCard({ q, themeName, picked, revealed, onPick }) {
 export default function Gallery() {
   const [data, setData] = useState(null);
   const [error, setError] = useState("");
-  const [type, setType] = useState("all");
   const [theme, setTheme] = useState("all");
   const [level, setLevel] = useState("all");
   const [revealAll, setRevealAll] = useState(false);
@@ -62,20 +62,10 @@ export default function Gallery() {
     load();
   }, []);
 
-  const filtered = useMemo(() => {
+  const examples = useMemo(() => {
     if (!data) return [];
-    return data.questions.filter(
-      (q) =>
-        (type === "all" || q.type === type) &&
-        (theme === "all" || q.theme === theme) &&
-        (level === "all" || q.level === level)
-    );
-  }, [data, type, theme, level]);
-
-  const groups = useMemo(() => {
-    if (!data) return [];
-    return data.types.map((t) => ({ ...t, questions: filtered.filter((q) => q.type === t.id) }));
-  }, [data, filtered]);
+    return galleryExamples(data.questions, data.types, { theme, level });
+  }, [data, theme, level]);
 
   const themeName = (id) => data?.themes.find((t) => t.id === id)?.name ?? id;
 
@@ -83,21 +73,15 @@ export default function Gallery() {
 
   return (
     <main>
-      <h1>🧪 Galerie des questions</h1>
+      <h1>🧪 Types de questions</h1>
       <p className="tagline">
-        {data.questions.length} questions · {data.types.length} types · {data.themes.length} thèmes · 3 niveaux, affichés avec les mêmes
-        composants que le jeu. Clique sur une option pour tester la révélation.
+        {data.types.length} types · un exemple par type · {data.questions.length} questions dans la banque. Clique sur une option pour tester la révélation.
       </p>
 
       <div className="card">
         <div className="chips">
-          <button className={`chip ${type === "all" ? "picked" : ""}`} onClick={() => setType("all")}>
-            Tous les types · {data.questions.length}
-          </button>
           {data.types.map((t) => (
-            <button key={t.id} className={`chip ${type === t.id ? "picked" : ""}`} onClick={() => setType(t.id)}>
-              {t.label} · {t.count}
-            </button>
+            <span key={t.id} className="chip">{t.label} · {t.count}</span>
           ))}
         </div>
         <div className="row">
@@ -107,13 +91,13 @@ export default function Gallery() {
               <option key={t.id} value={t.id}>{t.icon} {t.name}</option>
             ))}
           </select>
-                    <select value={level} onChange={(e) => setLevel(e.target.value)}>
+          <select value={level} onChange={(e) => setLevel(e.target.value)}>
             <option value="all">Tous les niveaux</option>
             {data.levels.map((l) => (
               <option key={l.id} value={l.id}>{l.label} · {l.count}</option>
             ))}
           </select>
-<button className={`chip ${revealAll ? "picked" : ""}`} onClick={() => setRevealAll(!revealAll)}>
+          <button className={`chip ${revealAll ? "picked" : ""}`} onClick={() => setRevealAll(!revealAll)}>
             {revealAll ? "Masquer les réponses" : "Révéler toutes les réponses"}
           </button>
           <button
@@ -128,28 +112,25 @@ export default function Gallery() {
         </div>
       </div>
 
-      {groups.map((g) => (
+      {examples.map((g) => (
         <section key={g.id}>
-          <h2>{g.label} · {g.questions.length}</h2>
-          {g.questions.length === 0 && (
+          <h2>{g.label}</h2>
+          {g.example ? (
+            <div className="gallery-grid">
+              <QuestionCard
+                key={g.example.idx}
+                q={g.example}
+                themeName={themeName(g.example.theme)}
+                picked={picked[g.example.idx]}
+                revealed={revealAll || picked[g.example.idx] !== undefined}
+                onPick={(i) => setPicked((prev) => ({ ...prev, [g.example.idx]: i }))}
+              />
+            </div>
+          ) : (
             <div className="card">
-              <p className="tagline">
-                {theme === "all" || level === "all" ? "Aucune question de ce type dans la banque pour l'instant." : "Aucune question pour ce thème, type et niveau."}
-              </p>
+              <p className="tagline">Aucun exemple de ce type pour ces filtres.</p>
             </div>
           )}
-          <div className="gallery-grid">
-            {g.questions.map((q) => (
-              <QuestionCard
-                key={q.idx}
-                q={q}
-                themeName={themeName(q.theme)}
-                picked={picked[q.idx]}
-                revealed={revealAll || picked[q.idx] !== undefined}
-                onPick={(i) => setPicked((prev) => ({ ...prev, [q.idx]: i }))}
-              />
-            ))}
-          </div>
         </section>
       ))}
 
