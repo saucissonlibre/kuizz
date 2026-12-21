@@ -9,7 +9,7 @@ Multiplayer trivia game to play with friends, built with Next.js (App Router), R
 - **Blindtest** — audio questions use 30-second Deezer previews. Party phones direct players to the TV; duel phones can play the clip themselves. Pause/resume preserves the clip position. The TV host's Start action unlocks a persistent audio element, and blocked autoplay still offers a manual retry button.
 - **Image questions** — local photos appear on TVs and phones with the usual shuffled answer choices; image credits are revealed with the answer.
 - **Leaderboard** — global Elo rankings.
-- **Public gallery** (`/gallery`) — the complete answer key, grouped by type and filtered by theme/level. Anyone can open it without an account and reveal answers.
+- **Public gallery** (`/gallery`) — a showcase of question types with one example per type, filtered by theme/level. Anyone can open it without an account and reveal answers.
 - **Accounts** — username + password sign-up/sign-in (scrypt hashes, 30-day HttpOnly cookie sessions). New passwords require at least 8 characters; login and signup resolve case-variant usernames to the existing account.
 - **PWA + notifications** — installable app, static-shell caching, and Web Push duel challenges. Notification opt-out survives reloads. Offline caching does not make live gameplay available without a server connection.
 
