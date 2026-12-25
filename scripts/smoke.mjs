@@ -1,5 +1,5 @@
 import { spawn } from "node:child_process";
-import { existsSync, rmSync } from "node:fs";
+import { existsSync, readFileSync, rmSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -7,6 +7,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const PORT = 4123;
 const base = `http://127.0.0.1:${PORT}`;
 const DATA_DIR = "data/test";
+const { version: appVersion } = JSON.parse(readFileSync(path.join(root, "package.json"), "utf8"));
 rmSync(path.join(root, DATA_DIR), { recursive: true, force: true });
 
 let failures = 0;
@@ -124,6 +125,10 @@ try {
   check("a password only opens its own account", Boolean((await api("/api/auth/login", { username: "bob", password: "alice-pass" }, "try3")).error));
   check("me does not mark a regular player as admin", (await api("/api/me", null, "bob")).admin === false);
 
+  const homePage = await fetch(base + "/");
+  const homeHtml = await homePage.text();
+  check("home page shows the package version", homePage.status === 200 && homeHtml.includes(`Version ${appVersion}`));
+
   const galleryPage = await fetch(base + "/gallery");
   check("gallery page served", galleryPage.status === 200);
   const publicCatalogueResponse = await fetch(base + "/api/questions");
@@ -140,6 +145,11 @@ try {
   check("catalogue carries credited image questions", imageQuestions.length > 0 && imageQuestions.every((q) => q.visual && q.source));
   const imageResponses = await Promise.all(imageQuestions.map((q) => fetch(base + q.visual)));
   check("every image question asset is served", imageResponses.every((r) => r.ok && r.headers.get("content-type")?.startsWith("image/")));
+  for (const [type, mime] of [["sound", "audio/mpeg"], ["video", "video/mp4"]]) {
+    const media = catalogue.questions.filter((q) => q.type === type);
+    const responses = await Promise.all(media.map((q) => fetch(base + q.visual, { method: "HEAD" })));
+    check(`every ${type} question asset is served`, media.length > 0 && media.every((q) => q.source) && responses.every((r) => r.ok && r.headers.get("content-type") === mime));
+  }
   check("unknown clip rejected", (await fetch(base + "/api/clip/999999999999")).status === 404);
   check("non-numeric clip id rejected", (await fetch(base + "/api/clip/nope")).status === 404);
 
@@ -171,12 +181,12 @@ try {
   check("push subscribe is idempotent per endpoint", (await api("/api/push/subscribe", { endpoint: "https://push.example.com/sub/alice1", keys: { p256dh: "k2", auth: "a2" } }, "alice")).ok === true);
   check("push unsubscribe removes the subscription", (await api("/api/push/unsubscribe", { endpoint: "https://push.example.com/sub/alice1" }, "alice")).ok === true);
 
-  const created = await api("/api/party/create", { numQuestions: 6, questionMs: 6000, level: "easy" }, "alice");
+  const created = await api("/api/party/create", { numQuestions: 6, questionMs: 6000, levels: ["hard", "easy"], killer: true }, "alice");
   check("party created", Boolean(created.code));
   const code = created.code;
 
   const roomsList = await api("/api/rooms", null, "alice");
-  check("rooms list", Array.isArray(roomsList.rooms) && roomsList.rooms.some((r) => r.code === code && r.questionMs === 6000 && r.level === "easy"));
+  check("rooms list", Array.isArray(roomsList.rooms) && roomsList.rooms.some((r) => r.code === code && r.questionMs === 6000 && r.levels?.join() === "easy,hard" && r.killer === true));
   check("anonymous room list is refused", (await fetch(base + "/api/rooms")).status === 401);
 
   check("bob joins", Boolean((await api("/api/party/join", { code }, "bob")).code));
@@ -191,7 +201,8 @@ try {
 
   let s = await waitPhase(code, "question");
   check("question phase with sanitized payload", s.question && s.question.answer === undefined && s.question.source === undefined && s.question.options.length >= 2);
-  check("party level is exposed", s.level === "easy");
+  check("party level is exposed", s.levels?.join() === "easy,hard");
+  check("party killer mode is exposed", s.killer === true);
   check("out-of-range answer is rejected", Boolean((await api("/api/answer", { code, answer: 99 }, "alice")).error));
 
   check("non-host cannot pause", !(await api("/api/party/pause", { code }, "bob")).ok);
@@ -207,17 +218,20 @@ try {
     s = await waitPhase(code, "question");
     await answerCurrent(code, "alice", 0, catalogue);
     await answerCurrent(code, "bob", 1, catalogue);
-    await answerCurrent(code, "carol", 2, catalogue);
+    if (i === 0) check("je ne sais pas is accepted in killer mode", (await api("/api/answer", { code, answer: -1 }, "carol")).ok);
+    else await answerCurrent(code, "carol", 2, catalogue);
     s = await waitPhase(code, "reveal");
     check(`q${i + 1} reveal has answer + results`, Number.isInteger(s.question?.answer) && !!s.results);
     const original = catalogue.questions.find((q) => q.theme === s.question.theme && q.prompt === s.question.prompt && (q.visual ?? null) === (s.question.visual ?? null));
     check(`q${i + 1} shuffling preserves the correct option`, original && s.question.options[s.question.answer] === original.options[original.answer]);
     check(`q${i + 1} results include the submitted answer`, Object.values(s.results).every((r) => r.answer === null || Number.isInteger(r.answer) || typeof r.answer === "string"));
+    check(`q${i + 1} killer penalties`, Object.values(s.results).every((r) => r.correct || r.gained === (r.passed ? 0 : -50)));
     if (i < 5) await api("/api/party/next", { code }, "alice");
   }
 
   s = await waitPhase(code, "ended");
   check("party ended with ranking and winners", Array.isArray(s.final?.ranking) && s.final.ranking.length === 3 && Array.isArray(s.final.winners) && s.final.winners.length >= 1);
+  check("party ends with trophies and figures for everyone", s.final.stats?.length === 3 && s.players.every((p) => s.final.awards.some((a) => a.player === p.name && a.text)));
   check("party final ranking is sorted", s.final.ranking.every((player, index, ranking) => index === 0 || ranking[index - 1].score >= player.score));
 
   const audioParty = await api("/api/party/create", { numQuestions: 3, questionMs: 6000, level: "easy" }, "alice");
@@ -346,7 +360,7 @@ try {
   check("active duel survives a restart", (await api("/api/duel/challenges", null, "erin")).active?.some((d) => d.code === activeRestart.code));
   check("restored active duel can be cancelled", (await api("/api/duel/cancel", { code: activeRestart.code }, "alice")).ok);
   const restoredInbox = await api("/api/duel/challenges", null, "bob");
-  check("pending challenge survives a restart", restoredInbox.challenges?.some((c) => c.from === "carol" && c.config.numQuestions === 6 && c.config.level === "easy"));
+  check("pending challenge survives a restart", restoredInbox.challenges?.some((c) => c.from === "carol" && c.config.numQuestions === 6 && c.config.levels?.join() === "easy"));
   const restoredDuel = await api("/api/duel/respond", { from: "carol", accept: true }, "bob");
   check("restored challenge can be accepted", Boolean(restoredDuel.code));
   check("restored duel appears in active duels", (await api("/api/duel/challenges", null, "carol")).active?.some((d) => d.code === restoredDuel.code));
@@ -354,7 +368,7 @@ try {
   check("a cancelled duel is gone", !(await state(restoredDuel.code)));
 
   s = await waitPhase(persistParty.code, "lobby");
-  check("room survives a restart", s.players.length === 2 && s.host === "alice" && s.level === "hard");
+  check("room survives a restart", s.players.length === 2 && s.host === "alice" && s.levels?.join() === "hard");
   check("picked themes survive a restart", s.players.find((p) => p.name === "alice")?.theme === "geography" && s.players.find((p) => p.name === "bob")?.theme === "science");
   const goneRoom = await state(dcode);
   check("ended rooms are not resurrected", !goneRoom || !goneRoom.final);

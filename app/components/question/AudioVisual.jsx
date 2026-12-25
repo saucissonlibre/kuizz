@@ -27,9 +27,12 @@ export async function unlockAudioElement(el) {
   }
 }
 
-export default function AudioVisual({ visual, autoplay = false, silent = false, stop = false, paused = false, externalAudioRef = null }) {
+export default function AudioVisual({ type = "audio", visual, autoplay = false, silent = false, stop = false, paused = false, externalAudioRef = null }) {
   const internalAudio = useRef(null);
   const audio = externalAudioRef ?? internalAudio;
+  // `audio` is a Deezer track id, `sound` a file of ours, short enough to loop.
+  const src = type === "sound" ? visual : `/api/clip/${visual}`;
+  const loop = type === "sound";
   const resumeAfterStop = useRef(false);
   const [status, setStatus] = useState("idle");
 
@@ -57,10 +60,11 @@ export default function AudioVisual({ visual, autoplay = false, silent = false, 
     setStatus("idle");
     const el = audio.current;
     if (!el) return;
-    if (externalAudioRef) el.src = `/api/clip/${visual}`;
+    if (externalAudioRef) el.src = src;
+    el.loop = loop;
     if (!autoplay || stop) return;
     el.play().catch(() => setStatus("error"));
-  }, [visual, autoplay, audio, externalAudioRef]);
+  }, [src, loop, autoplay, audio, externalAudioRef]);
 
   useEffect(() => {
     const el = audio.current;
@@ -91,7 +95,7 @@ export default function AudioVisual({ visual, autoplay = false, silent = false, 
 
   return (
     <div className="audio">
-      {!externalAudioRef && <audio ref={internalAudio} src={`/api/clip/${visual}`} preload="auto" />}
+      {!externalAudioRef && <audio ref={internalAudio} src={src} preload={autoplay ? "auto" : "none"} />}
       <button className="audio-btn ghost" onClick={toggle} aria-label="Lecteur de l'extrait" disabled={stop}>
         {paused ? "⏸ Extrait en pause" : LABELS[status]}
       </button>

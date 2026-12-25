@@ -3,14 +3,25 @@
 import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { useRoomState } from "./useEvents.js";
+import useWakeLock from "./useWakeLock.js";
 import QuestionVisual from "./question/index.jsx";
 import TimerBar from "./TimerBar.jsx";
 import AuthCard from "./AuthCard.jsx";
 import Header from "./Header.jsx";
 import Podium from "./Podium.jsx";
 import Standings from "./Standings.jsx";
+import Highlights from "./Highlights.jsx";
+import { levelsLabel } from "../../lib/questions/types.js";
+import { PASS_ANSWER } from "../../lib/game/pass.js";
 
-const LEVELS = { easy: "Facile", medium: "Moyen", hard: "Difficile" };
+const SOURCE_ICONS = { audio: "🎵", sound: "🎵", video: "🎬" };
+const SOURCE_TYPES = ["image", "audio", "sound", "video"];
+const TV_HINTS = {
+  audio: "📺 Écoute l'extrait sur la TV",
+  sound: "📺 Écoute le son sur la TV",
+  image: "📺 L'image s'affiche sur la TV",
+  video: "📺 Regarde la vidéo sur la TV",
+};
 const LETTERS = ["A", "B", "C", "D"];
 
 async function api(path, data) {
@@ -42,6 +53,7 @@ export default function PlayerPad() {
   const kicked = Boolean(state?.kicked?.includes(user));
   const phase = state?.phase;
   const mode = state?.mode;
+  useWakeLock(Boolean(user && state && !kicked && (phase === "question" || phase === "reveal" || phase === "paused")));
 
   const run = async (key, action) => {
     if (busy) return;
@@ -188,7 +200,7 @@ export default function PlayerPad() {
       await api("/api/duel/challenge", {
         to: opponent.name,
         numQuestions: state.numQuestions,
-        level: state.level,
+        levels: state.levels,
       });
       setNotice(`⚔️ Revanche proposée à ${opponent.name}`);
     });
@@ -276,7 +288,8 @@ export default function PlayerPad() {
               ? `⚔️ Duel${state.players.find((p) => p.name !== user) ? ` contre ${state.players.find((p) => p.name !== user).name}` : ""}`
               : spectating ? "Entrée dans le lobby…" : "Choisis ton thème"}
           </h2>
-          <p className="center">{state.numQuestions} questions · Niveau : {LEVELS[state.level] ?? LEVELS.medium}</p>
+          <p className="center">{state.numQuestions} questions · Niveau : {levelsLabel(state.levels)}</p>
+          {state.killer && <p className="center">💀 Mode Killer : -50 points si tu te trompes ou si tu ne valides rien. « Je ne sais pas » : 0 point.</p>}
           {spectating && <p className="center">Si la partie ne s’ouvre pas automatiquement, réessaie depuis l’accueil.</p>}
           {!spectating && (
             <div className="theme-grid">
@@ -313,7 +326,16 @@ export default function PlayerPad() {
 
       {inQuestion && (
         <div className="question-wrap stack">
-          {!revealed && <TimerBar deadline={q.deadline} total={q.total} paused={state.paused} remaining={q.remaining} />}
+          {!revealed && (
+            <TimerBar
+              deadline={q.deadline}
+              total={q.total}
+              paused={state.paused}
+              remaining={q.remaining}
+              vibrate={!spectating && !myAnswered}
+              questionId={state.qIndex}
+            />
+          )}
           {state.paused && <p className="notice">⏸ Pause par l'hôte…</p>}
           {spectating && <p className="notice">👀 Mode spectateur — les réponses sont désactivées.</p>}
 
@@ -321,18 +343,21 @@ export default function PlayerPad() {
             <>
               <section className="card center">
                 <h2 className="title-l">
-                  {!result?.answered ? "Pas de réponse" : result.correct ? "Bravo ! 🎉" : "Presque ! 😅"}
+                  {result?.passed ? "Tu ne savais pas 🤷" : !result?.answered ? "Pas de réponse" : result.correct ? "Bravo ! 🎉" : "Presque ! 😅"}
                 </h2>
                 {result?.correct ? (
                   <p className="title-l">+{result.gained}</p>
                 ) : (
-                  <p>
-                    {q.freeText && result?.answered ? `Ta réponse : ${result.answer} · ` : ""}
-                    La bonne réponse était <b>{answerLabel}</b>
-                  </p>
+                  <>
+                    {result?.gained < 0 && <p className="title-l">{result.gained}</p>}
+                    <p>
+                      {q.freeText && result?.answer ? `Ta réponse : ${result.answer} · ` : ""}
+                      La bonne réponse était <b>{answerLabel}</b>
+                    </p>
+                  </>
                 )}
-                {(q.type === "image" || q.type === "audio") && q.source && (
-                  <p className="small">{q.type === "audio" ? "🎵" : "📷"} {q.source}</p>
+                {SOURCE_TYPES.includes(q.type) && q.source && (
+                  <p className="small">{SOURCE_ICONS[q.type] ?? "📷"} {q.source}</p>
                 )}
               </section>
               <section className="card score-card">
@@ -349,7 +374,7 @@ export default function PlayerPad() {
               {state.mode === "party" ? (
                 <section className="card">
                   <p className="center"><b>
-                    {q.type === "audio" ? "📺 Écoute l'extrait sur la TV" : q.type === "image" ? "📺 L'image s'affiche sur la TV" : "📺 La question s'affiche sur la TV"}
+                    {TV_HINTS[q.type] ?? "📺 La question s'affiche sur la TV"}
                   </b></p>
                 </section>
               ) : (
@@ -399,6 +424,14 @@ export default function PlayerPad() {
                     );
                   })}
                 </div>
+              )}
+              {state.killer && !spectating && (!myAnswered || choice === PASS_ANSWER) && (
+                <button className="ghost" disabled={locked} aria-pressed={choice === PASS_ANSWER} onClick={() => submitAnswer(PASS_ANSWER)}>
+                  🤷 Je ne sais pas
+                </button>
+              )}
+              {state.killer && !spectating && !myAnswered && (
+                <p className="notice">💀 Mode Killer : -50 points si tu te trompes ou si tu ne valides rien. « Je ne sais pas » : 0 point.</p>
               )}
               {myAnswered ? (
                 <section className="card center">
@@ -470,6 +503,7 @@ export default function PlayerPad() {
             </div>
           )}
           <Standings players={state.final.ranking} me={user} />
+          <Highlights final={state.final} me={user} />
           {state.mode === "duel" && !spectating && <button onClick={rematch} disabled={Boolean(busy)}>⚔️ Proposer une revanche</button>}
           <a className="button ghost" href="/">Retour à l'accueil</a>
         </div>

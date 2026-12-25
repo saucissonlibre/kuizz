@@ -3,6 +3,8 @@
 import { useEffect, useMemo, useState } from "react";
 import QuestionVisual from "./question/index.jsx";
 
+const SOURCE_ICONS = { audio: "🎵", sound: "🎵", video: "🎬" };
+
 async function fetchCatalogue() {
   const r = await fetch("/api/questions");
   if (!r.ok) throw new Error("catalogue unavailable");
@@ -38,7 +40,7 @@ function QuestionCard({ q, themeName, picked, revealed, onPick }) {
           })}
         </div>
       )}
-      {revealed && q.source && <p className="notice">{q.type === "audio" ? "🎵" : "📷"} {q.source}</p>}
+      {revealed && q.source && <p className="notice">{SOURCE_ICONS[q.type] ?? "📷"} {q.source}</p>}
       {revealed && (
         <p className="notice">
           {freeText || picked === undefined ? "Réponse" : picked === q.answer ? "✅ Correct" : "❌ Faux"} — <b>{answer}</b>

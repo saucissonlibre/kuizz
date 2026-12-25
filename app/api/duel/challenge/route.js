@@ -11,9 +11,9 @@ export async function POST(req) {
   if (!player) return err("sign in required", 401);
   const limited = rateLimit(req, "duel-challenge", 20);
   if (!limited.ok) return err("too many requests", 429, { "Retry-After": String(limited.retryAfter) });
-  const { to, numQuestions, level } = await jsonBody(req);
+  const { to, numQuestions, levels, level } = await jsonBody(req);
   try {
-    await challengeDuel(player.name, to, { numQuestions, level });
+    await challengeDuel(player.name, to, { numQuestions, levels: levels ?? level });
     return ok({ ok: true });
   } catch (e) {
     return err(e.message, e.status ?? 400);

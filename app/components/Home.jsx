@@ -7,6 +7,7 @@ import Header from "./Header.jsx";
 import Logo from "./Logo.jsx";
 import Modal from "./Modal.jsx";
 import ChipGroup from "./ChipGroup.jsx";
+import { LEVELS, levelsLabel } from "../../lib/questions/types.js";
 import { sortByElo } from "./Leaderboard.jsx";
 
 const PHASES = {
@@ -16,13 +17,7 @@ const PHASES = {
   paused: "Pause",
 };
 
-const LEVELS = {
-  easy: "Facile",
-  medium: "Moyen",
-  hard: "Difficile",
-};
-
-const LEVEL_OPTIONS = Object.entries(LEVELS);
+const LEVEL_OPTIONS = Object.entries(LEVELS).map(([id, { label }]) => [id, label]);
 
 async function api(path, data) {
   const r = await fetch(path, {
@@ -41,7 +36,8 @@ export default function Home() {
   const [authLoading, setAuthLoading] = useState(true);
   const [numQ, setNumQ] = useState(10);
   const [qTimeout, setQTimeout] = useState(20);
-  const [partyLevel, setPartyLevel] = useState("medium");
+  const [partyLevels, setPartyLevels] = useState(["medium"]);
+  const [partyMode, setPartyMode] = useState("classic");
   const [partyCode, setPartyCode] = useState(null);
   const [live, setLive] = useState([]);
   const [opponent, setOpponent] = useState("");
@@ -49,7 +45,7 @@ export default function Home() {
   const [suggestOpen, setSuggestOpen] = useState(false);
   const [suggestActive, setSuggestActive] = useState(0);
   const [duelNum, setDuelNum] = useState(10);
-  const [duelLevel, setDuelLevel] = useState("medium");
+  const [duelLevels, setDuelLevels] = useState(["medium"]);
   const [incoming, setIncoming] = useState([]);
   const [activeDuels, setActiveDuels] = useState([]);
   const [sent, setSent] = useState([]);
@@ -183,7 +179,8 @@ export default function Home() {
     const d = await api("/api/party/create", {
       numQuestions: Number(numQ),
       questionMs: Number(qTimeout) * 1000,
-      level: partyLevel,
+      levels: partyLevels,
+      killer: partyMode === "killer",
     });
     setPartyCode(d.code);
   });
@@ -198,7 +195,7 @@ export default function Home() {
 
   const challenge = () => run("challenge", async () => {
     if (!chosen) throw new Error("Choisis un joueur qui existe dans la liste");
-    const config = { numQuestions: Number(duelNum), level: duelLevel };
+    const config = { numQuestions: Number(duelNum), levels: duelLevels };
     await api("/api/duel/challenge", { to: chosen.name, ...config });
     setSent((current) => [...current.filter((item) => item.to !== chosen.name), { to: chosen.name, config }]);
     setNotice(`⚔️ Défi envoyé à ${chosen.name}`);
@@ -297,6 +294,7 @@ export default function Home() {
                 <span className="meta">
                   {r.players} {r.players > 1 ? "joueurs" : "joueur"} · {PHASES[r.phase] ?? r.phase}
                   {r.phase !== "lobby" && ` · Q${Math.max(1, r.qIndex + 1)}/${r.numQuestions}`}
+                  {r.killer ? " · Mode Killer" : ""}
                 </span>
                 <a className="button ghost" href={`/play?code=${r.code}`}>{r.phase === "lobby" ? "Ouvrir" : "Regarder"}</a>
               </div>
@@ -321,7 +319,7 @@ export default function Home() {
             <div key={challenge.to} className="room-item invite">
               <b className="room-name">{challenge.to} 📨</b>
               <span className="meta">
-                invitation envoyée · {challenge.config?.numQuestions ?? 10} questions · Niveau : {LEVELS[challenge.config?.level] ?? LEVELS.medium}
+                invitation envoyée · {challenge.config?.numQuestions ?? 10} questions · Niveau : {levelsLabel(challenge.config?.levels ?? challenge.config?.level)}
               </span>
               <span className="actions">
                 <button className="ghost" onClick={() => withdraw(challenge)} disabled={Boolean(busy)}>Annuler</button>
@@ -332,7 +330,7 @@ export default function Home() {
             <div key={challenge.from} className="room-item invite">
               <b className="room-name">{challenge.from} 👋</b>
               <span className="meta">
-                te défie · {challenge.config?.numQuestions ?? 10} questions · Niveau : {LEVELS[challenge.config?.level] ?? LEVELS.medium}
+                te défie · {challenge.config?.numQuestions ?? 10} questions · Niveau : {levelsLabel(challenge.config?.levels ?? challenge.config?.level)}
               </span>
               <span className="actions">
                 <button onClick={() => respond(challenge, true)} disabled={Boolean(busy)}>Accepter</button>
@@ -371,14 +369,21 @@ export default function Home() {
               <p className="center">Ta partie est prête</p>
               <a className="button" href={`/play?code=${partyCode}`}>🎮 Jouer sur ce téléphone</a>
               <a className="button pink" href={`/tv?code=${partyCode}`} target="_blank" rel="noreferrer">📺 Ouvrir l'écran TV</a>
-              <p className="small">Les autres joueurs la trouveront dans « Parties en cours » sur leur page d’accueil. L’hôte doit aussi ouvrir la partie sur un téléphone pour répondre.</p>
+              <p className="small">Sur les autres téléphones, scanne le QR code sur la TV ou ouvre « Parties en cours » sur leur page d’accueil. L’hôte doit aussi ouvrir la partie sur un téléphone pour répondre.</p>
               <button className="ghost" onClick={() => { setPartyCode(null); closeModal(); }}>Fermer</button>
             </>
           ) : (
             <>
               <ChipGroup legend="Nombre de questions" name="nb" value={numQ} onChange={setNumQ} options={[10, 20, 30, 40, 50].map((n) => [n, n])} />
               <ChipGroup legend="Temps par question" name="temps" value={qTimeout} onChange={setQTimeout} options={[10, 20, 30, 45, 60].map((n) => [n, `${n} s`])} />
-              <ChipGroup legend="Niveau" name="niveau" value={partyLevel} onChange={setPartyLevel} options={LEVEL_OPTIONS} />
+              <ChipGroup legend="Niveaux (plusieurs choix possibles)" name="niveau" multiple value={partyLevels} onChange={setPartyLevels} options={LEVEL_OPTIONS} />
+              <ChipGroup
+                legend="Mode de jeu"
+                name="mode-de-jeu"
+                value={partyMode}
+                onChange={setPartyMode}
+                options={[["classic", "Classique"], ["killer", "Killer : -50 pts si faux ou sans réponse"]]}
+              />
               <p className="small">La partie apparaîtra automatiquement dans la liste des parties en cours.</p>
               <div className="notice" role="alert">{notice}</div>
               <button onClick={createParty} disabled={Boolean(busy)}>{busy === "create-party" ? "Création…" : "Créer la partie"}</button>
@@ -433,7 +438,7 @@ export default function Home() {
             )}
           </div>
           <ChipGroup legend="Nombre de questions" name="duel-nb" value={duelNum} onChange={setDuelNum} options={[4, 6, 10, 14, 20].map((n) => [n, n])} />
-          <ChipGroup legend="Niveau" name="duel-niveau" value={duelLevel} onChange={setDuelLevel} options={LEVEL_OPTIONS} />
+          <ChipGroup legend="Niveaux (plusieurs choix possibles)" name="duel-niveau" multiple value={duelLevels} onChange={setDuelLevels} options={LEVEL_OPTIONS} />
           <div className="notice" role="alert">{notice}</div>
           <button onClick={challenge} disabled={!chosen || Boolean(busy)}>Envoyer le défi</button>
           <button className="ghost" onClick={closeModal}>Annuler</button>

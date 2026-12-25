@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { useRoomState } from "./useEvents.js";
+import useWakeLock from "./useWakeLock.js";
 import QuestionVisual from "./question/index.jsx";
 import { unlockAudioElement } from "./question/AudioVisual.jsx";
 import TimerBar from "./TimerBar.jsx";
@@ -10,6 +11,10 @@ import Header from "./Header.jsx";
 import Podium from "./Podium.jsx";
 import Standings from "./Standings.jsx";
 import Waveform from "./question/Waveform.jsx";
+import Highlights from "./Highlights.jsx";
+import { useJingle } from "./useJingle.js";
+import { NOISY_TYPES, levelsLabel } from "../../lib/questions/types.js";
+import JoinQrCode from "./JoinQrCode.jsx";
 
 async function api(path, data) {
   const r = await fetch(path, {
@@ -26,7 +31,7 @@ function answerLabel(question) {
   return question.answerText ?? question.options?.[question.answer] ?? "";
 }
 
-const LEVELS = { easy: "Facile", medium: "Moyen", hard: "Difficile" };
+const SOURCE_ICONS = { audio: "🎵", sound: "🎵", video: "🎬" };
 const LETTERS = ["A", "B", "C", "D"];
 
 export default function TvScreen() {
@@ -35,10 +40,17 @@ export default function TvScreen() {
   const tvAudio = useRef(null);
   const [me, setMe] = useState(null);
   const [authLoading, setAuthLoading] = useState(true);
+  const [origin, setOrigin] = useState("");
   const [themes, setThemes] = useState([]);
   const [notice, setNotice] = useState("");
   const [busy, setBusy] = useState("");
   const { state, error: roomError, connected } = useRoomState(code);
+  const jingle = useJingle({
+    playing: state?.phase === "question" && !NOISY_TYPES.includes(state.question?.type),
+    question: state?.qIndex,
+    deadline: state?.question?.deadline,
+  });
+  useWakeLock(Boolean(state && (state.phase === "question" || state.phase === "reveal" || state.phase === "paused")));
 
   const run = async (key, action) => {
     if (busy) return;
@@ -54,6 +66,7 @@ export default function TvScreen() {
   };
 
   useEffect(() => {
+    setOrigin(window.location.origin);
     api("/api/me")
       .then((d) => setMe(d.player?.name ?? null))
       .catch(() => setMe(null))
@@ -128,12 +141,14 @@ export default function TvScreen() {
         {state.phase === "lobby" && (
           <>
             <span className="pill">{state.numQuestions} questions</span>
-            <span className="pill">Niveau : {LEVELS[state.level] ?? LEVELS.medium}</span>
+            <span className="pill">Niveau : {levelsLabel(state.levels)}</span>
+            {state.killer && <span className="pill">Mode Killer : -50 pts si faux ou sans réponse</span>}
           </>
         )}
         {inQuestion && (
           <>
             <span className="pill">Question {state.qIndex + 1} / {state.numQuestions}</span>
+            {state.killer && <span className="pill">Mode Killer : -50 pts si faux ou sans réponse</span>}
             <span className="pill">
               {themeIcon(q.theme)} {themeName(q.theme)}
               {q.owner ? ` · choix de ${q.owner}` : ""}
@@ -150,7 +165,14 @@ export default function TvScreen() {
         <div className="stack center">
           <h2 className="title-l">{state.mode === "duel" ? "⚔️ Préparez votre duel" : "Chacun choisit son thème"}</h2>
           {state.mode === "party" ? (
-            <p className="lead">Les joueurs peuvent ouvrir la partie depuis « Parties en cours » sur leur page d’accueil.</p>
+            <div className="join-panel">
+              {origin && <JoinQrCode value={`${origin}/play?code=${state.code}`} />}
+              <div>
+                <p className="lead">Scanne ce QR code avec ton téléphone pour rejoindre la partie.</p>
+                <p className="join-url small">{origin}/play?code={state.code}</p>
+                <p className="small">Tu peux aussi ouvrir « Parties en cours » sur ta page d’accueil.</p>
+              </div>
+            </div>
           ) : (
             <p className="lead">Les deux joueurs préparent leur duel sur leur téléphone.</p>
           )}
@@ -195,7 +217,7 @@ export default function TvScreen() {
           />
           <div className="prompt">{q.prompt}</div>
           {revealed && <p className="answer-intro">La réponse est...</p>}
-          {!revealed && q.type === "audio" && (
+          {!revealed && (q.type === "audio" || q.type === "sound") && (
             <section className="card">
               <Waveform playing={!state.paused} />
             </section>
@@ -223,7 +245,10 @@ export default function TvScreen() {
                     <h3>✗ Pas trouvé</h3>
                     <div className="respondents">
                       {respondentsOf((r) => !r.correct).map((name) => (
-                        <span key={name} className="pill">{name}</span>
+                        <span key={name} className="pill">
+                          {name}{state.results[name].passed ? " 🤷" : ""}
+                          {state.results[name].gained !== 0 && <span className="gain"> {state.results[name].gained}</span>}
+                        </span>
                       ))}
                     </div>
                   </section>
@@ -246,7 +271,11 @@ export default function TvScreen() {
                         {respondents.map((name) => (
                           <span key={name} className={`pill ${i === q.answer ? "answer-pill" : ""}`}>
                             {name}
-                            {i === q.answer && <span className="gain"> +{state.results[name].gained}</span>}
+                            {state.results[name].gained !== 0 && (
+                              <span className="gain">
+                                {state.results[name].gained > 0 ? ` +${state.results[name].gained}` : ` ${state.results[name].gained}`}
+                              </span>
+                            )}
                           </span>
                         ))}
                       </span>
@@ -256,14 +285,27 @@ export default function TvScreen() {
               })}
             </div>
           )}
+          {revealed && !q.freeText && state.killer && (
+            <div className="respondents">
+              {respondentsOf((r) => r.passed || !r.answered).map((name) => (
+                <span key={name} className="pill">
+                  {name} : {state.results[name].passed ? "🤷 je ne sais pas" : "pas de réponse"}
+                  {state.results[name].gained !== 0 && <span className="gain"> {state.results[name].gained}</span>}
+                </span>
+              ))}
+            </div>
+          )}
           {revealed && q.source && (
-            <p className="notice">{q.type === "audio" ? "🎵" : "📷"} {q.source}</p>
+            <p className="notice">{SOURCE_ICONS[q.type] ?? "📷"} {q.source}</p>
           )}
           {state.paused && <div className="paused-banner">⏸ Pause</div>}
           {hostPlayerControls}
           <div className="row">
             <p>{q.answered.length}/{state.players.length} ont répondu</p>
             <span className="flex-spacer" />
+            <button className="ghost" onClick={jingle.toggle} aria-pressed={jingle.on}>
+              {jingle.on ? "🎶 Jingle activé" : "🔇 Activer le jingle"}
+            </button>
             {canControl && (
               <>
                 {state.paused ? (
@@ -310,6 +352,7 @@ export default function TvScreen() {
             </div>
           )}
           <Standings players={state.final.ranking} />
+          <Highlights final={state.final} />
           <a className="button ghost self-center" href="/">Retour à l'accueil</a>
         </div>
       )}

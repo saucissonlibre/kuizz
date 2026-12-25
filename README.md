@@ -2,14 +2,18 @@
 
 Multiplayer trivia game to play with friends, built with Next.js (App Router), React, SQLite/Postgres and Web Push.
 
-- **Party mode** — a host creates a quiz (number of questions + per-question timeout + difficulty: easy, medium or hard), everyone joins with a room code on their phone, and the big screen goes on the TV. Each player picks a theme or random; questions alternate between players, and random draws each question from all themes. From the TV or from the phone's « Mode animateur », the host can pause/resume, skip ahead, end the game early (final ranking), kick a player from the lobby or an active game, or cancel a lobby. Guests can leave at any time (the host leaving closes the party), and latecomers can follow as spectators.
+- **Party mode** — a host creates a quiz (number of questions + per-question timeout + one or several difficulty levels among easy, medium and hard, which then take turns), everyone joins with the TV lobby's QR code or from the live-party list on their phone, and the big screen goes on the TV. Each player picks a theme or random; questions alternate between players, and random draws each question from all themes. An optional Killer mode subtracts 50 points for a wrong answer **and** for no answer at all; the « Je ne sais pas » button is the only way to pass a question for 0 points. From the TV or from the phone's « Mode animateur », the host can pause/resume, skip ahead, end the game early (final ranking), kick a player from the lobby or an active game, or cancel a lobby. Guests can leave at any time (the host leaving closes the party), and latecomers can follow as spectators.
 - **Live parties** — signed-in players see ongoing parties (code, host, players, progress) on the home page. The room-list API also requires an account.
 - **Duel mode** — challenge a registered player from live autocomplete. Leaving a started duel counts as a defeat. Challenges have configurable question count/difficulty, expire after one hour by default, and persist across restarts. The home page restores incoming and sent challenges (a sent one can be cancelled) and offers a Reprendre link for active duels, including after a push notification opened a closed app.
 - **Fair results** — options are shuffled server-side at draw time with the answer index remapped. Ties produce shared ranks and an explicit draw; Elo updates are zero-sum and transactional.
 - **Blindtest** — audio questions use 30-second Deezer previews. Players type either the track title or the artist; matching ignores case, accents and punctuation and accepts small typos using Levenshtein distance. Party phones direct players to the TV; duel phones can play the clip themselves. Pause/resume preserves the clip position. The TV host's Start action unlocks a persistent audio element, and blocked autoplay still offers a manual retry button.
-- **Image questions** — local photos appear on TVs and phones with the usual shuffled answer choices; image credits are revealed with the answer.
+- **No repeats** — draws serve never-played questions first, then the ones played longest ago. The history is stored with the rooms (`question_history` table), so it survives restarts and is shared by all parties and duels on the server.
+- **Image questions** — paintings, monuments, animals and portraits appear on TVs and phones with the usual shuffled answer choices; image credits are revealed with the answer.
 - **Leaderboard** (`/classement`) — global Elo rankings with a top-3 podium, sorted by Elo and then player name. Live and final party scoreboards are sorted by score, with shared ranks for ties.
-- **Spelling** — an Orthographe theme and question type ask players to choose the correct written form, with 20 questions at each difficulty.
+- **Sound and video questions** — spoken languages, instruments, famous tunes, spinning globes, constellations, picture reveals and « follow the ball » games, stored in `public/media/` and looped on the TV (on the phones in a duel). About 70% of the draws favour questions with a picture, a sound or a video.
+- **Waiting jingles** — the TV improvises a different tune for each question (`app/components/jingle.js`), except when the question itself plays a sound or a video. A button on the TV mutes it, and browsers need one tap or click on the TV page before they allow any sound.
+- **End-of-game trophies** — tongue-in-cheek awards (perfect category, last-sprint collapse, comeback, fastest finger…) and a table of figures, computed in `lib/game/highlights.js`.
+- **Spelling** — an Orthographe theme and question type ask players to choose the correct written form, with four-choice questions at each difficulty.
 - **Public gallery** (`/gallery`) — the complete answer key, grouped by type and filtered by theme/level. Anyone can open it without an account and reveal answers.
 - **Accounts** — username + password sign-up/sign-in (scrypt hashes, 30-day HttpOnly cookie sessions). New passwords require at least 8 characters; login and signup resolve case-variant usernames to the existing account.
 - **PWA + notifications** — installable app, static-shell caching, and a Web Push server API for duel challenges (the app has no button to subscribe). Offline caching does not make live gameplay available without a server connection.
@@ -20,9 +24,12 @@ Multiplayer trivia game to play with friends, built with Next.js (App Router), R
 questions/bank.json        # data-only question bank
 lib/auth.js                # accounts, admin checks, scrypt hashes + session helpers
 lib/rate-limit.js          # fixed-window in-memory rate limits
-lib/questions/types.js     # question TYPE registry (text, truefalse, flag, emoji, map, image, audio, spelling)
+lib/questions/types.js     # question TYPE registry (text, truefalse, flag, emoji, map, image, sound, video, audio, spelling)
 lib/questions/loader.js    # validates bank.json, including local image files, against the type registry
 lib/game/answer-matching.js # normalized Levenshtein matching for free-text audio answers
+lib/qr.js                  # local QR generation for TV party join links
+lib/game/draw.js           # draw queue: theme first, then least recently played question
+lib/game/history.js        # which questions were played, and when
 lib/game/questions.js      # server-side option shuffling with answer remapping
 lib/game/engine.js         # generic quiz flow, timers, scoring, ties, public state
 lib/game/modes/            # MODE plugins (party.js, duel.js)
@@ -38,7 +45,7 @@ scripts/*.test.mjs         # focused unit/integration-store tests
 scripts/smoke.mjs          # production-server end-to-end smoke test
 ```
 
-Adding a question type: add an entry in `lib/questions/types.js`, a visual component in `app/components/question/` (registered in `index.jsx`), and questions in `questions/bank.json`. Image questions also need a local file in `public/images/questions/`.
+Adding a question type: add an entry in `lib/questions/types.js`, a visual component in `app/components/question/` (registered in `index.jsx`), and questions in `questions/bank.json`. Image questions also need a local file in `public/images/questions/`; `sound` questions an `.mp3` in `public/media/sounds/` and `video` questions an `.mp4` (H.264) in `public/media/videos/`, with a file name that does not give the answer away.
 Adding a game mode: create `lib/game/modes/<mode>.js` and register it in `lib/game/modes/index.js`.
 
 Map silhouettes are generated with `npm run countries`; audio catalogue metadata is regenerated with `npm run clips`. The loader fails at startup for unknown maps, tracks, image paths, types, levels, or invalid answers.
@@ -53,11 +60,15 @@ Map silhouettes are generated with `npm run countries`; audio catalogue metadata
 
 The raw bank does not need balanced answer positions because every served question is shuffled server-side. The unit and smoke tests verify that shuffling always preserves the correct option.
 
+## Question sources and licences
+
+Part of `questions/bank.json` comes from [OpenQuizzDB](https://www.openquizzdb.org) (Philippe Bresoux) under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). See `questions/SOURCES.md` before redistributing the bank. Image credits are in `questions/IMAGE_SOURCES.md`, those of sounds, videos, maps and logos in `questions/MEDIA_SOURCES.md`.
+
 ## Blindtest clips
 
 `audio` questions store a Deezer track id in `visual` and a human-readable credit in `source`. `/api/clip/<id>` resolves a fresh preview and caches it until shortly before the signed URL expires. Only track ids listed in `lib/questions/clips.js` are served.
 
-Playback needs outbound HTTPS to `api.deezer.com` and the Deezer CDN at runtime. `npm run clips` validates ids, preview availability, and answer/credit consistency. Test every clip on the actual event device and network before a live party.
+Playback needs outbound HTTPS to `api.deezer.com` and the Deezer CDN at runtime. `npm run clips` validates ids, preview availability, and answer/credit consistency. Preview availability depends on the server's country, so run it from the region where the game is hosted. Test every clip on the actual event device and network before a live party.
 
 ## Image questions
 

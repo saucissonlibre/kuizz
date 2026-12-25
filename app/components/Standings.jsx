@@ -12,7 +12,9 @@ export default function Standings({ players, results, me, horizontal = false }) 
               {p.name === me ? " (toi)" : ""}
             </span>
             <span className="flex-spacer" />
-            {result?.correct && <span className="gain">+{result.gained}</span>}
+            {result && result.gained !== 0 && (
+              <span className="gain">{result.gained > 0 ? `+${result.gained}` : result.gained}</span>
+            )}
             <span>{p.score}</span>
           </li>
         );
