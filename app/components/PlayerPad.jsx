@@ -15,6 +15,7 @@ import TeamBoard from "./TeamBoard.jsx";
 import WeakestPad from "./WeakestPad.jsx";
 import { podiumEntries } from "./podium-entries.js";
 import { levelsLabel } from "../../lib/questions/types.js";
+import { YOUR_TURN, buzz } from "./buzz.js";
 import { PASS_ANSWER } from "../../lib/game/pass.js";
 import { ANSWER_SEPARATOR, BASE, BOTH_BONUS, REVEAL_SPEED } from "../../lib/game/points.js";
 
@@ -87,6 +88,12 @@ export default function PlayerPad() {
       if (current) setPicked(current.theme);
     }
   }, [state, user]);
+
+  // A new question is everybody's turn. The « Maillon faible » has its own turns.
+  const askedIndex = phase === "question" && state?.question && state.players.some((p) => p.name === user) ? state.qIndex : null;
+  useEffect(() => {
+    if (askedIndex !== null) buzz(YOUR_TURN);
+  }, [askedIndex]);
 
   useEffect(() => {
     setArtist("");
@@ -252,7 +259,7 @@ export default function PlayerPad() {
   const isHost = state.mode !== "duel" && state.host === user;
   const hostControls = isHost ? (
     <>
-      <button className="ghost" onClick={() => setAnimating((open) => !open)} aria-expanded={animating}>
+      <button className="ghost host-toggle" onClick={() => setAnimating((open) => !open)} aria-expanded={animating}>
         🎙️ {animating ? "Fermer le mode animateur" : "Mode animateur"}
       </button>
       {animating && (
@@ -291,16 +298,20 @@ export default function PlayerPad() {
   ) : null;
 
   const inQuestion = (state.phase === "question" || state.phase === "reveal" || state.phase === "paused") && Boolean(q);
+  const inGame = inQuestion || Boolean(state.weakest);
   // Stays true when the host pauses during a reveal.
   const revealed = q?.answer !== undefined;
   const locked = spectating || state.phase !== "question" || myAnswered || Boolean(busy);
 
   return (
-    <main className="phone stack">
+    <main className={`phone stack ${inGame ? "fit" : ""}`}>
       <Header>
         {inQuestion && <span className="pill">{state.qIndex + 1} / {state.numQuestions}</span>}
       </Header>
-      <p className="who">{myTeam ? `${myTeam.icon} ` : ""}<b>{user}</b>{myTeam ? ` · ${myTeam.name}` : ""}</p>
+      <div className="who-row">
+        <p className="who">{myTeam ? `${myTeam.icon} ` : ""}<b>{user}</b>{myTeam ? ` · ${myTeam.name}` : ""}</p>
+        {inGame && <button className="ghost small-button" onClick={quitGame} disabled={Boolean(busy)}>Quitter la partie</button>}
+      </div>
       {!connected && <p className="notice" role="status">Reconnexion au direct… les actions peuvent être refusées hors ligne.</p>}
       {roomError && state && <p className="notice" role="status">{roomError}</p>}
       <div className="notice" role="status" aria-live="polite">{notice}</div>
@@ -310,10 +321,10 @@ export default function PlayerPad() {
           <h2 className="title-l center">
             {state.mode === "duel"
               ? `⚔️ Duel${state.players.find((p) => p.name !== user) ? ` contre ${state.players.find((p) => p.name !== user).name}` : ""}`
-              : spectating ? "Entrée dans le lobby…" : "Choisis ton thème"}
+              : spectating ? "Entrée dans le lobby…" : weakest ? "Choisis un thème pour les autres" : "Choisis ton thème"}
           </h2>
           <p className="center">{weakest ? "🔗 Le maillon faible" : `${state.numQuestions} questions`} · Niveau : {levelsLabel(state.levels)}</p>
-          {state.killer && <p className="center">💀 Mode Killer : -50 points si tu te trompes ou si tu ne valides rien. « Je ne sais pas » : 0 point.</p>}
+          {state.killer && <p className="center">💀 Mode Killer : -50 points si tu te trompes. Sans réponse : 0 point.</p>}
           {state.teams && !spectating && (
             <>
               <p className="center">Choisis ton équipe. Une erreur coûte {penalty} points, « Je ne sais pas » n’en coûte aucun.</p>
@@ -356,7 +367,7 @@ export default function PlayerPad() {
               ))}
             </div>
           )}
-          {!spectating && <p className="center small">Aléatoire pioche les questions dans tous les thèmes.</p>}
+          {!spectating && <p className="center small">{weakest ? "Tu n’auras jamais de question sur le thème que tu choisis : elles seront pour les autres. " : ""}Aléatoire pioche les questions dans tous les thèmes.</p>}
           {state.mode === "duel" && !spectating ? (
             <>
               <p className="center">Les questions alternent entre les joueurs.</p>
@@ -384,7 +395,6 @@ export default function PlayerPad() {
             themeLabel={(id) => `${themeIcon(id)} ${themeName(id)}`}
           />
           {hostControls}
-          <button className="ghost small-button self-center" onClick={quitGame} disabled={Boolean(busy)}>Quitter la partie</button>
         </>
       )}
 
@@ -440,11 +450,10 @@ export default function PlayerPad() {
                 {q.owner ? `Question de ${q.owner} · ` : ""}{themeName(q.theme)}
               </p>
               {state.mode !== "duel" ? (
-                <section className="card">
-                  <p className="center"><b>
-                    {TV_HINTS[q.type] ?? "📺 La question s'affiche sur la TV"}
-                  </b></p>
-                </section>
+                <>
+                  <div className="prompt">{q.prompt}</div>
+                  {TV_HINTS[q.type] && <p className="small">{TV_HINTS[q.type]}</p>}
+                </>
               ) : (
                 <>
                   <QuestionVisual
@@ -458,7 +467,7 @@ export default function PlayerPad() {
                 </>
               )}
               {q.revealing && !myAnswered && !spectating && (
-                <p className="notice">⚡ L’image apparaît petit à petit : jusqu’à {BASE + REVEAL_SPEED} points si tu réponds vite !</p>
+                <p className="notice">⚡ Réponds vite : jusqu’à {BASE + REVEAL_SPEED} points !</p>
               )}
               {q.freeText ? (
                 <form
@@ -513,7 +522,7 @@ export default function PlayerPad() {
                 </button>
               )}
               {state.killer && !spectating && !myAnswered && (
-                <p className="notice">💀 Mode Killer : -50 points si tu te trompes ou si tu ne valides rien. « Je ne sais pas » : 0 point.</p>
+                <p className="notice">💀 Une erreur : -50 points. Sans réponse : 0.</p>
               )}
               {state.teams && !state.killer && !spectating && !myAnswered && (
                 <p className="small">Une erreur coûte {penalty} points à ton équipe. « Je ne sais pas » : 0 point.</p>
@@ -524,12 +533,11 @@ export default function PlayerPad() {
                   <p>En attente des autres joueurs…</p>
                 </section>
               ) : (
-                !spectating && !q.freeText && <p className="center small">Touche une réponse pour la verrouiller.</p>
+                !spectating && !q.freeText && <p className="center small touch-hint">Touche une réponse pour la verrouiller.</p>
               )}
             </>
           )}
           {hostControls}
-          <button className="ghost small-button self-center" onClick={quitGame} disabled={Boolean(busy)}>Quitter la partie</button>
         </div>
       )}
 

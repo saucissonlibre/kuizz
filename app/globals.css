@@ -419,3 +419,81 @@ button.chip.picked { background: var(--lime); border-color: var(--lime); color: 
   }
   .backdrop span, .waveform svg + svg { animation: none !important; }
 }
+
+/* ---------- a question always fits the screen ---------- */
+/* The picture takes whatever room is left, so that nothing has to be scrolled. */
+.fit { height: 100vh; height: 100dvh; overflow: hidden auto; padding-top: 12px; padding-bottom: max(12px, env(safe-area-inset-bottom)); gap: clamp(6px, 1.4vh, 16px); }
+.fit > * { flex: none; }
+.fit > .question-wrap, .fit > .fill { flex: 1 0 0; min-height: 0; }
+.fit .stack, .fit.stack { gap: clamp(6px, 1.4vh, 16px); }
+.fit p { margin: 0; }
+.fit .row { margin: 0; }
+.fit .question-wrap > *, .fit .fill > * { flex: none; }
+.fit .question-wrap > .question-image, .fit .question-wrap > .map-svg {
+  flex: 1 1 0; width: 100%; max-width: 100%; min-height: 90px; max-height: none;
+  border: 0; border-radius: 0; background: none;
+}
+.fit .question-wrap > .visual { font-size: min(9rem, 18vh); }
+.fit .waveform { height: clamp(40px, 14vh, 150px); }
+.fit .prompt { font-size: clamp(1.1rem, min(3.4vw, 4.8vh), 2.6rem); }
+.buzz-flash { position: fixed; inset: 0; z-index: 10; pointer-events: none; border: 14px solid var(--lime); animation: buzz 0.35s ease-in-out 3 both; }
+@keyframes buzz { from, to { opacity: 0; } 50% { opacity: 1; } }
+
+.tv.fit { max-width: 1500px; }
+.tv.fit .topbar { flex-wrap: nowrap; }
+.tv.fit .opts { gap: clamp(6px, 1.4vh, 16px); }
+.tv.fit .opt { min-height: clamp(48px, 10vh, 104px); padding: 4px 18px; font-size: clamp(1rem, min(2.4vw, 3.6vh), 1.8rem); }
+.tv.fit .answer-intro { display: none; }
+.tv.fit .title-l { font-size: clamp(1.1rem, min(3vw, 3.8vh), 2.2rem); }
+.tv.fit .row button { min-height: 40px; padding: 6px 16px; font-size: 0.8rem; }
+.tv.fit .standings.horizontal { gap: 6px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+.tv.fit .standings.horizontal li { padding: 4px 10px; }
+.tv.fit .standings.horizontal .standings-name { font-size: 1rem; }
+.tv.fit .card { padding: 12px 16px; }
+.tv.fit .host-players { position: relative; text-align: left; }
+/* Opens upwards, over the question, instead of pushing it off the screen. */
+.tv.fit .host-players[open]::details-content { position: absolute; z-index: 5; bottom: 100%; left: 0; width: 320px; max-height: 60vh; overflow: auto; padding: 8px 14px; border: 1px solid var(--line); border-radius: 14px; background: #1b0f4a; }
+.tv.fit .question-wrap > .row:last-child { margin-top: auto; }
+.tv.fit .title-xl { font-size: clamp(1.4rem, min(5vw, 7vh), 4rem); }
+.tv.fit .title-xl, .tv.fit .title-l { margin: 0; }
+.tv.fit .weakest-stage .question-wrap { min-height: 0; }
+.tv.fit .weakest-stage .opt { flex-direction: row; align-items: center; justify-content: flex-start; gap: 12px; }
+
+.weakest-bar .card { min-width: 0; }
+.tv.fit .weakest-bar .card { flex-direction: row; justify-content: center; align-items: baseline; gap: 12px; padding: 6px 12px; }
+.tv.fit .weakest-stage { flex: 1 1 0; min-height: 0; grid-template: minmax(0, 1fr) / 110px minmax(0, 1fr) 190px; align-items: stretch; }
+.tv.fit .weakest-stage.finale { grid-template-columns: minmax(0, 1fr) 190px; }
+.tv.fit .chain { justify-content: center; gap: clamp(3px, 0.9vh, 8px); }
+.tv.fit .chain li { padding: clamp(1px, 0.7vh, 8px) 6px; font-size: clamp(0.8rem, 2.2vh, 1.1rem); }
+.turns { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; justify-content: center; gap: clamp(3px, 0.9vh, 8px); min-height: 0; overflow: hidden auto; }
+.turns li { padding: clamp(2px, 0.8vh, 8px) 12px; border: 1.5px solid var(--line); border-radius: 14px; background: var(--well); overflow-wrap: anywhere; line-height: 1.2; }
+.turns li .small { display: block; }
+.turns .now { background: var(--lime); border-color: var(--lime); color: var(--ink); font-size: 1.25rem; }
+.turns .next { border: 2.5px solid var(--pink); font-size: 1.1rem; }
+.turns .gone { opacity: 0.45; text-decoration: line-through; }
+
+.phone.fit .opts { gap: clamp(6px, 1.2vh, 14px); }
+.phone.fit .opt { min-height: clamp(44px, 8.5vh, 82px); padding: 4px 14px; font-size: clamp(1rem, 2.6vh, 1.3rem); }
+.phone.fit button:not(.opt) { min-height: 42px; padding: 6px 16px; }
+.phone.fit .card { padding: 10px 14px; }
+.phone.fit section.card { gap: 8px; }
+.phone.fit .free-answer { gap: 6px; }
+.phone.fit input { min-height: 44px; }
+.phone.fit .weakest-bar { gap: 6px; }
+.phone.fit .bank-button { min-height: 72px; }
+.who-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.who-row .who { overflow-wrap: anywhere; }
+.phone.fit .who-row button { min-height: 32px; padding: 2px 12px; font-size: 0.6rem; flex: none; }
+.phone.fit button.host-toggle { min-height: 34px; padding: 2px 12px; font-size: 0.65rem; }
+.phone.fit .vote-list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.phone.fit .vote-list > :last-child { grid-column: 1 / -1; }
+.phone.fit .vote-list button { padding: 6px 10px; overflow-wrap: anywhere; }
+@media (max-height: 640px) { .phone.fit .touch-hint, .phone.fit .free-answer .small { display: none; } }
+.phone.fit .team-board { gap: 6px; grid-template-columns: 1fr 1fr; }
+.phone.fit .team-board > li { padding: 6px 10px; }
+.phone.fit .standings { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.phone.fit .standings li { padding: 4px 8px; gap: 6px; font-size: 0.8rem; }
+.phone.fit .standings-rank { min-width: 14px; }
+@media (max-height: 640px) { .phone.fit .topbar { display: none; } }
+@media (max-height: 700px) { .phone.fit .touch-hint { display: none; } }
+@media (max-height: 600px) { .phone.fit .owner-tag { display: none; } }

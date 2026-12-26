@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import QuestionVisual from "./question/index.jsx";
 import TimerBar from "./TimerBar.jsx";
+import { YOUR_TURN, buzz } from "./buzz.js";
 import useNow, { clock } from "./useNow.js";
 
 const LETTERS = ["A", "B", "C", "D"];
@@ -44,7 +45,7 @@ function Comeback({ wl, mine, now, paused, busy, send, answer }) {
           <div className="timer"><div style={{ width: `${Math.min(100, ((now - mine.startedAt) / mine.total) * 100)}%` }} /></div>
           <span className="small center">{mine.done} bonne{mine.done > 1 ? "s" : ""} réponse{mine.done > 1 ? "s" : ""} · une seule erreur et tout s’arrête</span>
         </section>
-        <TimerBar deadline={q.deadline} total={q.total} paused={paused} remaining={q.deadline - now} />
+        <TimerBar deadline={q.deadline} total={q.total} paused={paused} remaining={q.deadline - now} vibrate questionId={q.id} />
         <QuestionVisual key={q.id} type={q.type} visual={q.visual} autoplay />
         <div className="prompt">{q.prompt}</div>
         <Options key={`o${q.id}`} question={q} disabled={paused} onAnswer={answer} />
@@ -80,10 +81,12 @@ export default function WeakestPad({ state, user, busy, send, sendAnswer, themeL
   const myTurn = phase === "question" && q?.player === user;
   const amount = wl.chain > 0 ? wl.steps[wl.chain - 1] : 0;
   const left = Math.max(0, wl.deadline - now);
+  // Somebody on their way back needs the whole screen for the question.
+  const returning = Boolean(wl.comebacks[user]?.question);
 
   useEffect(() => setVote(null), [wl.round]);
   useEffect(() => {
-    if (myTurn || (phase === "vote" && active)) navigator.vibrate?.([150, 80, 150]);
+    if (myTurn || (phase === "vote" && active)) buzz(YOUR_TURN);
   }, [myTurn, phase, active]);
 
   const castVote = async (target) => {
@@ -92,20 +95,20 @@ export default function WeakestPad({ state, user, busy, send, sendAnswer, themeL
 
   return (
     <div className="question-wrap stack">
-      <div className="weakest-bar">
+      {!returning && <div className="weakest-bar">
         <div className="card"><span className="small">Cagnotte</span><b>{wl.pot} €</b></div>
         {!final && <div className="card"><span className="small">Chaîne</span><b>{amount} €</b></div>}
         {!final && wl.roundDeadline && phase !== "vote" && phase !== "verdict" && (
           <div className="card"><span className="small">Manche {wl.round}</span><b>{clock(Math.min(wl.roundMs, wl.roundDeadline - now))}</b></div>
         )}
-      </div>
+      </div>}
       {state.paused && <p className="notice">⏸ Pause par l’hôte…</p>}
       {wl.news && <p key={wl.news.id} className="notice news">{wl.news.icon} {wl.news.text}</p>}
       {!playing && <p className="notice">👀 Mode spectateur</p>}
 
       {playing && !active ? (
         <>
-          {phase === "verdict" && verdict.out === user && <section className="card center"><h2 className="title-l">👋</h2><p>{verdict.text}</p></section>}
+          {phase === "verdict" && verdict.out === user && !returning && <section className="card center"><h2 className="title-l">👋</h2><p>{verdict.text}</p></section>}
           <Comeback wl={wl} mine={wl.comebacks[user] ?? { total: 60_000 }} now={now} paused={state.paused} busy={busy} send={send} answer={sendAnswer} />
         </>
       ) : myTurn ? (
@@ -119,7 +122,7 @@ export default function WeakestPad({ state, user, busy, send, sendAnswer, themeL
       ) : phase === "vote" && active && wl.vote.candidates.includes(user) ? (
         <>
           <h2 className="title-l">🗳️ Qui est le maillon faible ?</h2>
-          <TimerBar deadline={wl.deadline} total={wl.total} paused={state.paused} remaining={left} />
+          <TimerBar deadline={wl.deadline} total={wl.total} paused={state.paused} remaining={left} vibrate={vote === null} questionId={`v${wl.round}`} />
           <p>Ton vote reste secret jusqu’au verdict. Tu peux le changer tant que tout le monde n’a pas voté.</p>
           <div className="vote-list">
             {wl.vote.candidates.filter((name) => name !== user).map((name) => (
@@ -156,7 +159,7 @@ export default function WeakestPad({ state, user, busy, send, sendAnswer, themeL
           ) : phase === "vote" ? (
             <section className="card center"><p>Le groupe vote…</p></section>
           ) : phase === "question" ? (
-            <section className="card center"><p>🎤 <b>{q.player}</b> répond. {active && !final ? "Pas le droit de souffler !" : ""}</p></section>
+            <section className="card center"><p>🎤 <b>{q.player}</b> répond. {active && !final ? "Pas le droit de souffler !" : ""}</p>{wl.turns[1] && <p>Ensuite : <b>{wl.turns[1] === user ? "toi, tiens-toi prêt !" : wl.turns[1]}</b></p>}</section>
           ) : phase === "intro" ? (
             <section className="card center">
               <h2>{final ? "⚔️ La finale" : `Manche ${wl.round}`}</h2>

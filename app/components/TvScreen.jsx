@@ -165,7 +165,6 @@ export default function TvScreen() {
       )}
     </>
   );
-  const hostButtons = <div className="row end">{hostButtonList}</div>;
 
   const q = state.question;
   const inQuestion = (state.phase === "question" || state.phase === "reveal" || state.phase === "paused") && Boolean(q);
@@ -173,20 +172,20 @@ export default function TvScreen() {
   const respondentsOf = (test) => Object.entries(state.results ?? {}).filter(([, r]) => test(r)).map(([name]) => name);
 
   return (
-    <main className="tv stack">
+    <main className={`tv stack ${inQuestion || state.weakest ? "fit" : ""}`}>
       <audio ref={tvAudio} preload="auto" />
       <Header>
         {state.phase === "lobby" && (
           <>
             <span className="pill">{weakest ? "🔗 Le maillon faible" : `${state.numQuestions} questions`}</span>
             <span className="pill">Niveau : {levelsLabel(state.levels)}</span>
-            {state.killer && <span className="pill">Mode Killer : -50 pts si faux ou sans réponse</span>}
+            {state.killer && <span className="pill">Mode Killer : -50 pts par erreur</span>}
           </>
         )}
         {inQuestion && (
           <>
             <span className="pill">Question {state.qIndex + 1} / {state.numQuestions}</span>
-            {state.killer && <span className="pill">Mode Killer : -50 pts si faux ou sans réponse</span>}
+            {state.killer && <span className="pill">Mode Killer : -50 pts par erreur</span>}
             <span className="pill">
               {themeIcon(q.theme)} {themeName(q.theme)}
               {q.owner ? ` · choix de ${q.owner}` : ""}
@@ -201,7 +200,7 @@ export default function TvScreen() {
 
       {state.phase === "lobby" && (
         <div className="stack center">
-          <h2 className="title-l">{state.mode === "duel" ? "⚔️ Préparez votre duel" : "Chacun choisit son thème"}</h2>
+          <h2 className="title-l">{state.mode === "duel" ? "⚔️ Préparez votre duel" : weakest ? "Chacun choisit un thème… pour les autres" : "Chacun choisit son thème"}</h2>
           {state.mode !== "duel" ? (
             <div className="join-panel">
               {origin && <JoinQrCode value={`${origin}/play?code=${state.code}`} />}
@@ -257,8 +256,7 @@ export default function TvScreen() {
       {state.weakest && (
         <>
           <WeakestTv state={state} audioRef={tvAudio} themeLabel={(id) => `${themeIcon(id)} ${themeName(id)}`} />
-          {hostPlayerControls}
-          {hostButtons}
+          <div className="row">{hostPlayerControls}<span className="flex-spacer" />{hostButtonList}</div>
         </>
       )}
 
@@ -357,8 +355,8 @@ export default function TvScreen() {
             <p className="notice">{SOURCE_ICONS[q.type] ?? "📷"} {q.source}</p>
           )}
           {state.paused && <div className="paused-banner">⏸ Pause</div>}
-          {hostPlayerControls}
           <div className="row">
+            {hostPlayerControls}
             <p>{q.answered.length}/{state.players.length} ont répondu</p>
             <span className="flex-spacer" />
             {hostButtonList}

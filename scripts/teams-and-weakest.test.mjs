@@ -66,8 +66,12 @@ test("a team game needs two teams, and killer keeps its own penalty", (t) => {
   assert.throws(() => act(room, "start", "ana"), /deux équipes/);
   act(room, "pickTeam", "bob", { team: "blue" });
   act(room, "start", "ana");
-  act(room, "next", "ana");
+  // A free-text question takes a string, the others an option.
+  const { freeText, answer } = room.current;
+  act(room, "answer", "ana", { answer: freeText ? "zzz" : (answer + 1) % 2 });
+  if (room.phase === "question") act(room, "next", "ana");
   assert.equal(room.results.ana.gained, -50);
+  assert.equal(room.results.bob.gained, 0);
 });
 
 test("without teams, a wrong answer still costs nothing", (t) => {
@@ -125,6 +129,30 @@ test("players answer in turn; a mistake loses what is not banked", (t) => {
   assert.equal(room.wl.chain, 0);
   assert.equal(room.wl.pot, CHAIN[1]);
   assert.equal(play(room, true), "ana");
+});
+
+test("nobody is asked about the theme they picked, and the TV knows who is next", (t) => {
+  const names = ["ana", "bob", "cid"];
+  const room = weakest.create({ username: "ana", questionMs: 60_000, roundMs: 600_000 });
+  cleanup(t, room);
+  for (const name of names.slice(1)) act(room, "join", name);
+  const themes = { ana: "animals", bob: "science", cid: "history" };
+  for (const name of names) act(room, "pickTheme", name, { theme: themes[name] });
+  act(room, "start", "ana");
+  const asked = new Set();
+  for (let i = 0; i < 45; i++) {
+    const player = play(room, true);
+    assert.notEqual(room.wl.current.theme, themes[player]);
+    asked.add(room.wl.current.theme);
+    const { turns } = publicState(room).weakest;
+    assert.equal(turns[0], room.wl.next);
+    assert.deepEqual([...turns].sort(), names);
+  }
+  assert.deepEqual([...asked].sort(), Object.values(themes).sort());
+  eliminate(room, "cid");
+  assert.equal(act(room, "comeback", "cid"), true);
+  assert.notEqual(room.wl.comebacks.cid.question.theme, "history");
+  assert.equal(publicState(room).weakest.turns.includes("cid"), false);
 });
 
 test("a full chain goes to the bank on its own", (t) => {

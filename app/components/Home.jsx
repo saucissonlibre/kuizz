@@ -22,7 +22,7 @@ const PHASES = {
 
 const MODE_HELP = {
   classic: "Tout le monde répond à chaque question, le plus rapide marque le plus.",
-  killer: "-50 points pour une erreur ou une absence de réponse.",
+  killer: "-50 points pour une erreur, 0 sans réponse.",
   weakest: "À partir de 3 joueurs. Chacun son tour, vous faites monter une cagnotte commune, puis le groupe vote pour éliminer quelqu’un. Une minute sans faute sur son téléphone, et l’éliminé revient.",
 };
 

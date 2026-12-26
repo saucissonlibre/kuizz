@@ -14,7 +14,7 @@ Every question carries a short credit in `source`, shown with the answer. Files 
 | `videos/avion-*.mp4`, `contour-*.mp4` | Animated for Kuizz from [Natural Earth](https://www.naturalearthdata.com) data (`world-atlas`) | Public domain |
 | `videos/drapeau-*.mp4` | Animated for Kuizz from [flag-icons](https://github.com/lipis/flag-icons) | MIT |
 | `videos/emoji-*.mp4`, `disparu-*.mp4` | Animated for Kuizz with [Noto Color Emoji](https://github.com/googlefonts/noto-emoji) by Google | OFL 1.1 |
-| `videos/calcul-*`, `des-*`, `mot-*`, `planete-*` | Made for Kuizz | — |
+| `videos/calcul-*`, `des-*`, `planete-*` | Made for Kuizz | — |
 | `videos/zoom-*.mp4` | Progressive reveals of the photos listed in `IMAGE_SOURCES.md`; the credit and licence of the original photo apply, including share-alike | See each question |
 | `images/questions/carte-dep-*`, `carte-reg-*`, `carte-prov-*` | [@svg-maps](https://github.com/VictorCazanave/svg-maps), one area highlighted | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | `images/questions/carte-etat-*` | [us-atlas](https://github.com/topojson/us-atlas), from US Census Bureau data | ISC, public domain data |

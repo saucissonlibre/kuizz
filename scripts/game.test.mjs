@@ -97,7 +97,7 @@ test("correct answers score using each player's own response time", (t) => {
   assert.equal(room.results.bob.gained, 80);
 });
 
-test("killer mode penalizes wrong and missing answers", () => {
+test("killer mode penalizes wrong answers, not missing ones", () => {
   for (const killer of [false, true]) {
     const room = {
       ...answerRoom(),
@@ -118,8 +118,8 @@ test("killer mode penalizes wrong and missing answers", () => {
       assert.equal(room.results.alice.gained, killer ? -50 : 0);
       assert.equal(room.players.get("alice").score, killer ? -50 : 0);
       assert.equal(room.results.bob.answered, false);
-      assert.equal(room.results.bob.gained, killer ? -50 : 0);
-      assert.equal(room.players.get("bob").score, killer ? -50 : 0);
+      assert.equal(room.results.bob.gained, 0);
+      assert.equal(room.players.get("bob").score, 0);
     } finally {
       clearTimers(room);
     }
@@ -142,7 +142,7 @@ test("je ne sais pas is free in killer mode and refused elsewhere", () => {
       assert.equal(submitAnswer(room, "alice", freeText ? "Queen" : 2), false);
       reveal(room);
       assert.deepEqual(room.results.alice, { correct: false, gained: 0, answered: true, passed: true, answer: null, ms: null });
-      assert.equal(room.results.bob.gained, -50);
+      assert.equal(room.results.bob.gained, 0);
     } finally {
       clearTimers(room);
     }

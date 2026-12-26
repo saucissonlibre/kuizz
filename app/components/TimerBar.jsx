@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { HURRY, buzz } from "./buzz.js";
 import { getTimeLeft, shouldVibrate } from "./timer-utils.js";
 
 export default function TimerBar({ deadline, total, paused, remaining, vibrate = false, questionId = null }) {
@@ -16,7 +17,7 @@ export default function TimerBar({ deadline, total, paused, remaining, vibrate =
   }, [deadline, paused, remaining]);
 
   useEffect(() => {
-    if (typeof navigator.vibrate !== "function" || !shouldVibrate({
+    if (!shouldVibrate({
       enabled: vibrate,
       paused,
       deadline,
@@ -25,7 +26,7 @@ export default function TimerBar({ deadline, total, paused, remaining, vibrate =
       warnedQuestionId: warnedQuestion.current,
     })) return;
     warnedQuestion.current = questionId;
-    navigator.vibrate([200, 100, 200]);
+    buzz(HURRY);
   }, [deadline, left, paused, questionId, remaining, vibrate]);
 
   const pct = total > 0 ? Math.min(100, Math.max(0, (left / total) * 100)) : 0;

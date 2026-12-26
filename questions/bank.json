@@ -319,9 +319,8 @@
     {
       "theme": "geography",
       "level": "easy",
-      "type": "emoji",
+      "type": "text",
       "prompt": "Quel est le plus grand désert chaud du monde ?",
-      "visual": "🏜️",
       "options": [
         "Gobi",
         "Sahara",
@@ -514,16 +513,15 @@
     {
       "theme": "geography",
       "level": "medium",
-      "type": "emoji",
-      "prompt": "Dans quel pays se trouve ce monument ? (mont Fuji)",
-      "visual": "🗻",
+      "type": "text",
+      "prompt": "Dans quel pays se trouve le mont Fuji ?",
       "options": [
-        "Chine",
         "Japon",
+        "Chine",
         "Corée du Sud",
         "Indonésie"
       ],
-      "answer": 1
+      "answer": 0
     },
     {
       "theme": "geography",
@@ -708,20 +706,6 @@
     {
       "theme": "science",
       "level": "easy",
-      "type": "emoji",
-      "prompt": "Quel gaz les plantes absorbent-elles pour la photosynthèse ?",
-      "visual": "🌱",
-      "options": [
-        "L'oxygène",
-        "L'azote",
-        "Le dioxyde de carbone",
-        "L'hydrogène"
-      ],
-      "answer": 2
-    },
-    {
-      "theme": "science",
-      "level": "easy",
       "type": "text",
       "prompt": "Combien de pattes a une araignée ?",
       "options": [
@@ -766,20 +750,6 @@
       "options": [
         "Vrai",
         "Faux"
-      ],
-      "answer": 1
-    },
-    {
-      "theme": "science",
-      "level": "easy",
-      "type": "emoji",
-      "prompt": "Quel astre voit-on sur ce visuel ?",
-      "visual": "🌙",
-      "options": [
-        "Le Soleil",
-        "La Lune",
-        "Mars",
-        "Europe"
       ],
       "answer": 1
     },
@@ -895,20 +865,6 @@
         "Jupiter",
         "Neptune",
         "Uranus"
-      ],
-      "answer": 1
-    },
-    {
-      "theme": "science",
-      "level": "medium",
-      "type": "emoji",
-      "prompt": "Quel phénomène naturel est représenté sur ce visuel ?",
-      "visual": "🌪️",
-      "options": [
-        "Un ouragan",
-        "Une tornade",
-        "Un tsunami",
-        "Une tempête de sable"
       ],
       "answer": 1
     },
@@ -1108,9 +1064,8 @@
     {
       "theme": "history",
       "level": "easy",
-      "type": "emoji",
+      "type": "text",
       "prompt": "Quelle reine de France a été guillotinée en 1793 ?",
-      "visual": "👑",
       "options": [
         "Marie-Antoinette",
         "Catherine de Médicis",
@@ -1250,9 +1205,8 @@
     {
       "theme": "history",
       "level": "medium",
-      "type": "emoji",
+      "type": "text",
       "prompt": "Dans quel pays la Renaissance a-t-elle débuté ?",
-      "visual": "🎨",
       "options": [
         "France",
         "Angleterre",
@@ -1442,9 +1396,8 @@
     {
       "theme": "movies",
       "level": "easy",
-      "type": "emoji",
+      "type": "text",
       "prompt": "Quelle saga contient la citation 'Que la Force soit avec toi' ?",
-      "visual": "⚔️",
       "options": [
         "Star Trek",
         "Star Wars",
@@ -1495,9 +1448,8 @@
     {
       "theme": "movies",
       "level": "easy",
-      "type": "emoji",
+      "type": "text",
       "prompt": "Dans Le Roi lion, qui est le père de Simba ?",
-      "visual": "🦁",
       "options": [
         "Scar",
         "Mufasa",
@@ -1637,9 +1589,8 @@
     {
       "theme": "movies",
       "level": "medium",
-      "type": "emoji",
+      "type": "text",
       "prompt": "Quel film de 2019 met en scène un clown ?",
-      "visual": "🃏",
       "options": [
         "It",
         "Joker",
@@ -1842,9 +1793,8 @@
     {
       "theme": "music",
       "level": "easy",
-      "type": "emoji",
+      "type": "text",
       "prompt": "Quel instrument possède généralement 6 cordes ?",
-      "visual": "🎸",
       "options": [
         "Le violon",
         "La guitare",
@@ -1913,20 +1863,6 @@
         "The Beatles",
         "The Who",
         "Pink Floyd"
-      ],
-      "answer": 1
-    },
-    {
-      "theme": "music",
-      "level": "easy",
-      "type": "emoji",
-      "prompt": "Quel instrument est représenté ?",
-      "visual": "🎹",
-      "options": [
-        "Un accordéon",
-        "Un piano",
-        "Un orgue",
-        "Un clavecin"
       ],
       "answer": 1
     },
@@ -2022,9 +1958,8 @@
     {
       "theme": "music",
       "level": "medium",
-      "type": "emoji",
+      "type": "text",
       "prompt": "De quel pays vient le reggae ?",
-      "visual": "🇯🇲",
       "options": [
         "Cuba",
         "La Jamaïque",
@@ -2229,9 +2164,8 @@
     {
       "theme": "sports",
       "level": "easy",
-      "type": "emoji",
+      "type": "text",
       "prompt": "Quel sport utilise un volant ?",
-      "visual": "🏸",
       "options": [
         "Le squash",
         "Le badminton",
@@ -2354,20 +2288,6 @@
         "Jan Ullrich"
       ],
       "answer": 0
-    },
-    {
-      "theme": "sports",
-      "level": "medium",
-      "type": "emoji",
-      "prompt": "Quel sport utilise ce type d'engin ?",
-      "visual": "🎽",
-      "options": [
-        "Le cyclisme",
-        "L'athlétisme",
-        "La natation",
-        "L'aviron"
-      ],
-      "answer": 1
     },
     {
       "theme": "sports",
@@ -2550,9 +2470,8 @@
     {
       "theme": "food",
       "level": "easy",
-      "type": "emoji",
+      "type": "text",
       "prompt": "De quel pays la pizza est-elle originaire ?",
-      "visual": "🍕",
       "options": [
         "USA",
         "France",
@@ -2616,9 +2535,8 @@
     {
       "theme": "food",
       "level": "easy",
-      "type": "emoji",
+      "type": "text",
       "prompt": "Que produisent les abeilles ?",
-      "visual": "🐝",
       "options": [
         "Du lait",
         "Du miel",
@@ -2667,9 +2585,8 @@
     {
       "theme": "food",
       "level": "easy",
-      "type": "emoji",
+      "type": "text",
       "prompt": "Quel plat japonais est constitué de roulés de riz et de poisson cru ?",
-      "visual": "🍣",
       "options": [
         "Les sushis",
         "Les nem",
@@ -2733,9 +2650,8 @@
     {
       "theme": "food",
       "level": "medium",
-      "type": "emoji",
+      "type": "text",
       "prompt": "De quel pays provient le kebab ?",
-      "visual": "🥙",
       "options": [
         "Turquie",
         "Grèce",
@@ -2912,9 +2828,8 @@
     {
       "theme": "animals",
       "level": "easy",
-      "type": "emoji",
+      "type": "text",
       "prompt": "Quel est le plus grand animal terrestre ?",
-      "visual": "🐘",
       "options": [
         "Le rhinocéros",
         "L'hippopotame",
@@ -2965,9 +2880,8 @@
     {
       "theme": "animals",
       "level": "easy",
-      "type": "emoji",
+      "type": "text",
       "prompt": "Quel animal est traditionnellement appelé le roi de la jungle ?",
-      "visual": "🦁",
       "options": [
         "Le tigre",
         "Le lion",
@@ -3016,9 +2930,8 @@
     {
       "theme": "animals",
       "level": "easy",
-      "type": "emoji",
+      "type": "text",
       "prompt": "Quel insecte produit la soie ?",
-      "visual": "🐛",
       "options": [
         "L'abeille",
         "Le ver à soie",
@@ -3065,20 +2978,6 @@
         "4"
       ],
       "answer": 2
-    },
-    {
-      "theme": "animals",
-      "level": "medium",
-      "type": "emoji",
-      "prompt": "Quel animal est représenté ?",
-      "visual": "🦒",
-      "options": [
-        "Le zèbre",
-        "La girafe",
-        "L'antilope",
-        "Le guépard"
-      ],
-      "answer": 1
     },
     {
       "theme": "animals",
@@ -4078,9 +3977,8 @@
     {
       "theme": "science",
       "level": "easy",
-      "type": "emoji",
+      "type": "text",
       "prompt": "Quel phénomène lumineux se voit surtout près des pôles ?",
-      "visual": "🌌",
       "options": [
         "Un halo solaire",
         "Une aurore boréale",
@@ -4719,20 +4617,6 @@
     {
       "theme": "music",
       "level": "easy",
-      "type": "emoji",
-      "prompt": "Quel instrument à vent est représenté ?",
-      "visual": "🎺",
-      "options": [
-        "Le tuba",
-        "La trompette",
-        "Le trombone",
-        "Le cor"
-      ],
-      "answer": 1
-    },
-    {
-      "theme": "music",
-      "level": "easy",
       "type": "text",
       "prompt": "Quel instrument à cordes se joue avec un archet ?",
       "options": [
@@ -5125,20 +5009,6 @@
     },
     {
       "theme": "food",
-      "level": "easy",
-      "type": "emoji",
-      "prompt": "Quel légume est représenté ?",
-      "visual": "🥕",
-      "options": [
-        "La carotte",
-        "La courgette",
-        "Le panais",
-        "La patate douce"
-      ],
-      "answer": 0
-    },
-    {
-      "theme": "food",
       "level": "medium",
       "type": "text",
       "prompt": "Quelle ville d'Italie est considérée comme la patrie de la pizza ?",
@@ -5327,20 +5197,6 @@
         "Faux"
       ],
       "answer": 0
-    },
-    {
-      "theme": "animals",
-      "level": "easy",
-      "type": "emoji",
-      "prompt": "Quel animal est représenté ?",
-      "visual": "🐧",
-      "options": [
-        "Le canard",
-        "Le manchot",
-        "Le pingouin",
-        "L'autruche"
-      ],
-      "answer": 1
     },
     {
       "theme": "animals",
@@ -5541,20 +5397,6 @@
         "William Shakespeare",
         "Victor Hugo",
         "Jean Racine"
-      ],
-      "answer": 1
-    },
-    {
-      "theme": "arts",
-      "level": "easy",
-      "type": "emoji",
-      "prompt": "Quel instrument de l'orchestre est représenté ?",
-      "visual": "🎻",
-      "options": [
-        "L'alto",
-        "Le violon",
-        "Le violoncelle",
-        "La contrebasse"
       ],
       "answer": 1
     },
@@ -78737,7 +78579,7 @@
       "answer": 0
     },
     {
-      "theme": "inventions",
+      "theme": "retro",
       "level": "medium",
       "type": "image",
       "prompt": "Qu'est-ce que c'est ?",
@@ -78752,7 +78594,7 @@
       "answer": 3
     },
     {
-      "theme": "inventions",
+      "theme": "retro",
       "level": "medium",
       "type": "image",
       "prompt": "Qu'est-ce que c'est ?",
@@ -78857,7 +78699,7 @@
       "answer": 3
     },
     {
-      "theme": "inventions",
+      "theme": "retro",
       "level": "medium",
       "type": "image",
       "prompt": "Qu'est-ce que c'est ?",
@@ -78887,7 +78729,7 @@
       "answer": 2
     },
     {
-      "theme": "inventions",
+      "theme": "games",
       "level": "easy",
       "type": "image",
       "prompt": "Qu'est-ce que c'est ?",
@@ -78902,7 +78744,7 @@
       "answer": 0
     },
     {
-      "theme": "inventions",
+      "theme": "retro",
       "level": "medium",
       "type": "image",
       "prompt": "Qu'est-ce que c'est ?",
@@ -79052,7 +78894,7 @@
       "answer": 1
     },
     {
-      "theme": "general",
+      "theme": "fashion",
       "level": "medium",
       "type": "image",
       "prompt": "Qu'est-ce que c'est ?",
@@ -79067,7 +78909,7 @@
       "answer": 0
     },
     {
-      "theme": "general",
+      "theme": "fashion",
       "level": "medium",
       "type": "image",
       "prompt": "Qu'est-ce que c'est ?",
@@ -79082,7 +78924,7 @@
       "answer": 1
     },
     {
-      "theme": "general",
+      "theme": "fashion",
       "level": "medium",
       "type": "image",
       "prompt": "Qu'est-ce que c'est ?",
@@ -79097,7 +78939,7 @@
       "answer": 0
     },
     {
-      "theme": "general",
+      "theme": "games",
       "level": "easy",
       "type": "image",
       "prompt": "Qu'est-ce que c'est ?",
@@ -79112,7 +78954,7 @@
       "answer": 0
     },
     {
-      "theme": "general",
+      "theme": "games",
       "level": "medium",
       "type": "image",
       "prompt": "Qu'est-ce que c'est ?",
@@ -79127,7 +78969,7 @@
       "answer": 0
     },
     {
-      "theme": "general",
+      "theme": "games",
       "level": "medium",
       "type": "image",
       "prompt": "Qu'est-ce que c'est ?",
@@ -79307,7 +79149,7 @@
       "answer": 0
     },
     {
-      "theme": "general",
+      "theme": "holidays",
       "level": "medium",
       "type": "image",
       "prompt": "Qu'est-ce que c'est ?",
@@ -79532,7 +79374,7 @@
       "answer": 0
     },
     {
-      "theme": "general",
+      "theme": "games",
       "level": "medium",
       "type": "image",
       "prompt": "Qu'est-ce que c'est ?",
@@ -82082,7 +81924,7 @@
       "answer": 2
     },
     {
-      "theme": "inventions",
+      "theme": "retro",
       "level": "medium",
       "type": "image",
       "prompt": "Quelle entreprise a lancé ce support audio en 1963 ?",
@@ -82127,7 +81969,7 @@
       "answer": 0
     },
     {
-      "theme": "inventions",
+      "theme": "games",
       "level": "medium",
       "type": "image",
       "prompt": "De quel pays venait l'inventeur de ce casse-tête ?",
@@ -82142,7 +81984,7 @@
       "answer": 1
     },
     {
-      "theme": "general",
+      "theme": "retro",
       "level": "easy",
       "type": "image",
       "prompt": "Dans quel pays ces cabines rouges sont-elles emblématiques ?",
@@ -82172,7 +82014,7 @@
       "answer": 0
     },
     {
-      "theme": "general",
+      "theme": "fashion",
       "level": "easy",
       "type": "image",
       "prompt": "De quel pays ce vêtement est-il traditionnel ?",
@@ -82187,7 +82029,7 @@
       "answer": 3
     },
     {
-      "theme": "general",
+      "theme": "games",
       "level": "easy",
       "type": "image",
       "prompt": "Combien de cases compte ce plateau ?",
@@ -82232,7 +82074,7 @@
       "answer": 0
     },
     {
-      "theme": "general",
+      "theme": "holidays",
       "level": "medium",
       "type": "image",
       "prompt": "Dans quel légume sculptait-on à l'origine ces lanternes en Irlande ?",
@@ -85757,7 +85599,7 @@
       "answer": 0
     },
     {
-      "theme": "inventions",
+      "theme": "retro",
       "level": "medium",
       "type": "video",
       "prompt": "Qu'est-ce que c'est ?",
@@ -85787,7 +85629,7 @@
       "answer": 3
     },
     {
-      "theme": "inventions",
+      "theme": "retro",
       "level": "medium",
       "type": "video",
       "prompt": "Qu'est-ce que c'est ?",
@@ -85802,7 +85644,7 @@
       "answer": 0
     },
     {
-      "theme": "inventions",
+      "theme": "games",
       "level": "easy",
       "type": "video",
       "prompt": "Qu'est-ce que c'est ?",
@@ -85877,7 +85719,7 @@
       "answer": 3
     },
     {
-      "theme": "general",
+      "theme": "games",
       "level": "easy",
       "type": "video",
       "prompt": "Qu'est-ce que c'est ?",
@@ -85937,7 +85779,7 @@
       "answer": 0
     },
     {
-      "theme": "general",
+      "theme": "holidays",
       "level": "medium",
       "type": "video",
       "prompt": "Qu'est-ce que c'est ?",
@@ -86133,96 +85975,6 @@
     },
     {
       "theme": "movies",
-      "level": "easy",
-      "type": "video",
-      "prompt": "Quel film se cache derrière ces emojis ?",
-      "visual": "/media/videos/emoji-00.mp4",
-      "source": "Animation Kuizz",
-      "options": [
-        "Le Loup de Wall Street",
-        "Retour vers le futur",
-        "Titanic",
-        "Jumanji"
-      ],
-      "answer": 2
-    },
-    {
-      "theme": "movies",
-      "level": "easy",
-      "type": "video",
-      "prompt": "Quel film se cache derrière ces emojis ?",
-      "visual": "/media/videos/emoji-01.mp4",
-      "source": "Animation Kuizz",
-      "options": [
-        "Black Swan",
-        "Le Loup de Wall Street",
-        "Jurassic Park",
-        "Charlie et la Chocolaterie"
-      ],
-      "answer": 2
-    },
-    {
-      "theme": "movies",
-      "level": "easy",
-      "type": "video",
-      "prompt": "Quel film se cache derrière ces emojis ?",
-      "visual": "/media/videos/emoji-02.mp4",
-      "source": "Animation Kuizz",
-      "options": [
-        "Le Loup de Wall Street",
-        "Charlie et la Chocolaterie",
-        "Les Dents de la mer",
-        "Black Swan"
-      ],
-      "answer": 2
-    },
-    {
-      "theme": "movies",
-      "level": "easy",
-      "type": "video",
-      "prompt": "Quel film se cache derrière ces emojis ?",
-      "visual": "/media/videos/emoji-03.mp4",
-      "source": "Animation Kuizz",
-      "options": [
-        "King Kong",
-        "Seul au monde",
-        "SOS Fantômes",
-        "E.T., l'extra-terrestre"
-      ],
-      "answer": 3
-    },
-    {
-      "theme": "movies",
-      "level": "easy",
-      "type": "video",
-      "prompt": "Quel film se cache derrière ces emojis ?",
-      "visual": "/media/videos/emoji-04.mp4",
-      "source": "Animation Kuizz",
-      "options": [
-        "Seul au monde",
-        "Les Dents de la mer",
-        "Retour vers le futur",
-        "Le Seigneur des anneaux"
-      ],
-      "answer": 3
-    },
-    {
-      "theme": "movies",
-      "level": "easy",
-      "type": "video",
-      "prompt": "Quel film se cache derrière ces emojis ?",
-      "visual": "/media/videos/emoji-05.mp4",
-      "source": "Animation Kuizz",
-      "options": [
-        "King Kong",
-        "Matrix",
-        "E.T., l'extra-terrestre",
-        "Seul au monde"
-      ],
-      "answer": 0
-    },
-    {
-      "theme": "movies",
       "level": "medium",
       "type": "video",
       "prompt": "Quel film se cache derrière ces emojis ?",
@@ -86253,21 +86005,6 @@
     },
     {
       "theme": "movies",
-      "level": "medium",
-      "type": "video",
-      "prompt": "Quel film se cache derrière ces emojis ?",
-      "visual": "/media/videos/emoji-08.mp4",
-      "source": "Animation Kuizz",
-      "options": [
-        "Interstellar",
-        "SOS Fantômes",
-        "E.T., l'extra-terrestre",
-        "Le Seigneur des anneaux"
-      ],
-      "answer": 1
-    },
-    {
-      "theme": "movies",
       "level": "hard",
       "type": "video",
       "prompt": "Quel film se cache derrière ces emojis ?",
@@ -86295,36 +86032,6 @@
         "King Kong"
       ],
       "answer": 1
-    },
-    {
-      "theme": "movies",
-      "level": "easy",
-      "type": "video",
-      "prompt": "Quel film se cache derrière ces emojis ?",
-      "visual": "/media/videos/emoji-11.mp4",
-      "source": "Animation Kuizz",
-      "options": [
-        "Interstellar",
-        "Les Dents de la mer",
-        "Maman, j'ai raté l'avion !",
-        "Charlie et la Chocolaterie"
-      ],
-      "answer": 3
-    },
-    {
-      "theme": "movies",
-      "level": "easy",
-      "type": "video",
-      "prompt": "Quel film se cache derrière ces emojis ?",
-      "visual": "/media/videos/emoji-12.mp4",
-      "source": "Animation Kuizz",
-      "options": [
-        "Maman, j'ai raté l'avion !",
-        "Retour vers le futur",
-        "Le Seigneur des anneaux",
-        "Pirates des Caraïbes"
-      ],
-      "answer": 3
     },
     {
       "theme": "movies",
@@ -86387,96 +86094,6 @@
       "answer": 2
     },
     {
-      "theme": "movies",
-      "level": "medium",
-      "type": "video",
-      "prompt": "Quel film se cache derrière ces emojis ?",
-      "visual": "/media/videos/emoji-17.mp4",
-      "source": "Animation Kuizz",
-      "options": [
-        "Jumanji",
-        "Indiana Jones",
-        "Black Swan",
-        "Pirates des Caraïbes"
-      ],
-      "answer": 2
-    },
-    {
-      "theme": "movies",
-      "level": "medium",
-      "type": "video",
-      "prompt": "Quel film se cache derrière ces emojis ?",
-      "visual": "/media/videos/emoji-18.mp4",
-      "source": "Animation Kuizz",
-      "options": [
-        "Le Loup de Wall Street",
-        "SOS Fantômes",
-        "Jurassic Park",
-        "Forrest Gump"
-      ],
-      "answer": 0
-    },
-    {
-      "theme": "disney",
-      "level": "easy",
-      "type": "video",
-      "prompt": "Quel film d’animation se cache derrière ces emojis ?",
-      "visual": "/media/videos/emoji-19.mp4",
-      "source": "Animation Kuizz",
-      "options": [
-        "La Petite Sirène",
-        "Aladdin",
-        "Le Roi lion",
-        "Blanche-Neige"
-      ],
-      "answer": 2
-    },
-    {
-      "theme": "disney",
-      "level": "easy",
-      "type": "video",
-      "prompt": "Quel film d’animation se cache derrière ces emojis ?",
-      "visual": "/media/videos/emoji-20.mp4",
-      "source": "Animation Kuizz",
-      "options": [
-        "La Reine des neiges",
-        "Blanche-Neige",
-        "Le Monde de Nemo",
-        "Pinocchio"
-      ],
-      "answer": 0
-    },
-    {
-      "theme": "disney",
-      "level": "easy",
-      "type": "video",
-      "prompt": "Quel film d’animation se cache derrière ces emojis ?",
-      "visual": "/media/videos/emoji-21.mp4",
-      "source": "Animation Kuizz",
-      "options": [
-        "La Petite Sirène",
-        "Là-haut",
-        "La Reine des neiges",
-        "Ratatouille"
-      ],
-      "answer": 0
-    },
-    {
-      "theme": "disney",
-      "level": "easy",
-      "type": "video",
-      "prompt": "Quel film d’animation se cache derrière ces emojis ?",
-      "visual": "/media/videos/emoji-22.mp4",
-      "source": "Animation Kuizz",
-      "options": [
-        "La Reine des neiges",
-        "Aladdin",
-        "Cendrillon",
-        "Le Monde de Nemo"
-      ],
-      "answer": 1
-    },
-    {
       "theme": "disney",
       "level": "easy",
       "type": "video",
@@ -86493,51 +86110,6 @@
     },
     {
       "theme": "disney",
-      "level": "easy",
-      "type": "video",
-      "prompt": "Quel film d’animation se cache derrière ces emojis ?",
-      "visual": "/media/videos/emoji-24.mp4",
-      "source": "Animation Kuizz",
-      "options": [
-        "La Petite Sirène",
-        "Aladdin",
-        "Blanche-Neige",
-        "Ratatouille"
-      ],
-      "answer": 2
-    },
-    {
-      "theme": "disney",
-      "level": "easy",
-      "type": "video",
-      "prompt": "Quel film d’animation se cache derrière ces emojis ?",
-      "visual": "/media/videos/emoji-25.mp4",
-      "source": "Animation Kuizz",
-      "options": [
-        "Pinocchio",
-        "Blanche-Neige",
-        "Ratatouille",
-        "Le Monde de Nemo"
-      ],
-      "answer": 3
-    },
-    {
-      "theme": "disney",
-      "level": "easy",
-      "type": "video",
-      "prompt": "Quel film d’animation se cache derrière ces emojis ?",
-      "visual": "/media/videos/emoji-26.mp4",
-      "source": "Animation Kuizz",
-      "options": [
-        "Là-haut",
-        "Aladdin",
-        "La Belle et la Bête",
-        "Ratatouille"
-      ],
-      "answer": 3
-    },
-    {
-      "theme": "disney",
       "level": "medium",
       "type": "video",
       "prompt": "Quel film d’animation se cache derrière ces emojis ?",
@@ -86550,51 +86122,6 @@
         "Là-haut"
       ],
       "answer": 3
-    },
-    {
-      "theme": "disney",
-      "level": "easy",
-      "type": "video",
-      "prompt": "Quel film d’animation se cache derrière ces emojis ?",
-      "visual": "/media/videos/emoji-28.mp4",
-      "source": "Animation Kuizz",
-      "options": [
-        "Aladdin",
-        "Pinocchio",
-        "Dumbo",
-        "Le Monde de Nemo"
-      ],
-      "answer": 2
-    },
-    {
-      "theme": "disney",
-      "level": "easy",
-      "type": "video",
-      "prompt": "Quel film d’animation se cache derrière ces emojis ?",
-      "visual": "/media/videos/emoji-29.mp4",
-      "source": "Animation Kuizz",
-      "options": [
-        "Pinocchio",
-        "La Belle et la Bête",
-        "Le Monde de Nemo",
-        "Le Roi lion"
-      ],
-      "answer": 0
-    },
-    {
-      "theme": "disney",
-      "level": "medium",
-      "type": "video",
-      "prompt": "Quel film d’animation se cache derrière ces emojis ?",
-      "visual": "/media/videos/emoji-30.mp4",
-      "source": "Animation Kuizz",
-      "options": [
-        "La Belle et la Bête",
-        "La Reine des neiges",
-        "Blanche-Neige",
-        "Dumbo"
-      ],
-      "answer": 0
     },
     {
       "theme": "tv_series",
@@ -86668,21 +86195,6 @@
         "Game of Thrones",
         "La Casa de papel",
         "Squid Game"
-      ],
-      "answer": 3
-    },
-    {
-      "theme": "tv_series",
-      "level": "medium",
-      "type": "video",
-      "prompt": "Quelle série se cache derrière ces emojis ?",
-      "visual": "/media/videos/emoji-36.mp4",
-      "source": "Animation Kuizz",
-      "options": [
-        "Les Simpson",
-        "Dexter",
-        "La Casa de papel",
-        "The Walking Dead"
       ],
       "answer": 3
     },
@@ -86781,36 +86293,6 @@
       "level": "easy",
       "type": "video",
       "prompt": "Quel jeu vidéo se cache derrière ces emojis ?",
-      "visual": "/media/videos/emoji-43.mp4",
-      "source": "Animation Kuizz",
-      "options": [
-        "Pokémon",
-        "Donkey Kong",
-        "Super Mario",
-        "Pac-Man"
-      ],
-      "answer": 3
-    },
-    {
-      "theme": "video_games",
-      "level": "easy",
-      "type": "video",
-      "prompt": "Quel jeu vidéo se cache derrière ces emojis ?",
-      "visual": "/media/videos/emoji-44.mp4",
-      "source": "Animation Kuizz",
-      "options": [
-        "Sonic",
-        "Among Us",
-        "Super Mario",
-        "Minecraft"
-      ],
-      "answer": 3
-    },
-    {
-      "theme": "video_games",
-      "level": "easy",
-      "type": "video",
-      "prompt": "Quel jeu vidéo se cache derrière ces emojis ?",
       "visual": "/media/videos/emoji-45.mp4",
       "source": "Animation Kuizz",
       "options": [
@@ -86838,36 +86320,6 @@
     },
     {
       "theme": "video_games",
-      "level": "easy",
-      "type": "video",
-      "prompt": "Quel jeu vidéo se cache derrière ces emojis ?",
-      "visual": "/media/videos/emoji-47.mp4",
-      "source": "Animation Kuizz",
-      "options": [
-        "Minecraft",
-        "Super Mario",
-        "Among Us",
-        "Sonic"
-      ],
-      "answer": 3
-    },
-    {
-      "theme": "video_games",
-      "level": "easy",
-      "type": "video",
-      "prompt": "Quel jeu vidéo se cache derrière ces emojis ?",
-      "visual": "/media/videos/emoji-48.mp4",
-      "source": "Animation Kuizz",
-      "options": [
-        "The Legend of Zelda",
-        "Angry Birds",
-        "Super Mario",
-        "Pokémon"
-      ],
-      "answer": 1
-    },
-    {
-      "theme": "video_games",
       "level": "medium",
       "type": "video",
       "prompt": "Quel jeu vidéo se cache derrière ces emojis ?",
@@ -86880,21 +86332,6 @@
         "Angry Birds"
       ],
       "answer": 1
-    },
-    {
-      "theme": "video_games",
-      "level": "easy",
-      "type": "video",
-      "prompt": "Quel jeu vidéo se cache derrière ces emojis ?",
-      "visual": "/media/videos/emoji-50.mp4",
-      "source": "Animation Kuizz",
-      "options": [
-        "Donkey Kong",
-        "Among Us",
-        "Pokémon",
-        "Pac-Man"
-      ],
-      "answer": 0
     },
     {
       "theme": "video_games",
@@ -86916,36 +86353,6 @@
       "level": "easy",
       "type": "video",
       "prompt": "Quel super-héros se cache derrière ces emojis ?",
-      "visual": "/media/videos/emoji-52.mp4",
-      "source": "Animation Kuizz",
-      "options": [
-        "Wolverine",
-        "Ant-Man",
-        "Batman",
-        "Iron Man"
-      ],
-      "answer": 2
-    },
-    {
-      "theme": "superheroes",
-      "level": "easy",
-      "type": "video",
-      "prompt": "Quel super-héros se cache derrière ces emojis ?",
-      "visual": "/media/videos/emoji-53.mp4",
-      "source": "Animation Kuizz",
-      "options": [
-        "Iron Man",
-        "Wolverine",
-        "Spider-Man",
-        "Hulk"
-      ],
-      "answer": 2
-    },
-    {
-      "theme": "superheroes",
-      "level": "easy",
-      "type": "video",
-      "prompt": "Quel super-héros se cache derrière ces emojis ?",
       "visual": "/media/videos/emoji-54.mp4",
       "source": "Animation Kuizz",
       "options": [
@@ -86953,51 +86360,6 @@
         "Hulk",
         "Aquaman",
         "Iron Man"
-      ],
-      "answer": 1
-    },
-    {
-      "theme": "superheroes",
-      "level": "easy",
-      "type": "video",
-      "prompt": "Quel super-héros se cache derrière ces emojis ?",
-      "visual": "/media/videos/emoji-55.mp4",
-      "source": "Animation Kuizz",
-      "options": [
-        "Superman",
-        "Captain America",
-        "Hulk",
-        "Thor"
-      ],
-      "answer": 1
-    },
-    {
-      "theme": "superheroes",
-      "level": "easy",
-      "type": "video",
-      "prompt": "Quel super-héros se cache derrière ces emojis ?",
-      "visual": "/media/videos/emoji-56.mp4",
-      "source": "Animation Kuizz",
-      "options": [
-        "Spider-Man",
-        "Thor",
-        "Iron Man",
-        "Superman"
-      ],
-      "answer": 1
-    },
-    {
-      "theme": "superheroes",
-      "level": "medium",
-      "type": "video",
-      "prompt": "Quel super-héros se cache derrière ces emojis ?",
-      "visual": "/media/videos/emoji-57.mp4",
-      "source": "Animation Kuizz",
-      "options": [
-        "Superman",
-        "Ant-Man",
-        "Thor",
-        "Wolverine"
       ],
       "answer": 1
     },
@@ -87032,36 +86394,6 @@
       "answer": 0
     },
     {
-      "theme": "superheroes",
-      "level": "hard",
-      "type": "video",
-      "prompt": "Quel super-héros se cache derrière ces emojis ?",
-      "visual": "/media/videos/emoji-60.mp4",
-      "source": "Animation Kuizz",
-      "options": [
-        "Hulk",
-        "Spider-Man",
-        "Wolverine",
-        "Thor"
-      ],
-      "answer": 2
-    },
-    {
-      "theme": "superheroes",
-      "level": "medium",
-      "type": "video",
-      "prompt": "Quel super-héros se cache derrière ces emojis ?",
-      "visual": "/media/videos/emoji-61.mp4",
-      "source": "Animation Kuizz",
-      "options": [
-        "Hulk",
-        "Aquaman",
-        "Superman",
-        "Iron Man"
-      ],
-      "answer": 2
-    },
-    {
       "theme": "anime",
       "level": "easy",
       "type": "video",
@@ -87075,21 +86407,6 @@
         "Death Note"
       ],
       "answer": 0
-    },
-    {
-      "theme": "anime",
-      "level": "easy",
-      "type": "video",
-      "prompt": "Quel manga ou film japonais se cache derrière ces emojis ?",
-      "visual": "/media/videos/emoji-63.mp4",
-      "source": "Animation Kuizz",
-      "options": [
-        "Mon voisin Totoro",
-        "L'Attaque des Titans",
-        "Dragon Ball",
-        "Death Note"
-      ],
-      "answer": 2
     },
     {
       "theme": "anime",
@@ -89717,411 +89034,6 @@
       "answer": 0
     },
     {
-      "theme": "spelling",
-      "level": "easy",
-      "type": "video",
-      "prompt": "Quel mot se cache dans ces lettres mélangées ?",
-      "visual": "/media/videos/mot-00.mp4",
-      "source": "Animation Kuizz",
-      "options": [
-        "MATIN",
-        "LATIN",
-        "PATIN",
-        "LAPIN"
-      ],
-      "answer": 3
-    },
-    {
-      "theme": "spelling",
-      "level": "easy",
-      "type": "video",
-      "prompt": "Quel mot se cache dans ces lettres mélangées ?",
-      "visual": "/media/videos/mot-01.mp4",
-      "source": "Animation Kuizz",
-      "options": [
-        "GENRE",
-        "TITRE",
-        "LIGNE",
-        "TIGRE"
-      ],
-      "answer": 3
-    },
-    {
-      "theme": "general",
-      "level": "easy",
-      "type": "video",
-      "prompt": "Quel mot se cache dans ces lettres mélangées ?",
-      "visual": "/media/videos/mot-02.mp4",
-      "source": "Animation Kuizz",
-      "options": [
-        "RANGER",
-        "ORAGES",
-        "ORANGE",
-        "GRANGE"
-      ],
-      "answer": 2
-    },
-    {
-      "theme": "spelling",
-      "level": "easy",
-      "type": "video",
-      "prompt": "Quel mot se cache dans ces lettres mélangées ?",
-      "visual": "/media/videos/mot-03.mp4",
-      "source": "Animation Kuizz",
-      "options": [
-        "PARDON",
-        "JARDIN",
-        "MARDIS",
-        "JASMIN"
-      ],
-      "answer": 1
-    },
-    {
-      "theme": "spelling",
-      "level": "easy",
-      "type": "video",
-      "prompt": "Quel mot se cache dans ces lettres mélangées ?",
-      "visual": "/media/videos/mot-04.mp4",
-      "source": "Animation Kuizz",
-      "options": [
-        "POISON",
-        "RAISON",
-        "MAISON",
-        "SAISON"
-      ],
-      "answer": 2
-    },
-    {
-      "theme": "general",
-      "level": "easy",
-      "type": "video",
-      "prompt": "Quel mot se cache dans ces lettres mélangées ?",
-      "visual": "/media/videos/mot-05.mp4",
-      "source": "Animation Kuizz",
-      "options": [
-        "CITRON",
-        "TIROIR",
-        "CARTON",
-        "PATRON"
-      ],
-      "answer": 0
-    },
-    {
-      "theme": "spelling",
-      "level": "easy",
-      "type": "video",
-      "prompt": "Quel mot se cache dans ces lettres mélangées ?",
-      "visual": "/media/videos/mot-06.mp4",
-      "source": "Animation Kuizz",
-      "options": [
-        "PAPILLON",
-        "PAVILLON",
-        "PANTALON",
-        "CARILLON"
-      ],
-      "answer": 0
-    },
-    {
-      "theme": "spelling",
-      "level": "easy",
-      "type": "video",
-      "prompt": "Quel mot se cache dans ces lettres mélangées ?",
-      "visual": "/media/videos/mot-07.mp4",
-      "source": "Animation Kuizz",
-      "options": [
-        "COUTURE",
-        "VOITURE",
-        "VOILIER",
-        "TOITURE"
-      ],
-      "answer": 1
-    },
-    {
-      "theme": "general",
-      "level": "easy",
-      "type": "video",
-      "prompt": "Quel mot se cache dans ces lettres mélangées ?",
-      "visual": "/media/videos/mot-08.mp4",
-      "source": "Animation Kuizz",
-      "options": [
-        "CHATEAU",
-        "CHAPEAU",
-        "CHAMEAU",
-        "CHEVEUX"
-      ],
-      "answer": 1
-    },
-    {
-      "theme": "spelling",
-      "level": "medium",
-      "type": "video",
-      "prompt": "Quel mot se cache dans ces lettres mélangées ?",
-      "visual": "/media/videos/mot-09.mp4",
-      "source": "Animation Kuizz",
-      "options": [
-        "VOYAGES",
-        "FROMENT",
-        "FROMAGE",
-        "ORAGEUX"
-      ],
-      "answer": 2
-    },
-    {
-      "theme": "spelling",
-      "level": "medium",
-      "type": "video",
-      "prompt": "Quel mot se cache dans ces lettres mélangées ?",
-      "visual": "/media/videos/mot-10.mp4",
-      "source": "Animation Kuizz",
-      "options": [
-        "GUITARE",
-        "CUISINE",
-        "GIRAFES",
-        "FIGURER"
-      ],
-      "answer": 0
-    },
-    {
-      "theme": "general",
-      "level": "medium",
-      "type": "video",
-      "prompt": "Quel mot se cache dans ces lettres mélangées ?",
-      "visual": "/media/videos/mot-11.mp4",
-      "source": "Animation Kuizz",
-      "options": [
-        "CORBEILLE",
-        "GROSEILLE",
-        "MERVEILLE",
-        "BOUTEILLE"
-      ],
-      "answer": 3
-    },
-    {
-      "theme": "spelling",
-      "level": "medium",
-      "type": "video",
-      "prompt": "Quel mot se cache dans ces lettres mélangées ?",
-      "visual": "/media/videos/mot-12.mp4",
-      "source": "Animation Kuizz",
-      "options": [
-        "PATINOIRE",
-        "PISTACHES",
-        "PARACHUTE",
-        "PARAPLUIE"
-      ],
-      "answer": 3
-    },
-    {
-      "theme": "spelling",
-      "level": "medium",
-      "type": "video",
-      "prompt": "Quel mot se cache dans ces lettres mélangées ?",
-      "visual": "/media/videos/mot-13.mp4",
-      "source": "Animation Kuizz",
-      "options": [
-        "CROISSANT",
-        "COCOTIERS",
-        "CHOCOLATS",
-        "CROCODILE"
-      ],
-      "answer": 3
-    },
-    {
-      "theme": "general",
-      "level": "medium",
-      "type": "video",
-      "prompt": "Quel mot se cache dans ces lettres mélangées ?",
-      "visual": "/media/videos/mot-14.mp4",
-      "source": "Animation Kuizz",
-      "options": [
-        "TOURNESOL",
-        "COURGETTE",
-        "KILOMETRE",
-        "KANGOUROU"
-      ],
-      "answer": 3
-    },
-    {
-      "theme": "spelling",
-      "level": "medium",
-      "type": "video",
-      "prompt": "Quel mot se cache dans ces lettres mélangées ?",
-      "visual": "/media/videos/mot-15.mp4",
-      "source": "Animation Kuizz",
-      "options": [
-        "MOUSTIQUE",
-        "TOURISTES",
-        "BOUTIQUES",
-        "MOUSTACHE"
-      ],
-      "answer": 0
-    },
-    {
-      "theme": "spelling",
-      "level": "medium",
-      "type": "video",
-      "prompt": "Quel mot se cache dans ces lettres mélangées ?",
-      "visual": "/media/videos/mot-16.mp4",
-      "source": "Animation Kuizz",
-      "options": [
-        "CERCUEIL",
-        "RECUEILS",
-        "ECUREUIL",
-        "FAUTEUIL"
-      ],
-      "answer": 2
-    },
-    {
-      "theme": "general",
-      "level": "medium",
-      "type": "video",
-      "prompt": "Quel mot se cache dans ces lettres mélangées ?",
-      "visual": "/media/videos/mot-17.mp4",
-      "source": "Animation Kuizz",
-      "options": [
-        "CHATOUILLE",
-        "GRENOUILLE",
-        "GARGOUILLE",
-        "CITROUILLE"
-      ],
-      "answer": 1
-    },
-    {
-      "theme": "spelling",
-      "level": "medium",
-      "type": "video",
-      "prompt": "Quel mot se cache dans ces lettres mélangées ?",
-      "visual": "/media/videos/mot-18.mp4",
-      "source": "Animation Kuizz",
-      "options": [
-        "SYMPHONIE",
-        "TELEPHONE",
-        "SAXOPHONE",
-        "XYLOPHONE"
-      ],
-      "answer": 2
-    },
-    {
-      "theme": "spelling",
-      "level": "hard",
-      "type": "video",
-      "prompt": "Quel mot se cache dans ces lettres mélangées ?",
-      "visual": "/media/videos/mot-19.mp4",
-      "source": "Animation Kuizz",
-      "options": [
-        "HIPPOPOTAME",
-        "APOSTROPHES",
-        "HIPPOCAMPES",
-        "PHILOSOPHIE"
-      ],
-      "answer": 0
-    },
-    {
-      "theme": "general",
-      "level": "hard",
-      "type": "video",
-      "prompt": "Quel mot se cache dans ces lettres mélangées ?",
-      "visual": "/media/videos/mot-20.mp4",
-      "source": "Animation Kuizz",
-      "options": [
-        "PAMPLEMOUSSE",
-        "COMPTABILITE",
-        "MONTGOLFIERE",
-        "PHOTOGRAPHIE"
-      ],
-      "answer": 0
-    },
-    {
-      "theme": "spelling",
-      "level": "hard",
-      "type": "video",
-      "prompt": "Quel mot se cache dans ces lettres mélangées ?",
-      "visual": "/media/videos/mot-21.mp4",
-      "source": "Animation Kuizz",
-      "options": [
-        "BIOCHIMISTES",
-        "HYPOTHETIQUE",
-        "BIBLIOTHEQUE",
-        "PHOTOGRAPHIE"
-      ],
-      "answer": 2
-    },
-    {
-      "theme": "spelling",
-      "level": "hard",
-      "type": "video",
-      "prompt": "Quel mot se cache dans ces lettres mélangées ?",
-      "visual": "/media/videos/mot-22.mp4",
-      "source": "Animation Kuizz",
-      "options": [
-        "PATRIMOINE",
-        "TRAMPOLINE",
-        "TROMPETTES",
-        "IMPORTANTE"
-      ],
-      "answer": 1
-    },
-    {
-      "theme": "general",
-      "level": "hard",
-      "type": "video",
-      "prompt": "Quel mot se cache dans ces lettres mélangées ?",
-      "visual": "/media/videos/mot-23.mp4",
-      "source": "Animation Kuizz",
-      "options": [
-        "LIBRAIRIES",
-        "HIRONDELLE",
-        "LABYRINTHE",
-        "CHEVALERIE"
-      ],
-      "answer": 2
-    },
-    {
-      "theme": "spelling",
-      "level": "hard",
-      "type": "video",
-      "prompt": "Quel mot se cache dans ces lettres mélangées ?",
-      "visual": "/media/videos/mot-24.mp4",
-      "source": "Animation Kuizz",
-      "options": [
-        "CHEVALERIE",
-        "CICATRISER",
-        "CHARCUTIER",
-        "CHRYSALIDE"
-      ],
-      "answer": 3
-    },
-    {
-      "theme": "spelling",
-      "level": "hard",
-      "type": "video",
-      "prompt": "Quel mot se cache dans ces lettres mélangées ?",
-      "visual": "/media/videos/mot-25.mp4",
-      "source": "Animation Kuizz",
-      "options": [
-        "AUTOROUTES",
-        "RESTAURANT",
-        "TOURTEREAU",
-        "ASTRONAUTE"
-      ],
-      "answer": 3
-    },
-    {
-      "theme": "general",
-      "level": "hard",
-      "type": "video",
-      "prompt": "Quel mot se cache dans ces lettres mélangées ?",
-      "visual": "/media/videos/mot-26.mp4",
-      "source": "Animation Kuizz",
-      "options": [
-        "CATASTROPHES",
-        "MICROSCOPIES",
-        "METEOROLOGIE",
-        "KALEIDOSCOPE"
-      ],
-      "answer": 3
-    },
-    {
       "theme": "space",
       "level": "medium",
       "type": "video",
@@ -91354,9 +90266,8 @@
     {
       "theme": "brands",
       "level": "easy",
-      "type": "emoji",
+      "type": "text",
       "prompt": "Quelle marque allemande est célèbre pour ses petits bonbons en forme d'ours ?",
-      "visual": "🧸",
       "options": [
         "Mentos",
         "Carambar",
@@ -91368,23 +90279,21 @@
     {
       "theme": "brands",
       "level": "easy",
-      "type": "emoji",
-      "prompt": "Quel fromage a pour mascotte une vache rouge hilare ?",
-      "visual": "🐄",
+      "type": "text",
+      "prompt": "Que porte la Vache qui rit à ses oreilles ?",
       "options": [
-        "La vache qui rit",
-        "Kiri",
-        "Babybel",
-        "Boursin"
+        "Des fleurs",
+        "Des boîtes de fromage",
+        "Des cloches",
+        "Des anneaux d'or"
       ],
-      "answer": 0
+      "answer": 1
     },
     {
       "theme": "brands",
       "level": "easy",
-      "type": "emoji",
+      "type": "text",
       "prompt": "Quelle marque de chocolat en poudre a un lapin pour mascotte ?",
-      "visual": "🐰",
       "options": [
         "Banania",
         "Ovomaltine",
@@ -91396,9 +90305,8 @@
     {
       "theme": "brands",
       "level": "easy",
-      "type": "emoji",
+      "type": "text",
       "prompt": "Quelle marque de céréales a pour mascotte Tony le tigre ?",
-      "visual": "🐯",
       "options": [
         "Miel Pops",
         "Chocapic",
@@ -91410,9 +90318,8 @@
     {
       "theme": "brands",
       "level": "easy",
-      "type": "emoji",
+      "type": "text",
       "prompt": "Quelle barre chocolatée invite à « faire une pause » ?",
-      "visual": "🍫",
       "options": [
         "Twix",
         "KitKat",
@@ -91424,9 +90331,8 @@
     {
       "theme": "brands",
       "level": "easy",
-      "type": "emoji",
+      "type": "text",
       "prompt": "Quel magasin de meubles donne des noms suédois à ses produits ?",
-      "visual": "🛋️",
       "options": [
         "Conforama",
         "IKEA",
@@ -91438,9 +90344,8 @@
     {
       "theme": "brands",
       "level": "medium",
-      "type": "emoji",
+      "type": "text",
       "prompt": "Quelle marque de sport appartient à Decathlon et sert à la randonnée ?",
-      "visual": "🏕️",
       "options": [
         "Quechua",
         "Salomon",
@@ -91452,9 +90357,8 @@
     {
       "theme": "brands",
       "level": "medium",
-      "type": "emoji",
+      "type": "text",
       "prompt": "Quelle marque de produits ménagers a pour visage un homme chauve et musclé ?",
-      "visual": "🧼",
       "options": [
         "Cif",
         "Saint Marc",
@@ -91466,9 +90370,8 @@
     {
       "theme": "brands",
       "level": "medium",
-      "type": "emoji",
+      "type": "text",
       "prompt": "Quel biscuit a été créé à Nantes et porte le nom de ses fondateurs, Lefèvre et Utile ?",
-      "visual": "🍪",
       "options": [
         "BN",
         "LU",
@@ -91480,9 +90383,8 @@
     {
       "theme": "brands",
       "level": "medium",
-      "type": "emoji",
+      "type": "text",
       "prompt": "Dans quel pays la marque Fanta est-elle née pendant la guerre ?",
-      "visual": "🥤",
       "options": [
         "Espagne",
         "Italie",
@@ -91494,9 +90396,8 @@
     {
       "theme": "brands",
       "level": "medium",
-      "type": "emoji",
+      "type": "text",
       "prompt": "Quelle marque suisse a relancé la montre en plastique colorée en 1983 ?",
-      "visual": "⌚",
       "options": [
         "Omega",
         "Casio",
@@ -91508,9 +90409,8 @@
     {
       "theme": "brands",
       "level": "medium",
-      "type": "emoji",
+      "type": "text",
       "prompt": "Quel petit papier jaune a été inventé chez 3M ?",
-      "visual": "📎",
       "options": [
         "Le Canson",
         "Le Post-it",
@@ -91522,9 +90422,8 @@
     {
       "theme": "brands",
       "level": "medium",
-      "type": "emoji",
+      "type": "text",
       "prompt": "Quelle marque de poêles porte un nom formé de « téflon » et « aluminium » ?",
-      "visual": "🍳",
       "options": [
         "Le Creuset",
         "Moulinex",
@@ -91536,9 +90435,8 @@
     {
       "theme": "brands",
       "level": "medium",
-      "type": "emoji",
+      "type": "text",
       "prompt": "Quelle marque de crème est vendue dans une célèbre boîte ronde bleue ?",
-      "visual": "🧴",
       "options": [
         "Vichy",
         "Mixa",
@@ -91550,9 +90448,8 @@
     {
       "theme": "brands",
       "level": "hard",
-      "type": "emoji",
+      "type": "text",
       "prompt": "Quels bonbons à la menthe ont été inventés en Autriche, avec un nom tiré du mot « Pfefferminz » ?",
-      "visual": "🍬",
       "options": [
         "Pez",
         "Altoids",
@@ -91564,23 +90461,21 @@
     {
       "theme": "brands",
       "level": "hard",
-      "type": "emoji",
-      "prompt": "Quelle marque française a pour emblème un petit bateau et des culottes en coton ?",
-      "visual": "🧦",
+      "type": "text",
+      "prompt": "Quelle marque française est connue pour ses culottes en coton et ses marinières pour enfants ?",
       "options": [
-        "DIM",
-        "Kiabi",
         "Petit Bateau",
-        "Damart"
+        "Kiabi",
+        "Damart",
+        "DIM"
       ],
-      "answer": 2
+      "answer": 0
     },
     {
       "theme": "brands",
       "level": "hard",
-      "type": "emoji",
+      "type": "text",
       "prompt": "Dans quelle ville est née « La vache qui rit » ?",
-      "visual": "🧀",
       "options": [
         "Camembert",
         "Roquefort",
@@ -91592,9 +90487,8 @@
     {
       "theme": "brands",
       "level": "hard",
-      "type": "emoji",
+      "type": "text",
       "prompt": "D'où vient le mot « jean », selon son origine ?",
-      "visual": "👖",
       "options": [
         "D'un tailleur nommé Jean",
         "De la ville de Gênes",
@@ -91606,9 +90500,8 @@
     {
       "theme": "brands",
       "level": "hard",
-      "type": "emoji",
+      "type": "text",
       "prompt": "Pour qui ont d'abord été conçues les lunettes Ray-Ban Aviator ?",
-      "visual": "🕶️",
       "options": [
         "Des acteurs",
         "Des soudeurs",
@@ -91620,9 +90513,8 @@
     {
       "theme": "brands",
       "level": "hard",
-      "type": "emoji",
+      "type": "text",
       "prompt": "Quelle marque de glaces au nom d'allure danoise est en réalité née à New York ?",
-      "visual": "🍦",
       "options": [
         "Magnum",
         "Häagen-Dazs",
@@ -91634,9 +90526,8 @@
     {
       "theme": "brands",
       "level": "hard",
-      "type": "emoji",
+      "type": "text",
       "prompt": "Quel était le vrai nom de famille du fondateur de Bic ?",
-      "visual": "🖊️",
       "options": [
         "Bich",
         "Bique",
@@ -91648,69 +90539,64 @@
     {
       "theme": "expressions",
       "level": "easy",
-      "type": "emoji",
-      "prompt": "Quelle expression se cache derrière ces emojis ?",
-      "visual": "🐱👅",
+      "type": "text",
+      "prompt": "Que fait-on quand on renonce à deviner ?",
       "options": [
-        "Appeler un chat un chat",
-        "Tenir sa langue",
-        "Donner sa langue au chat",
-        "Avoir un chat dans la gorge"
+        "On appelle un chat un chat",
+        "On vend la mèche",
+        "On donne sa langue au chat",
+        "On donne sa patte au chien"
       ],
       "answer": 2
     },
     {
       "theme": "expressions",
       "level": "easy",
-      "type": "emoji",
-      "prompt": "Quelle expression se cache derrière ces emojis ?",
-      "visual": "🌧️🪢",
+      "type": "text",
+      "prompt": "Que dit-on quand il pleut très fort ?",
       "options": [
+        "Il pleut des clous",
+        "Il pleut des seaux",
         "Il pleut des cordes",
-        "Il fait un froid de canard",
-        "Être sur la corde raide",
-        "Après la pluie, le beau temps"
+        "Il pleut des pierres"
       ],
-      "answer": 0
+      "answer": 2
     },
     {
       "theme": "expressions",
       "level": "easy",
-      "type": "emoji",
-      "prompt": "Quelle expression se cache derrière ces emojis ?",
-      "visual": "🥶🦆",
+      "type": "text",
+      "prompt": "Comment appelle-t-on un très grand froid ?",
       "options": [
-        "Une peau de vache",
-        "Un froid de canard",
-        "Un temps de chien",
-        "Une faim de loup"
-      ],
-      "answer": 1
-    },
-    {
-      "theme": "expressions",
-      "level": "easy",
-      "type": "emoji",
-      "prompt": "Quelle expression se cache derrière ces emojis ?",
-      "visual": "🍏😵",
-      "options": [
-        "Être la bonne poire",
-        "Croquer la pomme",
-        "Haut comme trois pommes",
-        "Tomber dans les pommes"
+        "Un froid de renard",
+        "Un froid de pingouin",
+        "Un froid d'ours",
+        "Un froid de canard"
       ],
       "answer": 3
     },
     {
       "theme": "expressions",
       "level": "easy",
-      "type": "emoji",
-      "prompt": "Quelle expression se cache derrière ces emojis ?",
-      "visual": "🐺😋",
+      "type": "text",
+      "prompt": "Que fait-on quand on s'évanouit ?",
       "options": [
-        "Être connu comme le loup blanc",
-        "Se jeter dans la gueule du loup",
-        "Marcher à pas de loup",
+        "On tombe dans les prunes",
+        "On tombe dans les pommes",
+        "On tombe dans les choux",
+        "On tombe des nues"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "expressions",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Que dit-on quand on a très faim ?",
+      "options": [
+        "Avoir une faim d'ogresse",
+        "Avoir une faim de cheval",
+        "Avoir une faim de lion",
         "Avoir une faim de loup"
       ],
       "answer": 3
@@ -91718,23 +90604,21 @@
     {
       "theme": "expressions",
       "level": "easy",
-      "type": "emoji",
-      "prompt": "Quelle expression se cache derrière ces emojis ?",
-      "visual": "🧈💰",
+      "type": "text",
+      "prompt": "Que veut celui qui veut tout avoir à la fois ?",
       "options": [
-        "Avoir un œil au beurre noir",
-        "Vouloir le beurre et l'argent du beurre",
-        "Rouler sur l'or",
-        "Compter pour du beurre"
+        "Le pain et la boulangère",
+        "Le lait et la vache",
+        "L'œuf et la poule",
+        "Le beurre et l'argent du beurre"
       ],
-      "answer": 1
+      "answer": 3
     },
     {
       "theme": "expressions",
       "level": "easy",
-      "type": "emoji",
+      "type": "text",
       "prompt": "Que dit-on quand on a la peau hérissée par le froid ou la peur ?",
-      "visual": "🐔🥶",
       "options": [
         "Avoir la tête dure",
         "Avoir des fourmis",
@@ -91746,16 +90630,15 @@
     {
       "theme": "expressions",
       "level": "easy",
-      "type": "emoji",
-      "prompt": "Quelle expression se cache derrière ces emojis ?",
-      "visual": "🐟🤐",
+      "type": "text",
+      "prompt": "Comme quel animal est-on quand on ne dit pas un mot ?",
       "options": [
-        "Être heureux comme un poisson dans l'eau",
-        "Finir en queue de poisson",
-        "Noyer le poisson",
-        "Être muet comme une carpe"
+        "Muet comme une truite",
+        "Muet comme une carpe",
+        "Muet comme un escargot",
+        "Muet comme une tortue"
       ],
-      "answer": 3
+      "answer": 1
     },
     {
       "theme": "expressions",
@@ -91916,37 +90799,34 @@
     {
       "theme": "expressions",
       "level": "medium",
-      "type": "emoji",
-      "prompt": "Quelle expression se cache derrière ces emojis ? Il casse tout…",
-      "visual": "🐘🏪",
+      "type": "text",
+      "prompt": "À quel animal dans un magasin de porcelaine compare-t-on un maladroit ?",
       "options": [
-        "Avoir une peau d'éléphant",
-        "Un éléphant dans un magasin de porcelaine",
-        "Voir des éléphants roses",
-        "Une mémoire d'éléphant"
+        "Un éléphant",
+        "Un rhinocéros",
+        "Un taureau",
+        "Un hippopotame"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "expressions",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Que dit-on quand il n'y a plus d'espoir ?",
+      "options": [
+        "Le lait est tourné",
+        "Les carottes sont cuites",
+        "La soupe est froide",
+        "Les navets sont cuits"
       ],
       "answer": 1
     },
     {
       "theme": "expressions",
       "level": "medium",
-      "type": "emoji",
-      "prompt": "Quelle expression se cache derrière ces emojis ?",
-      "visual": "🥕🔥",
-      "options": [
-        "Jeter de l'huile sur le feu",
-        "La carotte et le bâton",
-        "Les carottes sont cuites",
-        "Mettre le feu aux poudres"
-      ],
-      "answer": 2
-    },
-    {
-      "theme": "expressions",
-      "level": "medium",
-      "type": "emoji",
+      "type": "text",
       "prompt": "Que veut dire « ramener sa fraise » ?",
-      "visual": "🍓🗣️",
       "options": [
         "Faire les courses",
         "Se mêler de la conversation",
@@ -91958,23 +90838,21 @@
     {
       "theme": "expressions",
       "level": "medium",
-      "type": "emoji",
-      "prompt": "Quelle expression se cache derrière ces emojis ?",
-      "visual": "🐔🦷",
+      "type": "text",
+      "prompt": "Quand auront des dents les poules, selon l'expression ?",
       "options": [
-        "Se coucher avec les poules",
-        "Une poule mouillée",
-        "Quand les poules auront des dents",
-        "Avoir une dent contre quelqu'un"
+        "Demain",
+        "Jamais",
+        "Au printemps",
+        "La nuit"
       ],
-      "answer": 2
+      "answer": 1
     },
     {
       "theme": "expressions",
       "level": "medium",
-      "type": "emoji",
+      "type": "text",
       "prompt": "Complète avec l'animal : « Vendre la peau de l'… avant de l'avoir tué »",
-      "visual": "🏹💰",
       "options": [
         "Ours",
         "Oie",
@@ -91986,23 +90864,21 @@
     {
       "theme": "expressions",
       "level": "medium",
-      "type": "emoji",
-      "prompt": "Quelle expression se cache derrière ces emojis ? On demande l'impossible…",
-      "visual": "🌙🦷",
+      "type": "text",
+      "prompt": "Que veut-on « décrocher » quand on demande l'impossible ?",
       "options": [
-        "Vouloir prendre la lune avec les dents",
-        "Promettre la lune",
-        "Avoir une lune de miel",
-        "Être né sous une bonne étoile"
+        "Une comète",
+        "Un nuage",
+        "Le soleil",
+        "La lune"
       ],
-      "answer": 0
+      "answer": 3
     },
     {
       "theme": "expressions",
       "level": "medium",
-      "type": "emoji",
+      "type": "text",
       "prompt": "Que fait-on, dit-on, pour s'endormir ?",
-      "visual": "🐑🔢",
       "options": [
         "On parle à la lune",
         "On ferme les volets",
@@ -92014,9 +90890,8 @@
     {
       "theme": "expressions",
       "level": "medium",
-      "type": "emoji",
+      "type": "text",
       "prompt": "Que veut dire « se mettre le doigt dans l'œil » ?",
-      "visual": "👆👁️",
       "options": [
         "Regarder de près",
         "Pleurer",
@@ -92028,23 +90903,21 @@
     {
       "theme": "expressions",
       "level": "medium",
-      "type": "emoji",
-      "prompt": "Quelle expression se cache derrière ces emojis ? C'est interminable…",
-      "visual": "🍞📅",
+      "type": "text",
+      "prompt": "Complète : « Long comme un jour sans… »",
       "options": [
-        "Avoir du pain sur la planche",
-        "Long comme un jour sans pain",
-        "Bon comme le pain",
-        "Gagner son pain"
+        "Vin",
+        "Pain",
+        "Soleil",
+        "Fin"
       ],
       "answer": 1
     },
     {
       "theme": "expressions",
       "level": "medium",
-      "type": "emoji",
+      "type": "text",
       "prompt": "Que veut dire « avoir une tête de linotte » ?",
-      "visual": "🐦🤪",
       "options": [
         "Être étourdi",
         "Avoir de beaux cheveux",
@@ -92381,9 +91254,8 @@
     {
       "theme": "expressions",
       "level": "hard",
-      "type": "emoji",
+      "type": "text",
       "prompt": "Qu'appelle-t-on « un bouc émissaire » ?",
-      "visual": "👉🐐",
       "options": [
         "Un homme barbu",
         "Celui qu'on accuse à la place des autres",
@@ -92395,9 +91267,8 @@
     {
       "theme": "expressions",
       "level": "hard",
-      "type": "emoji",
+      "type": "text",
       "prompt": "Qui « se pare des plumes du paon » dans la fable de La Fontaine ?",
-      "visual": "🦚🪶",
       "options": [
         "Le geai",
         "Le héron",
@@ -92409,9 +91280,8 @@
     {
       "theme": "expressions",
       "level": "hard",
-      "type": "emoji",
+      "type": "text",
       "prompt": "Que veut dire « il y a loin de la coupe aux lèvres » ?",
-      "visual": "🍷👄",
       "options": [
         "Il faut boire lentement",
         "On a très soif",
@@ -92423,9 +91293,8 @@
     {
       "theme": "expressions",
       "level": "hard",
-      "type": "emoji",
+      "type": "text",
       "prompt": "À quoi compare-t-on un danger qui menace en permanence ?",
-      "visual": "⚔️🧵",
       "options": [
         "Le tonneau des Danaïdes",
         "Le talon d'Achille",
@@ -92437,9 +91306,8 @@
     {
       "theme": "expressions",
       "level": "hard",
-      "type": "emoji",
+      "type": "text",
       "prompt": "Que fait-on quand on déclenche une série de malheurs ?",
-      "visual": "📦😱",
       "options": [
         "On coupe le nœud gordien",
         "On nettoie les écuries d'Augias",
@@ -92451,9 +91319,8 @@
     {
       "theme": "expressions",
       "level": "hard",
-      "type": "emoji",
+      "type": "text",
       "prompt": "Quel héros grec donne son nom à un travail sans fin ?",
-      "visual": "🪨⛰️",
       "options": [
         "Orphée",
         "Hercule",
@@ -92465,163 +91332,151 @@
     {
       "theme": "holidays",
       "level": "easy",
-      "type": "emoji",
-      "prompt": "Quelle fête se cache derrière ces emojis ?",
-      "visual": "🎃👻🍬",
+      "type": "text",
+      "prompt": "Quel légume creuse-t-on pour Halloween ?",
       "options": [
-        "Mardi gras",
-        "Halloween",
-        "Noël",
-        "Pâques"
+        "Le poireau",
+        "La citrouille",
+        "Le chou-fleur",
+        "L'aubergine"
       ],
       "answer": 1
     },
     {
       "theme": "holidays",
       "level": "easy",
-      "type": "emoji",
-      "prompt": "Quelle fête se cache derrière ces emojis ?",
-      "visual": "🐰🥚🍫",
+      "type": "text",
+      "prompt": "En France, qui apporte les œufs de Pâques selon la tradition ?",
       "options": [
-        "L'Épiphanie",
-        "Noël",
-        "Pâques",
-        "La Chandeleur"
+        "Les cigognes",
+        "La petite souris",
+        "Les cloches",
+        "Le marchand de sable"
       ],
       "answer": 2
     },
     {
       "theme": "holidays",
       "level": "easy",
-      "type": "emoji",
-      "prompt": "Quelle fête se cache derrière ces emojis ?",
-      "visual": "🎅🦌🎁",
+      "type": "text",
+      "prompt": "Par où passe le Père Noël pour entrer dans les maisons ?",
       "options": [
-        "La Saint-Nicolas",
-        "Pâques",
-        "Noël",
-        "Le jour de l'An"
+        "Par la fenêtre",
+        "Par la porte",
+        "Par la cave",
+        "Par la cheminée"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "holidays",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Que mange-t-on à la Chandeleur ?",
+      "options": [
+        "Des bugnes",
+        "Des crêpes",
+        "Des gaufres",
+        "Des beignets"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "holidays",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Que gagne celui qui trouve la fève ?",
+      "options": [
+        "Une médaille",
+        "Un baiser",
+        "Un gâteau",
+        "Une couronne"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "holidays",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel jour fête-t-on la Saint-Valentin ?",
+      "options": [
+        "Le 24 février",
+        "Le 1er février",
+        "Le 14 février",
+        "Le 14 mars"
       ],
       "answer": 2
     },
     {
       "theme": "holidays",
       "level": "easy",
-      "type": "emoji",
-      "prompt": "Quelle fête se cache derrière ces emojis ?",
-      "visual": "🥞🕯️",
+      "type": "text",
+      "prompt": "En quelle couleur s'habille-t-on pour la Saint-Patrick ?",
       "options": [
-        "Mardi gras",
-        "L'Épiphanie",
-        "La Chandeleur",
-        "La Toussaint"
-      ],
-      "answer": 2
-    },
-    {
-      "theme": "holidays",
-      "level": "easy",
-      "type": "emoji",
-      "prompt": "Quelle fête se cache derrière ces emojis ?",
-      "visual": "👑🥧",
-      "options": [
-        "L'Épiphanie",
-        "L'Ascension",
-        "La Chandeleur",
-        "Pâques"
+        "En vert",
+        "En bleu",
+        "En rouge",
+        "En blanc"
       ],
       "answer": 0
     },
     {
       "theme": "holidays",
       "level": "easy",
-      "type": "emoji",
-      "prompt": "Quelle fête se cache derrière ces emojis ?",
-      "visual": "💘🌹",
+      "type": "text",
+      "prompt": "Qu'accroche-t-on dans le dos des gens le 1er avril ?",
       "options": [
-        "Le 1er mai",
-        "La fête de la Musique",
-        "La Saint-Valentin",
-        "La fête des Mères"
+        "Un cœur",
+        "Une étoile",
+        "Un poisson",
+        "Un trèfle"
       ],
       "answer": 2
     },
     {
       "theme": "holidays",
       "level": "easy",
-      "type": "emoji",
-      "prompt": "Quelle fête se cache derrière ces emojis ?",
-      "visual": "☘️🍺",
+      "type": "text",
+      "prompt": "Quel pays fête Thanksgiving le quatrième jeudi de novembre ?",
       "options": [
-        "La Saint-Jean",
-        "La Saint-Patrick",
-        "La Saint-Valentin",
-        "Oktoberfest"
+        "L'Irlande",
+        "Les États-Unis",
+        "L'Australie",
+        "Le Royaume-Uni"
       ],
       "answer": 1
     },
     {
       "theme": "holidays",
       "level": "easy",
-      "type": "emoji",
-      "prompt": "Quelle date se cache derrière ces emojis ?",
-      "visual": "🐟🤡",
+      "type": "text",
+      "prompt": "Quelle prison a été prise un 14 juillet ?",
       "options": [
-        "Le 31 octobre",
-        "Le 14 juillet",
-        "Le 1er mai",
-        "Le 1er avril"
+        "La Santé",
+        "La Bastille",
+        "La Conciergerie",
+        "Alcatraz"
       ],
-      "answer": 3
+      "answer": 1
     },
     {
       "theme": "holidays",
       "level": "easy",
-      "type": "emoji",
-      "prompt": "Quelle fête se cache derrière ces emojis ?",
-      "visual": "🦃🇺🇸",
+      "type": "text",
+      "prompt": "Quelle fête a lieu en France le 21 juin ?",
       "options": [
-        "L'Independence Day",
-        "Memorial Day",
-        "Halloween",
-        "Thanksgiving"
-      ],
-      "answer": 3
-    },
-    {
-      "theme": "holidays",
-      "level": "easy",
-      "type": "emoji",
-      "prompt": "Quelle date se cache derrière ces emojis ?",
-      "visual": "🎆🇫🇷",
-      "options": [
-        "Le 8 mai",
-        "Le 1er mai",
-        "Le 14 juillet",
-        "Le 11 novembre"
+        "La fête des Voisins",
+        "La fête du Cinéma",
+        "La fête de la Musique",
+        "La fête du Travail"
       ],
       "answer": 2
     },
     {
       "theme": "holidays",
       "level": "easy",
-      "type": "emoji",
-      "prompt": "Quelle fête a lieu en France le 21 juin ?",
-      "visual": "🎶🎸",
-      "options": [
-        "La fête des Voisins",
-        "La fête du Cinéma",
-        "La fête du Travail",
-        "La fête de la Musique"
-      ],
-      "answer": 3
-    },
-    {
-      "theme": "holidays",
-      "level": "easy",
-      "type": "emoji",
+      "type": "text",
       "prompt": "À qui offre-t-on des fleurs un dimanche de mai ou de juin en France ?",
-      "visual": "💐👩",
       "options": [
         "Aux élèves",
         "Aux mères",
@@ -92737,23 +91592,21 @@
     {
       "theme": "holidays",
       "level": "medium",
-      "type": "emoji",
-      "prompt": "Quelle fête se cache derrière ces emojis ?",
-      "visual": "🕎✡️",
+      "type": "text",
+      "prompt": "Quelle fête juive est surnommée la fête des lumières ?",
       "options": [
-        "Pessa'h",
-        "Yom Kippour",
         "Pourim",
-        "Hanoucca"
+        "Hanoucca",
+        "Yom Kippour",
+        "Pessa'h"
       ],
-      "answer": 3
+      "answer": 1
     },
     {
       "theme": "holidays",
       "level": "medium",
-      "type": "emoji",
+      "type": "text",
       "prompt": "Quelle fête marque la fin du ramadan ?",
-      "visual": "🌙🕌🍽️",
       "options": [
         "Achoura",
         "Le Mawlid",
@@ -92765,12 +91618,11 @@
     {
       "theme": "holidays",
       "level": "medium",
-      "type": "emoji",
-      "prompt": "Quelle fête hindoue des lumières se cache derrière ces emojis ?",
-      "visual": "🪔🇮🇳",
+      "type": "text",
+      "prompt": "Quelle fête hindoue est surnommée la fête des lumières ?",
       "options": [
-        "Holi",
         "Pongal",
+        "Holi",
         "Navratri",
         "Diwali"
       ],
@@ -92779,9 +91631,8 @@
     {
       "theme": "holidays",
       "level": "medium",
-      "type": "emoji",
+      "type": "text",
       "prompt": "Pendant quelle fête indienne se lance-t-on des poudres colorées ?",
-      "visual": "🎨🇮🇳",
       "options": [
         "Holi",
         "Pongal",
@@ -92793,72 +91644,67 @@
     {
       "theme": "holidays",
       "level": "medium",
-      "type": "emoji",
-      "prompt": "Quelle fête mexicaine se cache derrière ces emojis ?",
-      "visual": "💀🇲🇽🌼",
+      "type": "text",
+      "prompt": "Dans quel pays le jour des Morts est-il une grande fête colorée ?",
       "options": [
-        "Las Posadas",
-        "La Quinceañera",
-        "Le Cinco de Mayo",
-        "Le jour des Morts"
-      ],
-      "answer": 3
-    },
-    {
-      "theme": "holidays",
-      "level": "medium",
-      "type": "emoji",
-      "prompt": "Quelle fête se cache derrière ces emojis ?",
-      "visual": "🐉🧧",
-      "options": [
-        "La fête de la mi-automne",
-        "Songkran",
-        "La fête des lanternes",
-        "Le Nouvel An chinois"
-      ],
-      "answer": 3
-    },
-    {
-      "theme": "holidays",
-      "level": "medium",
-      "type": "emoji",
-      "prompt": "Quelle fête espagnole se cache derrière ces emojis ?",
-      "visual": "🍅🇪🇸",
-      "options": [
-        "Les Fallas",
-        "La Tomatina",
-        "La San Fermín",
-        "La Feria d'Avril"
-      ],
-      "answer": 1
-    },
-    {
-      "theme": "holidays",
-      "level": "medium",
-      "type": "emoji",
-      "prompt": "Dans quelle ville a lieu ce célèbre lâcher de taureaux ?",
-      "visual": "🐂🏃🇪🇸",
-      "options": [
-        "Séville",
-        "Grenade",
-        "Pampelune",
-        "Valence"
+        "Le Brésil",
+        "L'Italie",
+        "Le Mexique",
+        "Les Philippines"
       ],
       "answer": 2
     },
     {
       "theme": "holidays",
       "level": "medium",
-      "type": "emoji",
-      "prompt": "Quel carnaval se cache derrière ces emojis ?",
-      "visual": "🎭🚤🇮🇹",
+      "type": "text",
+      "prompt": "Dans quoi offre-t-on de l'argent au Nouvel An chinois ?",
       "options": [
-        "Celui de Venise",
-        "Celui de Dunkerque",
-        "Celui de Nice",
-        "Celui de Rio"
+        "Une boîte dorée",
+        "Une enveloppe rouge",
+        "Un bol en porcelaine",
+        "Un sac de riz"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "holidays",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Dans quel pays se déroule la Tomatina, une bataille de tomates géante ?",
+      "options": [
+        "L'Espagne",
+        "Le Portugal",
+        "Le Mexique",
+        "L'Italie"
       ],
       "answer": 0
+    },
+    {
+      "theme": "holidays",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Dans quelle ville a lieu le lâcher de taureaux de la San Fermín ?",
+      "options": [
+        "Valence",
+        "Grenade",
+        "Séville",
+        "Pampelune"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "holidays",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quelle ville italienne est célèbre pour son carnaval et ses masques ?",
+      "options": [
+        "Milan",
+        "Naples",
+        "Venise",
+        "Rome"
+      ],
+      "answer": 2
     },
     {
       "theme": "holidays",
@@ -93006,9 +91852,8 @@
     {
       "theme": "holidays",
       "level": "hard",
-      "type": "emoji",
+      "type": "text",
       "prompt": "Que hisse-t-on au Japon pour la fête des enfants, le 5 mai ?",
-      "visual": "🎏🇯🇵",
       "options": [
         "Des dragons en papier",
         "Des lampions rouges",
@@ -93020,9 +91865,8 @@
     {
       "theme": "holidays",
       "level": "hard",
-      "type": "emoji",
+      "type": "text",
       "prompt": "Comment s'appelle le Nouvel An thaïlandais, célèbre pour ses batailles d'eau ?",
-      "visual": "💦🇹🇭",
       "options": [
         "Losar",
         "Têt",
@@ -93034,9 +91878,8 @@
     {
       "theme": "holidays",
       "level": "hard",
-      "type": "emoji",
+      "type": "text",
       "prompt": "Quelle vieille femme apporte des cadeaux aux enfants italiens le 6 janvier ?",
-      "visual": "🧹🎁🇮🇹",
       "options": [
         "La Nonna",
         "La Strega",
@@ -93048,9 +91891,8 @@
     {
       "theme": "holidays",
       "level": "hard",
-      "type": "emoji",
+      "type": "text",
       "prompt": "Quel monstre à cornes accompagne saint Nicolas dans les Alpes ?",
-      "visual": "👹🇦🇹",
       "options": [
         "Le Dahu",
         "Le Krampus",
@@ -93062,9 +91904,8 @@
     {
       "theme": "holidays",
       "level": "hard",
-      "type": "emoji",
+      "type": "text",
       "prompt": "Dans quelle ville espagnole brûle-t-on de géantes sculptures lors des Fallas ?",
-      "visual": "🔥🇪🇸🎭",
       "options": [
         "Malaga",
         "Cadix",
@@ -93076,9 +91917,8 @@
     {
       "theme": "holidays",
       "level": "hard",
-      "type": "emoji",
+      "type": "text",
       "prompt": "Quel animal géant en paille dresse-t-on à Gävle, en Suède, pour Noël ?",
-      "visual": "🐐🔥🇸🇪",
       "options": [
         "Une chèvre",
         "Un ours",
@@ -93090,9 +91930,8 @@
     {
       "theme": "holidays",
       "level": "hard",
-      "type": "emoji",
+      "type": "text",
       "prompt": "Quelle sainte fête-t-on en Suède le 13 décembre avec une couronne de bougies ?",
-      "visual": "🕯️👑🇸🇪",
       "options": [
         "Sainte Brigitte",
         "Sainte Barbe",
@@ -93104,9 +91943,8 @@
     {
       "theme": "holidays",
       "level": "hard",
-      "type": "emoji",
+      "type": "text",
       "prompt": "Quelle sainte fête-t-on le 25 novembre avec des chapeaux pour les femmes célibataires de 25 ans ?",
-      "visual": "🎩🇫🇷",
       "options": [
         "Sainte Cécile",
         "Sainte Lucie",
@@ -93118,9 +91956,8 @@
     {
       "theme": "holidays",
       "level": "hard",
-      "type": "emoji",
+      "type": "text",
       "prompt": "Quel conspirateur les Anglais brûlent-ils en effigie le 5 novembre ?",
-      "visual": "💥🇬🇧",
       "options": [
         "Guy Fawkes",
         "Robin des Bois",
@@ -93288,9 +92125,8 @@
     {
       "theme": "games",
       "level": "easy",
-      "type": "emoji",
+      "type": "text",
       "prompt": "À quel jeu met-on le roi « mat » ?",
-      "visual": "♟️👑",
       "options": [
         "Le go",
         "Les dames",
@@ -93302,51 +92138,47 @@
     {
       "theme": "games",
       "level": "easy",
-      "type": "emoji",
-      "prompt": "Quel jeu de société se cache derrière ces emojis ?",
-      "visual": "🎲🏨💵",
+      "type": "text",
+      "prompt": "Dans quel jeu achète-t-on des rues et des hôtels ?",
       "options": [
-        "Risk",
+        "La Bonne Paye",
         "Cluedo",
         "Monopoly",
-        "La Bonne Paye"
+        "Risk"
       ],
       "answer": 2
     },
     {
       "theme": "games",
       "level": "easy",
-      "type": "emoji",
-      "prompt": "Quel jeu de société se cache derrière ces emojis ?",
-      "visual": "🔍🔪🕯️",
+      "type": "text",
+      "prompt": "Dans quel jeu cherche-t-on le coupable, l'arme et la pièce du crime ?",
       "options": [
+        "Qui est-ce ?",
         "Cluedo",
-        "Monopoly",
-        "Mastermind",
-        "Qui est-ce ?"
+        "Scotland Yard",
+        "Mastermind"
       ],
-      "answer": 0
+      "answer": 1
     },
     {
       "theme": "games",
       "level": "easy",
-      "type": "emoji",
-      "prompt": "Quel jeu se cache derrière ces emojis ?",
-      "visual": "🚢💥🌊",
+      "type": "text",
+      "prompt": "Dans quel jeu dit-on « touché, coulé » ?",
       "options": [
-        "La bataille navale",
         "Les petits chevaux",
         "Puissance 4",
-        "Risk"
+        "Risk",
+        "La bataille navale"
       ],
-      "answer": 0
+      "answer": 3
     },
     {
       "theme": "games",
       "level": "easy",
-      "type": "emoji",
+      "type": "text",
       "prompt": "Quel jeu consiste à former des mots avec des jetons ?",
-      "visual": "🔤🧩",
       "options": [
         "Le Jenga",
         "Le Rami",
@@ -93358,9 +92190,8 @@
     {
       "theme": "games",
       "level": "easy",
-      "type": "emoji",
+      "type": "text",
       "prompt": "Dans quel jeu retire-t-on des blocs d'une tour en bois ?",
-      "visual": "🪵🗼😬",
       "options": [
         "Lego",
         "Jenga",
@@ -93372,23 +92203,21 @@
     {
       "theme": "games",
       "level": "easy",
-      "type": "emoji",
-      "prompt": "Quel jeu se cache derrière ces emojis ?",
-      "visual": "🐴🎲",
+      "type": "text",
+      "prompt": "Dans quel jeu faut-il faire un six pour sortir de l'écurie ?",
       "options": [
-        "Le Uno",
+        "Les dames",
+        "Les petits chevaux",
         "Le jeu de l'oie",
-        "Les échecs",
-        "Les petits chevaux"
+        "Le Uno"
       ],
-      "answer": 3
+      "answer": 1
     },
     {
       "theme": "games",
       "level": "easy",
-      "type": "emoji",
+      "type": "text",
       "prompt": "Quel jeu consiste à faire monter et descendre un disque au bout d'une ficelle ?",
-      "visual": "🪢🎯",
       "options": [
         "Le bilboquet",
         "Le yo-yo",
@@ -93400,30 +92229,28 @@
     {
       "theme": "games",
       "level": "easy",
-      "type": "emoji",
-      "prompt": "Quel jeu d'ambiance se cache derrière ces emojis ?",
-      "visual": "🐺🌕🏘️",
+      "type": "text",
+      "prompt": "Dans quel jeu le village s'endort-il chaque nuit ?",
       "options": [
-        "Dobble",
         "Les Loups-garous",
+        "Dobble",
         "Dixit",
         "Time's Up!"
       ],
-      "answer": 1
+      "answer": 0
     },
     {
       "theme": "games",
       "level": "easy",
-      "type": "emoji",
-      "prompt": "Quelle poupée se cache derrière ces emojis ?",
-      "visual": "👱‍♀️👗🏠",
+      "type": "text",
+      "prompt": "Comment s'appelle l'amoureux de Barbie ?",
       "options": [
-        "Polly Pocket",
-        "Bratz",
-        "Barbie",
-        "Corolle"
+        "Ben",
+        "Steve",
+        "Max",
+        "Ken"
       ],
-      "answer": 2
+      "answer": 3
     },
     {
       "theme": "games",
@@ -93571,23 +92398,21 @@
     {
       "theme": "games",
       "level": "medium",
-      "type": "emoji",
-      "prompt": "Quel jeu de conquête du monde se cache derrière ces emojis ?",
-      "visual": "🌍⚔️🎲",
+      "type": "text",
+      "prompt": "Dans quel jeu envahit-on des pays sur une carte du monde ?",
       "options": [
-        "Stratego",
-        "Risk",
         "Diplomatie",
-        "Catane"
+        "Risk",
+        "Catane",
+        "Stratego"
       ],
       "answer": 1
     },
     {
       "theme": "games",
       "level": "medium",
-      "type": "emoji",
-      "prompt": "Quel jeu où l'on échange des moutons et des briques se cache ici ?",
-      "visual": "🐑🧱🌾",
+      "type": "text",
+      "prompt": "Dans quel jeu échange-t-on des moutons, des briques et du blé ?",
       "options": [
         "Risk",
         "Carcassonne",
@@ -93599,23 +92424,21 @@
     {
       "theme": "games",
       "level": "medium",
-      "type": "emoji",
-      "prompt": "Quel jeu se cache derrière ces emojis ?",
-      "visual": "🚂🎫🗺️",
+      "type": "text",
+      "prompt": "Dans quel jeu relie-t-on des villes avec des wagons colorés ?",
       "options": [
-        "Monopoly",
         "Les Aventuriers du rail",
         "Carcassonne",
-        "Pandemic"
+        "Pandemic",
+        "Monopoly"
       ],
-      "answer": 1
+      "answer": 0
     },
     {
       "theme": "games",
       "level": "medium",
-      "type": "emoji",
+      "type": "text",
       "prompt": "Dans quel jeu coopératif sauve-t-on le monde des maladies ?",
-      "visual": "🦠🌍👩‍🔬",
       "options": [
         "Pandemic",
         "Risk",
@@ -93627,9 +92450,8 @@
     {
       "theme": "games",
       "level": "medium",
-      "type": "emoji",
+      "type": "text",
       "prompt": "Quel jeu consiste à opérer un patient dont le nez s'allume ?",
-      "visual": "🩺🚨👃",
       "options": [
         "Croque-Carotte",
         "SOS Ouistiti",
@@ -93641,9 +92463,8 @@
     {
       "theme": "games",
       "level": "medium",
-      "type": "emoji",
+      "type": "text",
       "prompt": "Quel jeu de tuiles porte le nom d'une cité fortifiée française ?",
-      "visual": "🏰🧩🇫🇷",
       "options": [
         "Catane",
         "Citadelles",
@@ -93655,23 +92476,21 @@
     {
       "theme": "games",
       "level": "medium",
-      "type": "emoji",
-      "prompt": "Quels petits jouets en plastique vert se cachent derrière ces emojis ?",
-      "visual": "🪖🧍‍♂️🟢",
+      "type": "text",
+      "prompt": "Dans quel film des petits soldats en plastique vert prennent-ils vie ?",
       "options": [
-        "Les Schtroumpfs",
-        "Les Power Rangers",
-        "Les Playmobil",
-        "Les petits soldats"
+        "Toy Story",
+        "Small Soldiers",
+        "Cars",
+        "Shrek"
       ],
-      "answer": 3
+      "answer": 0
     },
     {
       "theme": "games",
       "level": "medium",
-      "type": "emoji",
+      "type": "text",
       "prompt": "Quelle peluche électronique parlait son propre langage à la fin des années 1990 ?",
-      "visual": "🐹🌙🗣️",
       "options": [
         "Furby",
         "Popples",
@@ -93839,9 +92658,8 @@
     {
       "theme": "games",
       "level": "hard",
-      "type": "emoji",
+      "type": "text",
       "prompt": "Quel jeu aux cartes illustrées et poétiques a un lapin comme pion ?",
-      "visual": "🦋🎨🐇",
       "options": [
         "Codenames",
         "Mysterium",
@@ -93853,9 +92671,8 @@
     {
       "theme": "games",
       "level": "hard",
-      "type": "emoji",
+      "type": "text",
       "prompt": "Dans quel jeu coopératif voit-on les cartes des autres mais pas les siennes ?",
-      "visual": "🎆🇯🇵🤫",
       "options": [
         "Hanabi",
         "Dixit",
@@ -93867,9 +92684,8 @@
     {
       "theme": "games",
       "level": "hard",
-      "type": "emoji",
+      "type": "text",
       "prompt": "Dans quel jeu un maître-espion fait-il deviner des mots en un seul indice ?",
-      "visual": "🕵️🟥🟦",
       "options": [
         "Just One",
         "Codenames",
@@ -93881,9 +92697,8 @@
     {
       "theme": "games",
       "level": "hard",
-      "type": "emoji",
+      "type": "text",
       "prompt": "Quel jeu de plateau à pièces cachées oppose deux armées avec un espion et des bombes ?",
-      "visual": "🪖💣🤐",
       "options": [
         "Diplomatie",
         "Risk",
@@ -93895,9 +92710,8 @@
     {
       "theme": "games",
       "level": "hard",
-      "type": "emoji",
+      "type": "text",
       "prompt": "Quel jeu de l'Égypte antique a-t-on retrouvé dans la tombe de Toutânkhamon ?",
-      "visual": "🏺🎲👑",
       "options": [
         "Le senet",
         "Les dames",
@@ -93909,9 +92723,8 @@
     {
       "theme": "games",
       "level": "hard",
-      "type": "emoji",
+      "type": "text",
       "prompt": "De quelle langue vient « karuta », le mot japonais pour les cartes à jouer ?",
-      "visual": "🪙🎴🇯🇵",
       "options": [
         "Du russe",
         "Du portugais",
@@ -93923,9 +92736,8 @@
     {
       "theme": "games",
       "level": "hard",
-      "type": "emoji",
+      "type": "text",
       "prompt": "Quel jeu de chiffres se joue sur une grille de 9 cases sur 9 ?",
-      "visual": "🧠🔟",
       "options": [
         "Le go",
         "Le Mastermind",
@@ -94119,9 +92931,8 @@
     {
       "theme": "fashion",
       "level": "easy",
-      "type": "emoji",
+      "type": "text",
       "prompt": "Quelle héroïne perd sa chaussure à minuit ?",
-      "visual": "👠✨🕛",
       "options": [
         "Raiponce",
         "Blanche-Neige",
@@ -94133,23 +92944,21 @@
     {
       "theme": "fashion",
       "level": "easy",
-      "type": "emoji",
-      "prompt": "Quel vêtement court et noir est un classique lancé par Chanel ?",
-      "visual": "👗🖤",
+      "type": "text",
+      "prompt": "De quelle couleur est la célèbre petite robe lancée par Chanel en 1926 ?",
       "options": [
-        "Le tailleur-pantalon",
-        "Le smoking",
-        "Le trench",
-        "La petite robe noire"
+        "Blanche",
+        "Noire",
+        "Beige",
+        "Rouge"
       ],
-      "answer": 3
+      "answer": 1
     },
     {
       "theme": "fashion",
       "level": "easy",
-      "type": "emoji",
+      "type": "text",
       "prompt": "Quel maquillage se met sur les lèvres ?",
-      "visual": "💄💋",
       "options": [
         "Le mascara",
         "Le fard à paupières",
@@ -94161,9 +92970,8 @@
     {
       "theme": "fashion",
       "level": "easy",
-      "type": "emoji",
+      "type": "text",
       "prompt": "Dans quel tissu est fait un jean ?",
-      "visual": "👖🔵",
       "options": [
         "Le denim",
         "Le velours",
@@ -94175,9 +92983,8 @@
     {
       "theme": "fashion",
       "level": "easy",
-      "type": "emoji",
+      "type": "text",
       "prompt": "Quel maillot deux pièces porte le nom d'un atoll du Pacifique ?",
-      "visual": "👙🏝️",
       "options": [
         "Le trikini",
         "Le bikini",
@@ -94189,9 +92996,8 @@
     {
       "theme": "fashion",
       "level": "easy",
-      "type": "emoji",
+      "type": "text",
       "prompt": "Quel produit de maquillage allonge les cils ?",
-      "visual": "👀🖤",
       "options": [
         "Le gloss",
         "Le blush",
@@ -94203,9 +93009,8 @@
     {
       "theme": "fashion",
       "level": "easy",
-      "type": "emoji",
+      "type": "text",
       "prompt": "Quel accessoire porte-t-on autour du cou en hiver ?",
-      "visual": "🧣❄️",
       "options": [
         "La ceinture",
         "La cravate",
@@ -94217,9 +93022,8 @@
     {
       "theme": "fashion",
       "level": "easy",
-      "type": "emoji",
+      "type": "text",
       "prompt": "Quel chapeau de paille plat les gondoliers de Venise portent-ils ?",
-      "visual": "👒☀️",
       "options": [
         "Le haut-de-forme",
         "Le bonnet",
@@ -94231,30 +93035,28 @@
     {
       "theme": "fashion",
       "level": "easy",
-      "type": "emoji",
-      "prompt": "Quel vêtement traditionnel japonais se cache derrière ces emojis ?",
-      "visual": "👘🇯🇵",
+      "type": "text",
+      "prompt": "Quel vêtement japonais se ferme avec une large ceinture, l'obi ?",
       "options": [
+        "Le hanbok",
         "Le kimono",
-        "Le poncho",
-        "Le sari",
-        "Le sarong"
+        "Le sarong",
+        "Le sari"
       ],
-      "answer": 0
+      "answer": 1
     },
     {
       "theme": "fashion",
       "level": "easy",
-      "type": "emoji",
-      "prompt": "Quel vêtement traditionnel indien se cache derrière ces emojis ?",
-      "visual": "🥻🇮🇳",
+      "type": "text",
+      "prompt": "Quel vêtement indien est une longue bande de tissu drapée ?",
       "options": [
-        "Le kilt",
-        "Le hanbok",
+        "Le poncho",
         "Le sari",
+        "Le boubou",
         "Le kimono"
       ],
-      "answer": 2
+      "answer": 1
     },
     {
       "theme": "fashion",
@@ -94402,9 +93204,8 @@
     {
       "theme": "fashion",
       "level": "medium",
-      "type": "emoji",
+      "type": "text",
       "prompt": "Quelle maison de luxe est célèbre pour ses boîtes orange et ses carrés de soie ?",
-      "visual": "🐎🟠🧣",
       "options": [
         "Chanel",
         "Longchamp",
@@ -94416,23 +93217,21 @@
     {
       "theme": "fashion",
       "level": "medium",
-      "type": "emoji",
-      "prompt": "Quel parfum de Chanel porte un numéro ?",
-      "visual": "5️⃣🌸",
+      "type": "text",
+      "prompt": "Quel parfum Marilyn Monroe disait-elle porter pour dormir ?",
       "options": [
-        "Le N° 5",
-        "Le N° 12",
-        "Le N° 1",
-        "Le N° 7"
+        "L'Air du temps",
+        "Le N° 5 de Chanel",
+        "Miss Dior",
+        "Shalimar"
       ],
-      "answer": 0
+      "answer": 1
     },
     {
       "theme": "fashion",
       "level": "medium",
-      "type": "emoji",
+      "type": "text",
       "prompt": "Quelle maison italienne a pour emblème la tête de Méduse ?",
-      "visual": "🎭🐆🇮🇹",
       "options": [
         "Prada",
         "Versace",
@@ -94444,9 +93243,8 @@
     {
       "theme": "fashion",
       "level": "medium",
-      "type": "emoji",
+      "type": "text",
       "prompt": "Quel joueur de tennis a créé la marque de polos au crocodile ?",
-      "visual": "🧥🐊",
       "options": [
         "René Lacoste",
         "Fred Perry",
@@ -94458,23 +93256,21 @@
     {
       "theme": "fashion",
       "level": "medium",
-      "type": "emoji",
-      "prompt": "Quel vêtement traditionnel écossais se cache derrière ces emojis ?",
-      "visual": "🎶🥃🐑",
+      "type": "text",
+      "prompt": "Comment s'appelle la jupe à carreaux des Écossais ?",
       "options": [
-        "Le plaid",
+        "Le paréo",
         "Le kilt",
-        "Le tartan",
-        "Le béret"
+        "Le tutu",
+        "Le jupon"
       ],
       "answer": 1
     },
     {
       "theme": "fashion",
       "level": "medium",
-      "type": "emoji",
+      "type": "text",
       "prompt": "Quel vêtement latino-américain a un trou pour passer la tête ?",
-      "visual": "🌵🇲🇽👕",
       "options": [
         "Le boléro",
         "Le gilet",
@@ -94486,9 +93282,8 @@
     {
       "theme": "fashion",
       "level": "medium",
-      "type": "emoji",
+      "type": "text",
       "prompt": "Quelle coiffure rock relevée au-dessus du front portait Elvis Presley ?",
-      "visual": "💇‍♂️🎸",
       "options": [
         "La crête",
         "Le mulet",
@@ -94500,9 +93295,8 @@
     {
       "theme": "fashion",
       "level": "medium",
-      "type": "emoji",
+      "type": "text",
       "prompt": "Quel imperméable ceinturé doit son nom aux tranchées ?",
-      "visual": "🧥🌧️🇬🇧",
       "options": [
         "Le trench-coat",
         "Le caban",
@@ -94514,9 +93308,8 @@
     {
       "theme": "fashion",
       "level": "medium",
-      "type": "emoji",
+      "type": "text",
       "prompt": "Quelle chaussure plate est inspirée de la danse classique ?",
-      "visual": "🩰🎀",
       "options": [
         "Le mocassin",
         "L'espadrille",
@@ -94684,9 +93477,8 @@
     {
       "theme": "fashion",
       "level": "hard",
-      "type": "emoji",
+      "type": "text",
       "prompt": "Quel créateur était célèbre pour ses robes en plaques de métal ?",
-      "visual": "⚙️👗🥈",
       "options": [
         "Hubert de Givenchy",
         "Paco Rabanne",
@@ -94698,9 +93490,8 @@
     {
       "theme": "fashion",
       "level": "hard",
-      "type": "emoji",
+      "type": "text",
       "prompt": "Quelle créatrice a imaginé une robe homard avec Salvador Dalí ?",
-      "visual": "🦞👗🎨",
       "options": [
         "Madeleine Vionnet",
         "Jeanne Lanvin",
@@ -94712,9 +93503,8 @@
     {
       "theme": "fashion",
       "level": "hard",
-      "type": "emoji",
+      "type": "text",
       "prompt": "Quel couturier habillait Audrey Hepburn dans « Diamants sur canapé » ?",
-      "visual": "🎬👗🗽",
       "options": [
         "Hubert de Givenchy",
         "Christian Dior",
@@ -94726,9 +93516,8 @@
     {
       "theme": "fashion",
       "level": "hard",
-      "type": "emoji",
+      "type": "text",
       "prompt": "Comment s'appelle la tenue traditionnelle coréenne ?",
-      "visual": "🇰🇷👗",
       "options": [
         "Le hanbok",
         "L'áo dài",
@@ -94740,9 +93529,8 @@
     {
       "theme": "fashion",
       "level": "hard",
-      "type": "emoji",
+      "type": "text",
       "prompt": "Comment s'appelle la tunique traditionnelle vietnamienne ?",
-      "visual": "🇻🇳👗",
       "options": [
         "Le sarong",
         "L'áo dài",
@@ -94754,9 +93542,8 @@
     {
       "theme": "fashion",
       "level": "hard",
-      "type": "emoji",
+      "type": "text",
       "prompt": "Quelle ville du nord de la France est célèbre pour sa dentelle ?",
-      "visual": "🧵🪡🕸️",
       "options": [
         "Arras",
         "Dunkerque",
@@ -94768,9 +93555,8 @@
     {
       "theme": "fashion",
       "level": "hard",
-      "type": "emoji",
+      "type": "text",
       "prompt": "De quel pays vient en réalité le chapeau panama ?",
-      "visual": "🎩🇪🇨",
       "options": [
         "Cuba",
         "L'Équateur",
@@ -94951,9 +93737,8 @@
     {
       "theme": "retro",
       "level": "easy",
-      "type": "emoji",
+      "type": "text",
       "prompt": "Quel objet fallait-il rembobiner avant de le rendre au vidéoclub ?",
-      "visual": "📼⏪",
       "options": [
         "Le CD",
         "La cassette VHS",
@@ -94965,9 +93750,8 @@
     {
       "theme": "retro",
       "level": "easy",
-      "type": "emoji",
+      "type": "text",
       "prompt": "Quel petit animal virtuel fallait-il nourrir dans les années 1990 ?",
-      "visual": "🥚🐣⌚",
       "options": [
         "Le Pikachu",
         "Le Gremlin",
@@ -94979,9 +93763,8 @@
     {
       "theme": "retro",
       "level": "easy",
-      "type": "emoji",
+      "type": "text",
       "prompt": "Quel appareil permettait d'écouter des CD en marchant ?",
-      "visual": "💿🎧🚶",
       "options": [
         "Le Discman",
         "Le Walkman",
@@ -94993,9 +93776,8 @@
     {
       "theme": "retro",
       "level": "easy",
-      "type": "emoji",
+      "type": "text",
       "prompt": "Quel terminal français permettait de consulter l'annuaire avant Internet ?",
-      "visual": "📟🇫🇷",
       "options": [
         "Le Minitel",
         "Le Tatoo",
@@ -95007,23 +93789,21 @@
     {
       "theme": "retro",
       "level": "easy",
-      "type": "emoji",
-      "prompt": "À quoi servait cet objet carré ?",
-      "visual": "💾",
+      "type": "text",
+      "prompt": "À quoi servait une disquette ?",
       "options": [
         "À écouter de la musique",
         "À prendre des photos",
-        "À téléphoner",
-        "À enregistrer des fichiers"
+        "À enregistrer des fichiers",
+        "À téléphoner"
       ],
-      "answer": 3
+      "answer": 2
     },
     {
       "theme": "retro",
       "level": "easy",
-      "type": "emoji",
+      "type": "text",
       "prompt": "Comment composait-on un numéro sur les plus vieux téléphones ?",
-      "visual": "📞☎️🔢",
       "options": [
         "Avec un cadran qui tourne",
         "Avec un écran tactile",
@@ -95035,9 +93815,8 @@
     {
       "theme": "retro",
       "level": "easy",
-      "type": "emoji",
+      "type": "text",
       "prompt": "À quel jeu de serpent jouait-on sur les téléphones Nokia ?",
-      "visual": "🐍📱",
       "options": [
         "Pong",
         "Worms",
@@ -95049,9 +93828,8 @@
     {
       "theme": "retro",
       "level": "easy",
-      "type": "emoji",
+      "type": "text",
       "prompt": "Quelle famille de dessin animé jaune est née à la télévision en 1989 ?",
-      "visual": "👨‍👩‍👧‍👦🟨🇺🇸",
       "options": [
         "Les Griffin",
         "Les Simpson",
@@ -95063,13 +93841,12 @@
     {
       "theme": "retro",
       "level": "easy",
-      "type": "emoji",
-      "prompt": "Quel groupe de filles se cache derrière ces emojis ?",
-      "visual": "👯‍♀️🌶️🇬🇧",
+      "type": "text",
+      "prompt": "Quel groupe chantait « Wannabe » en 1996 ?",
       "options": [
+        "Les Bangles",
         "Les Destiny's Child",
         "Les Sugababes",
-        "Les Bangles",
         "Les Spice Girls"
       ],
       "answer": 3
@@ -95077,14 +93854,13 @@
     {
       "theme": "retro",
       "level": "easy",
-      "type": "emoji",
-      "prompt": "Quels héros de dessin animé se cachent derrière ces emojis ?",
-      "visual": "🐢🐢🍕🥷",
+      "type": "text",
+      "prompt": "Quels héros vivent dans les égouts et adorent la pizza ?",
       "options": [
         "Les Tortues Ninja",
-        "Les Power Rangers",
+        "Les Bisounours",
         "Les Cosmocats",
-        "Les Bisounours"
+        "Les Power Rangers"
       ],
       "answer": 0
     },
@@ -95234,9 +94010,8 @@
     {
       "theme": "retro",
       "level": "medium",
-      "type": "emoji",
+      "type": "text",
       "prompt": "Quel héros de série des années 1980 répare tout avec un couteau suisse ?",
-      "visual": "🔧📎💣",
       "options": [
         "Columbo",
         "Starsky",
@@ -95248,37 +94023,34 @@
     {
       "theme": "retro",
       "level": "medium",
-      "type": "emoji",
-      "prompt": "Quel film de 1982 se cache derrière ces emojis ?",
-      "visual": "👽🚲🌕",
+      "type": "text",
+      "prompt": "Quel film de 1982 raconte l'amitié d'un enfant et d'un extraterrestre ?",
       "options": [
+        "E.T.",
         "Rencontres du troisième type",
-        "Gremlins",
-        "E.T., l'extra-terrestre",
-        "Alien"
+        "Alien",
+        "Gremlins"
       ],
-      "answer": 2
+      "answer": 0
     },
     {
       "theme": "retro",
       "level": "medium",
-      "type": "emoji",
-      "prompt": "Quel film de 1984 se cache derrière ces emojis ?",
-      "visual": "👻🚫🚗",
+      "type": "text",
+      "prompt": "Dans quelle ville se passe « SOS Fantômes » ?",
       "options": [
-        "Ghost",
-        "Beetlejuice",
-        "Casper",
-        "SOS Fantômes"
+        "Los Angeles",
+        "New York",
+        "Londres",
+        "Chicago"
       ],
-      "answer": 3
+      "answer": 1
     },
     {
       "theme": "retro",
       "level": "medium",
-      "type": "emoji",
+      "type": "text",
       "prompt": "Comment s'appelle la voiture qui parle de « K 2000 » ?",
-      "visual": "🚗🗣️🔴",
       "options": [
         "General Lee",
         "Choupette",
@@ -95290,9 +94062,8 @@
     {
       "theme": "retro",
       "level": "medium",
-      "type": "emoji",
+      "type": "text",
       "prompt": "Quel dessin animé présente un garçon à skateboard nommé Bart ?",
-      "visual": "🛹📅🍺",
       "options": [
         "Beavis et Butt-Head",
         "Daria",
@@ -95304,23 +94075,21 @@
     {
       "theme": "retro",
       "level": "medium",
-      "type": "emoji",
-      "prompt": "Quelle série avec David Hasselhoff se cache derrière ces emojis ?",
-      "visual": "🏖️🏃‍♀️🔴👙",
+      "type": "text",
+      "prompt": "Dans quelle série David Hasselhoff joue-t-il un sauveteur en mer ?",
       "options": [
-        "Sous le soleil",
+        "Miami Vice",
         "Beverly Hills",
-        "Alerte à Malibu",
-        "Miami Vice"
+        "Sous le soleil",
+        "Alerte à Malibu"
       ],
-      "answer": 2
+      "answer": 3
     },
     {
       "theme": "retro",
       "level": "medium",
-      "type": "emoji",
+      "type": "text",
       "prompt": "Quelle série des années 1990 suit une tueuse de vampires ?",
-      "visual": "🧛‍♀️🔪🏫",
       "options": [
         "Charmed",
         "Xena",
@@ -95332,23 +94101,21 @@
     {
       "theme": "retro",
       "level": "medium",
-      "type": "emoji",
-      "prompt": "Quelle série sur trois sœurs sorcières se cache derrière ces emojis ?",
-      "visual": "👩‍👩‍👧🔮📖",
+      "type": "text",
+      "prompt": "Quelle série raconte la vie de trois sœurs sorcières ?",
       "options": [
+        "Buffy",
         "Charmed",
-        "Ma sorcière bien-aimée",
         "Sabrina",
-        "Buffy"
+        "Xena"
       ],
-      "answer": 0
+      "answer": 1
     },
     {
       "theme": "retro",
       "level": "medium",
-      "type": "emoji",
+      "type": "text",
       "prompt": "Quel objet Steve Jobs a-t-il présenté en janvier 2007 ?",
-      "visual": "📱🍏",
       "options": [
         "L'iPad",
         "L'iPhone",
@@ -95503,23 +94270,21 @@
     {
       "theme": "retro",
       "level": "hard",
-      "type": "emoji",
-      "prompt": "Quelle catastrophe se cache derrière ces emojis ?",
-      "visual": "☢️🇺🇦",
+      "type": "text",
+      "prompt": "Quelle centrale nucléaire a explosé en 1986 ?",
       "options": [
-        "Tchernobyl",
         "Fukushima",
-        "Three Mile Island",
-        "Bhopal"
+        "Sellafield",
+        "Tchernobyl",
+        "Three Mile Island"
       ],
-      "answer": 0
+      "answer": 2
     },
     {
       "theme": "retro",
       "level": "hard",
-      "type": "emoji",
+      "type": "text",
       "prompt": "Quelle navette spatiale a explosé juste après le décollage en janvier 1986 ?",
-      "visual": "🚀💥",
       "options": [
         "Challenger",
         "Discovery",
@@ -95531,9 +94296,8 @@
     {
       "theme": "retro",
       "level": "hard",
-      "type": "emoji",
+      "type": "text",
       "prompt": "Quel grand concert caritatif a eu lieu à Londres et Philadelphie en 1985 ?",
-      "visual": "🎤🌍🍽️",
       "options": [
         "Woodstock",
         "Live 8",
@@ -95545,9 +94309,8 @@
     {
       "theme": "retro",
       "level": "hard",
-      "type": "emoji",
+      "type": "text",
       "prompt": "Dans quel pays la brebis Dolly est-elle née ?",
-      "visual": "🐑🔬",
       "options": [
         "En Écosse",
         "En France",
@@ -95559,9 +94322,8 @@
     {
       "theme": "retro",
       "level": "hard",
-      "type": "emoji",
+      "type": "text",
       "prompt": "Quelle station spatiale russe a été détruite volontairement en 2001 ?",
-      "visual": "🛰️🇷🇺💥",
       "options": [
         "Skylab",
         "Soyouz",
@@ -95573,9 +94335,8 @@
     {
       "theme": "retro",
       "level": "hard",
-      "type": "emoji",
+      "type": "text",
       "prompt": "En quelle année a été inauguré le tunnel sous la Manche ?",
-      "visual": "🚇🌊🇫🇷🇬🇧",
       "options": [
         "1989",
         "1984",
@@ -95587,9 +94348,8 @@
     {
       "theme": "retro",
       "level": "hard",
-      "type": "emoji",
+      "type": "text",
       "prompt": "Où a été inventé le World Wide Web en 1989 ?",
-      "visual": "🗼🌐🇨🇭",
       "options": [
         "Chez Microsoft",
         "À la NASA",
@@ -95779,6 +94539,1101 @@
         "Vladimir Poutine"
       ],
       "answer": 2
+    },
+    {
+      "theme": "fashion",
+      "level": "easy",
+      "type": "image",
+      "prompt": "Comment appelle-t-on ce type de chaussures ?",
+      "visual": "/images/questions/openimg-0733.webp",
+      "source": "Photo : zuarte bolsas / Flickr (CC BY 2.0)",
+      "options": [
+        "Des mocassins",
+        "Des ballerines",
+        "Des espadrilles",
+        "Des talons aiguilles"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "fashion",
+      "level": "hard",
+      "type": "image",
+      "prompt": "Quel peuple a donné son nom à cet accessoire ?",
+      "visual": "/images/questions/openimg-0734.webp",
+      "source": "Photo : Rex Roof / Flickr (CC BY 2.0)",
+      "options": [
+        "Les Crétois",
+        "Les Croates",
+        "Les Corses",
+        "Les Catalans"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "fashion",
+      "level": "hard",
+      "type": "image",
+      "prompt": "Comment s'appelle ce motif ?",
+      "visual": "/images/questions/openimg-0735.webp",
+      "source": "Photo : spader / Flickr (CC BY 2.0)",
+      "options": [
+        "Le vichy",
+        "Le tartan",
+        "Le chevron",
+        "Le pied-de-poule"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "fashion",
+      "level": "medium",
+      "type": "image",
+      "prompt": "Pour qui ce vêtement a-t-il d'abord été fabriqué ?",
+      "visual": "/images/questions/openimg-0736.webp",
+      "source": "Photo : twitchery / Flickr (CC BY 2.0)",
+      "options": [
+        "Des cavaliers",
+        "Des ouvriers et des mineurs",
+        "Des soldats",
+        "Des marins"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "fashion",
+      "level": "easy",
+      "type": "image",
+      "prompt": "À quel doigt se porte en général une alliance ?",
+      "visual": "/images/questions/openimg-0737.webp",
+      "source": "Photo : An Nguyen / Flickr (CC BY 2.0)",
+      "options": [
+        "Le majeur",
+        "Le pouce",
+        "L'index",
+        "L'annulaire"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "fashion",
+      "level": "medium",
+      "type": "image",
+      "prompt": "Quelle marque américaine est devenue le nom courant de ce chapeau ?",
+      "visual": "/images/questions/openimg-0738.webp",
+      "source": "Photo : Per-Olof Forsberg / Flickr (CC BY 2.0)",
+      "options": [
+        "Winchester",
+        "Stetson",
+        "Wrangler",
+        "Levi's"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "fashion",
+      "level": "easy",
+      "type": "image",
+      "prompt": "De quel pays vient ce grand chapeau ?",
+      "visual": "/images/questions/openimg-0739.webp",
+      "source": "Photo : Jan Jablunka / Flickr (CC BY 2.0)",
+      "options": [
+        "Le Pérou",
+        "L'Espagne",
+        "Cuba",
+        "Le Mexique"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "fashion",
+      "level": "easy",
+      "type": "image",
+      "prompt": "Comment s'appelle ce vêtement serré par des lacets ?",
+      "visual": "/images/questions/openimg-0740.webp",
+      "source": "Photo : Madjester Designs / Flickr (CC BY 2.0)",
+      "options": [
+        "Un corset",
+        "Un gilet",
+        "Un châle",
+        "Un jupon"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "fashion",
+      "level": "easy",
+      "type": "image",
+      "prompt": "Comment s'appelle ce bijou qui s'épingle sur un vêtement ?",
+      "visual": "/images/questions/openimg-0741.webp",
+      "source": "Photo : Choon Hong Yap / Flickr (CC BY 2.0)",
+      "options": [
+        "Une gourmette",
+        "Un pendentif",
+        "Une bague",
+        "Une broche"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "fashion",
+      "level": "medium",
+      "type": "image",
+      "prompt": "Comment s'appelle ce bijou ?",
+      "visual": "/images/questions/openimg-0742.webp",
+      "source": "Photo : Ed Uthman / Flickr (CC BY 2.0)",
+      "options": [
+        "Un bracelet",
+        "Une broche",
+        "Un diadème",
+        "Une chevalière"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "fashion",
+      "level": "medium",
+      "type": "image",
+      "prompt": "Comment s'appelle ce type de montre ?",
+      "visual": "/images/questions/openimg-0743.webp",
+      "source": "Photo : usehung / Flickr (CC BY 2.0)",
+      "options": [
+        "Un chronomètre",
+        "Une clepsydre",
+        "Une montre à gousset",
+        "Une montre-bracelet"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "fashion",
+      "level": "easy",
+      "type": "image",
+      "prompt": "Quel animal fabrique la matière de ce collier ?",
+      "visual": "/images/questions/openimg-0744.webp",
+      "source": "Photo : HarshLight / Flickr (CC BY 2.0)",
+      "options": [
+        "Le crabe",
+        "L'escargot",
+        "Le corail",
+        "L'huître"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "fashion",
+      "level": "easy",
+      "type": "image",
+      "prompt": "Comment s'appelle cette coiffure ?",
+      "visual": "/images/questions/openimg-0745.webp",
+      "source": "Photo : Jean Marconi / Flickr (CC BY 2.0)",
+      "options": [
+        "Une tresse africaine",
+        "Un chignon",
+        "Une banane",
+        "Des dreadlocks"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "fashion",
+      "level": "medium",
+      "type": "image",
+      "prompt": "Comment appelle-t-on ces chaussures sans talon à l'arrière ?",
+      "visual": "/images/questions/openimg-0746.webp",
+      "source": "Photo : Katrine Thielke / Flickr (CC BY 2.0)",
+      "options": [
+        "Des escarpins",
+        "Des sabots",
+        "Des bottines",
+        "Des mocassins"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "fashion",
+      "level": "hard",
+      "type": "image",
+      "prompt": "À quoi servent ces petits objets ?",
+      "visual": "/images/questions/openimg-0747.webp",
+      "source": "Photo : 3BL Media / Flickr (CC BY 2.0)",
+      "options": [
+        "À fermer un sac",
+        "À tenir une cravate",
+        "À fermer les poignets d'une chemise",
+        "À décorer des chaussures"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "fashion",
+      "level": "medium",
+      "type": "image",
+      "prompt": "Quelle technique décore ce tissu ?",
+      "visual": "/images/questions/openimg-0748.webp",
+      "source": "Photo : Paula Martins / Flickr (CC BY 2.0)",
+      "options": [
+        "Le tricot",
+        "La teinture",
+        "La dentelle",
+        "La broderie"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "fashion",
+      "level": "medium",
+      "type": "image",
+      "prompt": "Comment s'appelle ce tissu ajouré ?",
+      "visual": "/images/questions/openimg-0749.webp",
+      "source": "Photo : Evelyn Flint / Flickr (CC BY 2.0)",
+      "options": [
+        "Du feutre",
+        "De la dentelle",
+        "Du velours",
+        "Du tweed"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "fashion",
+      "level": "medium",
+      "type": "image",
+      "prompt": "Avec quoi ce dessin sur la main est-il fait ?",
+      "visual": "/images/questions/openimg-0750.webp",
+      "source": "Photo : carmen en babette / Flickr (CC BY 2.0)",
+      "options": [
+        "De l'encre de tatouage",
+        "Du charbon",
+        "De la craie",
+        "Du henné"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "fashion",
+      "level": "easy",
+      "type": "image",
+      "prompt": "Comment s'appelle cette coiffure ?",
+      "visual": "/images/questions/openimg-0751.webp",
+      "source": "Photo : Kate Haskell / Flickr (CC BY 2.0)",
+      "options": [
+        "Un carré",
+        "Une frange",
+        "Une queue-de-cheval",
+        "Un chignon"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "fashion",
+      "level": "hard",
+      "type": "image",
+      "prompt": "Comment s'appelle ce motif en forme de gouttes recourbées ?",
+      "visual": "/images/questions/openimg-0752.webp",
+      "source": "Photo : Hannah Born / Flickr (CC BY 2.0)",
+      "options": [
+        "Le motif cachemire",
+        "Le pied-de-poule",
+        "Le vichy",
+        "L'argyle"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "fashion",
+      "level": "medium",
+      "type": "image",
+      "prompt": "Comment s'appelle cette coiffe ?",
+      "visual": "/images/questions/openimg-0753.webp",
+      "source": "Photo : nevil zaveri / Flickr (CC BY 2.0)",
+      "options": [
+        "Un béret",
+        "Un turban",
+        "Un fez",
+        "Une chapka"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "games",
+      "level": "medium",
+      "type": "image",
+      "prompt": "Combien de faces a le gros dé rouge ?",
+      "visual": "/images/questions/openimg-0754.webp",
+      "source": "Photo : CGP Grey / Flickr (CC BY 2.0)",
+      "options": [
+        "8",
+        "30",
+        "12",
+        "20"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "games",
+      "level": "hard",
+      "type": "image",
+      "prompt": "À quel président américain cette peluche doit-elle son nom de « teddy bear » ?",
+      "visual": "/images/questions/openimg-0755.webp",
+      "source": "Photo : Patrick / Flickr (CC BY 2.0)",
+      "options": [
+        "Abraham Lincoln",
+        "John F. Kennedy",
+        "Theodore Roosevelt",
+        "George Washington"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "games",
+      "level": "medium",
+      "type": "image",
+      "prompt": "Dans quel pays ce jouet volant est-il né ?",
+      "visual": "/images/questions/openimg-0756.webp",
+      "source": "Photo : Jeff Rozema / Flickr (CC BY 2.0)",
+      "options": [
+        "L'Égypte",
+        "Le Brésil",
+        "Les Pays-Bas",
+        "La Chine"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "games",
+      "level": "medium",
+      "type": "image",
+      "prompt": "De quel pays vient la marque de ces figurines ?",
+      "visual": "/images/questions/openimg-0757.webp",
+      "source": "Photo : W_Minshull / Flickr (CC BY 2.0)",
+      "options": [
+        "Les États-Unis",
+        "La Suède",
+        "Le Danemark",
+        "L'Allemagne"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "games",
+      "level": "easy",
+      "type": "image",
+      "prompt": "Combien de cartes compte un jeu comme celui-ci, sans les jokers ?",
+      "visual": "/images/questions/openimg-0758.webp",
+      "source": "Photo : Kate Williams / Flickr (CC BY 2.0)",
+      "options": [
+        "32",
+        "64",
+        "52",
+        "48"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "games",
+      "level": "hard",
+      "type": "image",
+      "prompt": "Le nom de ce jeu vient d'un traîneau. De quel peuple ?",
+      "visual": "/images/questions/openimg-0759.webp",
+      "source": "Photo : Gilberto Taccari / Flickr (CC BY 2.0)",
+      "options": [
+        "Les Algonquins",
+        "Les Samis",
+        "Les Cosaques",
+        "Les Vikings"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "games",
+      "level": "medium",
+      "type": "image",
+      "prompt": "Combien de boules numérotées y a-t-il dans ce jeu ?",
+      "visual": "/images/questions/openimg-0760.webp",
+      "source": "Photo : Rennett Stowe / Flickr (CC BY 2.0)",
+      "options": [
+        "12",
+        "10",
+        "15",
+        "18"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "games",
+      "level": "medium",
+      "type": "image",
+      "prompt": "Combien de points vaut le tout petit centre rouge de cette cible ?",
+      "visual": "/images/questions/openimg-0761.webp",
+      "source": "Photo : The Local People Photo Archive / Flickr (CC BY 2.0)",
+      "options": [
+        "50",
+        "20",
+        "100",
+        "25"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "games",
+      "level": "easy",
+      "type": "image",
+      "prompt": "À quel jeu joue-t-on ici ?",
+      "visual": "/images/questions/openimg-0762.webp",
+      "source": "Photo : Wheelo111 / Flickr (CC BY 2.0)",
+      "options": [
+        "Au poker",
+        "À la bataille",
+        "Au tarot",
+        "À la belote"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "games",
+      "level": "medium",
+      "type": "image",
+      "prompt": "Dans quel sport olympique utilise-t-on cet objet ?",
+      "visual": "/images/questions/openimg-0763.webp",
+      "source": "Photo : Earl McGehee / Flickr (CC BY 2.0)",
+      "options": [
+        "La natation artistique",
+        "Le patinage artistique",
+        "La gymnastique rythmique",
+        "Le trampoline"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "games",
+      "level": "medium",
+      "type": "image",
+      "prompt": "Comment s'appelle ce jeu ?",
+      "visual": "/images/questions/openimg-0764.webp",
+      "source": "Photo : Lehigh Valley, PA / Flickr (CC BY 2.0)",
+      "options": [
+        "Le air hockey",
+        "Le flipper",
+        "Le shuffleboard",
+        "Le baby-foot"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "games",
+      "level": "easy",
+      "type": "image",
+      "prompt": "Quel est ce jouet ?",
+      "visual": "/images/questions/openimg-0765.webp",
+      "source": "Photo : Boynton / Flickr (CC BY 2.0)",
+      "options": [
+        "Une boîte à musique",
+        "Un calendrier de l'avent",
+        "Une maison de poupée",
+        "Un théâtre de marionnettes"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "games",
+      "level": "hard",
+      "type": "image",
+      "prompt": "Comment s'appelle ce jeu ?",
+      "visual": "/images/questions/openimg-0766.webp",
+      "source": "Photo : Ivan Hernández / Flickr (CC BY 2.0)",
+      "options": [
+        "Le reversi",
+        "Le go",
+        "Les dames chinoises",
+        "Le backgammon"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "games",
+      "level": "easy",
+      "type": "image",
+      "prompt": "Quel super-héros cette figurine représente-t-elle ?",
+      "visual": "/images/questions/openimg-0767.webp",
+      "source": "Photo : Derek Clark / Flickr (CC BY 2.0)",
+      "options": [
+        "Wolverine",
+        "Daredevil",
+        "Superman",
+        "Batman"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "games",
+      "level": "easy",
+      "type": "image",
+      "prompt": "Quel robot de « Star Wars » cette figurine représente-t-elle ?",
+      "visual": "/images/questions/openimg-0768.webp",
+      "source": "Photo : Derek Kaczmarczyk / Flickr (CC BY 2.0)",
+      "options": [
+        "K-2SO",
+        "BB-8",
+        "R2-D2",
+        "C-3PO"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "games",
+      "level": "easy",
+      "type": "image",
+      "prompt": "Quel personnage a-t-on plié dans ce papier ?",
+      "visual": "/images/questions/openimg-0769.webp",
+      "source": "Photo : Dov Harrington / Flickr (CC BY 2.0)",
+      "options": [
+        "Gollum",
+        "Shrek",
+        "Yoda",
+        "Stitch"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "games",
+      "level": "medium",
+      "type": "image",
+      "prompt": "Quel monstre de la mythologie vivait dans un lieu comme celui-ci ?",
+      "visual": "/images/questions/openimg-0770.webp",
+      "source": "Photo : fribbleblib / Flickr (CC BY 2.0)",
+      "options": [
+        "Le Minotaure",
+        "Méduse",
+        "Le Cyclope",
+        "Cerbère"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "games",
+      "level": "easy",
+      "type": "image",
+      "prompt": "À quel jeu jouent ces gens ?",
+      "visual": "/images/questions/openimg-0771.webp",
+      "source": "Photo : Glenn Dettwiler / Flickr (CC BY 2.0)",
+      "options": [
+        "À la pétanque",
+        "Au croquet",
+        "Aux quilles",
+        "Au golf"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "holidays",
+      "level": "medium",
+      "type": "image",
+      "prompt": "Quel joaillier créait des œufs précieux pour les tsars à Pâques ?",
+      "visual": "/images/questions/openimg-0772.webp",
+      "source": "Photo : kkmarais / Flickr (CC BY 2.0)",
+      "options": [
+        "Cartier",
+        "Bulgari",
+        "Fabergé",
+        "Swarovski"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "holidays",
+      "level": "medium",
+      "type": "image",
+      "prompt": "Dans quel pays ce spectacle a-t-il été inventé ?",
+      "visual": "/images/questions/openimg-0773.webp",
+      "source": "Photo : Candace Lindemann / Flickr (CC BY 2.0)",
+      "options": [
+        "L'Italie",
+        "La Chine",
+        "Les États-Unis",
+        "L'Inde"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "holidays",
+      "level": "easy",
+      "type": "image",
+      "prompt": "Comment s'appelle ce personnage dans « La Reine des neiges » ?",
+      "visual": "/images/questions/openimg-0774.webp",
+      "source": "Photo : chrismetcalfTV / Flickr (CC BY 2.0)",
+      "options": [
+        "Olaf",
+        "Sven",
+        "Hans",
+        "Kristoff"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "holidays",
+      "level": "easy",
+      "type": "image",
+      "prompt": "Pour quelle fête prépare-t-on ce genre de gâteau ?",
+      "visual": "/images/questions/openimg-0775.webp",
+      "source": "Photo : Shelley Panzarella / Flickr (CC BY 2.0)",
+      "options": [
+        "Noël",
+        "Un mariage",
+        "L'Épiphanie",
+        "La Chandeleur"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "holidays",
+      "level": "easy",
+      "type": "image",
+      "prompt": "De quoi est faite cette petite maison ?",
+      "visual": "/images/questions/openimg-0776.webp",
+      "source": "Photo : James Emery / Flickr (CC BY 2.0)",
+      "options": [
+        "De pain d'épices",
+        "De nougat",
+        "De carton",
+        "De pâte à modeler"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "holidays",
+      "level": "medium",
+      "type": "image",
+      "prompt": "Dans quel conte des enfants trouvent-ils une maison qui se mange ?",
+      "visual": "/images/questions/openimg-0777.webp",
+      "source": "Photo : Dwight Sipler / Flickr (CC BY 2.0)",
+      "options": [
+        "Les Trois Petits Cochons",
+        "Boucle d'or",
+        "Hansel et Gretel",
+        "Le Petit Poucet"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "holidays",
+      "level": "medium",
+      "type": "image",
+      "prompt": "Selon la tradition anglaise, elle porte du neuf, de l'emprunté, du bleu et quoi d'autre ?",
+      "visual": "/images/questions/openimg-0778.webp",
+      "source": "Photo : Deb / Flickr (CC BY 2.0)",
+      "options": [
+        "Quelque chose en or",
+        "Quelque chose de volé",
+        "Quelque chose d'ancien",
+        "Quelque chose de rouge"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "holidays",
+      "level": "medium",
+      "type": "image",
+      "prompt": "Quel est le goût traditionnel de ce bonbon de Noël ?",
+      "visual": "/images/questions/openimg-0779.webp",
+      "source": "Photo : Michael Pedersen / Flickr (CC BY 2.0)",
+      "options": [
+        "L'anis",
+        "La cannelle",
+        "La fraise",
+        "La menthe"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "holidays",
+      "level": "easy",
+      "type": "image",
+      "prompt": "Où accroche-t-on en général cette décoration ?",
+      "visual": "/images/questions/openimg-0780.webp",
+      "source": "Photo : Ralph Daily / Flickr (CC BY 2.0)",
+      "options": [
+        "Au plafond",
+        "Sous la table",
+        "Sur la porte",
+        "Sur le sapin"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "holidays",
+      "level": "medium",
+      "type": "image",
+      "prompt": "Quelle est cette plante de Noël ?",
+      "visual": "/images/questions/openimg-0781.webp",
+      "source": "Photo : Christine Majul / Flickr (CC BY 2.0)",
+      "options": [
+        "Le houx",
+        "Le lierre",
+        "L'if",
+        "Le gui"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "holidays",
+      "level": "easy",
+      "type": "image",
+      "prompt": "Quelle danse accompagne ce genre de défilé au carnaval de Rio ?",
+      "visual": "/images/questions/openimg-0782.webp",
+      "source": "Photo : Lars Juhl Jensen / Flickr (CC BY 2.0)",
+      "options": [
+        "La valse",
+        "La samba",
+        "Le flamenco",
+        "Le tango"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "holidays",
+      "level": "medium",
+      "type": "image",
+      "prompt": "Quelle fête célèbre-t-on fin juin avec de grands feux ?",
+      "visual": "/images/questions/openimg-0783.webp",
+      "source": "Photo : sophie / Flickr (CC BY 2.0)",
+      "options": [
+        "La Saint-Martin",
+        "La Saint-Jean",
+        "La Saint-Nicolas",
+        "La Saint-Sylvestre"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "holidays",
+      "level": "hard",
+      "type": "image",
+      "prompt": "Combien de branches a ce chandelier de Hanoucca ?",
+      "visual": "/images/questions/openimg-0784.webp",
+      "source": "Photo : Scazon / Flickr (CC BY 2.0)",
+      "options": [
+        "6",
+        "12",
+        "9",
+        "7"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "holidays",
+      "level": "easy",
+      "type": "image",
+      "prompt": "Où accroche-t-on cet objet la veille de Noël ?",
+      "visual": "/images/questions/openimg-0785.webp",
+      "source": "Photo : William F. Yurasko / Flickr (CC BY 2.0)",
+      "options": [
+        "À la fenêtre",
+        "À la cheminée",
+        "Au miroir",
+        "Au volant"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "holidays",
+      "level": "medium",
+      "type": "image",
+      "prompt": "Quel moine est associé à l'histoire de ce vin de fête ?",
+      "visual": "/images/questions/openimg-0786.webp",
+      "source": "Photo : urbanfoodie33 / Flickr (CC BY 2.0)",
+      "options": [
+        "Frère Tuck",
+        "Dom Pérignon",
+        "Raspoutine",
+        "L'abbé Pierre"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "holidays",
+      "level": "hard",
+      "type": "image",
+      "prompt": "Quel saint aurait créé la première scène vivante de ce genre, en 1223 ?",
+      "visual": "/images/questions/openimg-0787.webp",
+      "source": "Photo : Renaud Camus / Flickr (CC BY 2.0)",
+      "options": [
+        "Antoine de Padoue",
+        "Saint Benoît",
+        "Saint Nicolas",
+        "François d'Assise"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "holidays",
+      "level": "hard",
+      "type": "image",
+      "prompt": "Dans quel pays mange-t-on ce gâteau à Noël ?",
+      "visual": "/images/questions/openimg-0788.webp",
+      "source": "Photo : UpSticksNGo Crew / Flickr (CC BY 2.0)",
+      "options": [
+        "Le Royaume-Uni",
+        "La Pologne",
+        "Le Portugal",
+        "L'Italie"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "holidays",
+      "level": "medium",
+      "type": "image",
+      "prompt": "Quel compositeur a écrit un ballet de Noël autour de ce personnage ?",
+      "visual": "/images/questions/openimg-0789.webp",
+      "source": "Photo : Kristina Servant / Flickr (CC BY 2.0)",
+      "options": [
+        "Ravel",
+        "Tchaïkovski",
+        "Beethoven",
+        "Mozart"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "holidays",
+      "level": "hard",
+      "type": "image",
+      "prompt": "Que marque ce portique au Japon ?",
+      "visual": "/images/questions/openimg-0790.webp",
+      "source": "Photo : Ghost of Kuji / Flickr (CC BY 2.0)",
+      "options": [
+        "L'entrée d'un sanctuaire",
+        "La frontière d'une province",
+        "L'entrée d'un port",
+        "La maison d'un samouraï"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "holidays",
+      "level": "easy",
+      "type": "image",
+      "prompt": "Quel instrument jouent ces musiciens écossais ?",
+      "visual": "/images/questions/openimg-0791.webp",
+      "source": "Photo : Piano Piano! / Flickr (CC BY 2.0)",
+      "options": [
+        "La vielle",
+        "La cornemuse",
+        "L'accordéon",
+        "La harpe"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "holidays",
+      "level": "hard",
+      "type": "image",
+      "prompt": "Comment s'appelle la coutume japonaise d'admirer ces fleurs ?",
+      "visual": "/images/questions/openimg-0792.webp",
+      "source": "Photo : Sandra Lee Schubert / Flickr (CC BY 2.0)",
+      "options": [
+        "Ikebana",
+        "Tanabata",
+        "Origami",
+        "Hanami"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "retro",
+      "level": "easy",
+      "type": "image",
+      "prompt": "Que pose-t-on sur cet appareil ?",
+      "visual": "/images/questions/openimg-0793.webp",
+      "source": "Photo : gina pina / Flickr (CC BY 2.0)",
+      "options": [
+        "Une cassette",
+        "Une disquette",
+        "Un disque vinyle",
+        "Un CD"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "retro",
+      "level": "medium",
+      "type": "image",
+      "prompt": "Dans quel État américain ce sport de glisse est-il né ?",
+      "visual": "/images/questions/openimg-0794.webp",
+      "source": "Photo : Dana Beveridge / Flickr (CC BY 2.0)",
+      "options": [
+        "New York",
+        "La Floride",
+        "Le Texas",
+        "La Californie"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "retro",
+      "level": "hard",
+      "type": "image",
+      "prompt": "Quelle marque a popularisé ces patins dans les années 1990 ?",
+      "visual": "/images/questions/openimg-0795.webp",
+      "source": "Photo : Kitty Terwolbeck / Flickr (CC BY 2.0)",
+      "options": [
+        "Vans",
+        "Rollerblade",
+        "Converse",
+        "Quiksilver"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "retro",
+      "level": "medium",
+      "type": "image",
+      "prompt": "Quel surnom donnait-on à ce gros poste dans les années 1980 ?",
+      "visual": "/images/questions/openimg-0796.webp",
+      "source": "Photo : Julie Jenson Bennett / Flickr (CC BY 2.0)",
+      "options": [
+        "Un juke-box",
+        "Un ghetto-blaster",
+        "Un pick-up",
+        "Un walkman"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "retro",
+      "level": "medium",
+      "type": "image",
+      "prompt": "Avec quel jeu cette console était-elle vendue à ses débuts en Europe ?",
+      "visual": "/images/questions/openimg-0797.webp",
+      "source": "Photo : Xabi Vazquez / Flickr (CC BY 2.0)",
+      "options": [
+        "Sonic",
+        "Zelda",
+        "Pokémon",
+        "Tetris"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "retro",
+      "level": "easy",
+      "type": "image",
+      "prompt": "Où trouvait-on surtout ces machines ?",
+      "visual": "/images/questions/openimg-0798.webp",
+      "source": "Photo : Darren Foreman / Flickr (CC BY 2.0)",
+      "options": [
+        "Dans les salles de jeux",
+        "Dans les écoles",
+        "Dans les banques",
+        "Dans les hôpitaux"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "retro",
+      "level": "medium",
+      "type": "image",
+      "prompt": "De quelle marque de consoles est cette manette ?",
+      "visual": "/images/questions/openimg-0799.webp",
+      "source": "Photo : Checo Che / Flickr (CC BY 2.0)",
+      "options": [
+        "Nintendo",
+        "Sega",
+        "Sony",
+        "Atari"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "retro",
+      "level": "easy",
+      "type": "image",
+      "prompt": "Quelle marque a rendu célèbres ces appareils photo ?",
+      "visual": "/images/questions/openimg-0800.webp",
+      "source": "Photo : sean hobson / Flickr (CC BY 2.0)",
+      "options": [
+        "Kodak",
+        "Canon",
+        "Polaroid",
+        "Nikon"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "retro",
+      "level": "easy",
+      "type": "image",
+      "prompt": "Avec quoi rembobinait-on souvent ces cassettes à la main ?",
+      "visual": "/images/questions/openimg-0801.webp",
+      "source": "Photo : Ben Sutherland / Flickr (CC BY 2.0)",
+      "options": [
+        "Un tournevis",
+        "Un crayon",
+        "Une allumette",
+        "Une fourchette"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "retro",
+      "level": "easy",
+      "type": "image",
+      "prompt": "Comment appelait-on cette image quand la télé ne captait plus rien ?",
+      "visual": "/images/questions/openimg-0802.webp",
+      "source": "Photo : Andrés Cabanes / Flickr (CC BY 2.0)",
+      "options": [
+        "Le brouillard",
+        "La pluie",
+        "La neige",
+        "La grêle"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "retro",
+      "level": "hard",
+      "type": "image",
+      "prompt": "En quelle année le premier appareil de cette famille est-il sorti ?",
+      "visual": "/images/questions/openimg-0803.webp",
+      "source": "Photo : Beau Maes / Flickr (CC BY 2.0)",
+      "options": [
+        "1997",
+        "2001",
+        "2005",
+        "2008"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "retro",
+      "level": "hard",
+      "type": "image",
+      "prompt": "Quelle capacité avait en général cet objet ?",
+      "visual": "/images/questions/openimg-0804.webp",
+      "source": "Photo : Ged Carroll / Flickr (CC BY 2.0)",
+      "options": [
+        "1,44 Mo",
+        "1 Go",
+        "14 Ko",
+        "144 Mo"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "retro",
+      "level": "medium",
+      "type": "image",
+      "prompt": "Avec quoi payait-on dans les cabines françaises des années 1990 ?",
+      "visual": "/images/questions/openimg-0805.webp",
+      "source": "Photo : Kathy / Flickr (CC BY 2.0)",
+      "options": [
+        "Une télécarte",
+        "Un timbre",
+        "Un jeton de casino",
+        "Un ticket de métro"
+      ],
+      "answer": 0
     }
   ]
 }

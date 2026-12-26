@@ -225,7 +225,7 @@ try {
     const original = catalogue.questions.find((q) => q.theme === s.question.theme && q.prompt === s.question.prompt && (q.visual ?? null) === (s.question.visual ?? null));
     check(`q${i + 1} shuffling preserves the correct option`, original && s.question.options[s.question.answer] === original.options[original.answer]);
     check(`q${i + 1} results include the submitted answer`, Object.values(s.results).every((r) => r.answer === null || Number.isInteger(r.answer) || typeof r.answer === "string"));
-    check(`q${i + 1} killer penalties`, Object.values(s.results).every((r) => r.correct || r.gained === (r.passed ? 0 : -50)));
+    check(`q${i + 1} killer penalties`, Object.values(s.results).every((r) => r.correct || r.gained === (r.passed || !r.answered ? 0 : -50)));
     if (i < 5) await api("/api/party/next", { code }, "alice");
   }
 

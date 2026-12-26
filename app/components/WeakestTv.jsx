@@ -66,6 +66,21 @@ function Comebacks({ wl, now }) {
   );
 }
 
+// The players in playing order, the current one first; the eliminated ones last.
+function Turns({ wl, playing }) {
+  return (
+    <ol className="turns" aria-label="Ordre de passage">
+      {wl.turns.map((name, i) => (
+        <li key={name} className={i === 0 ? "now" : i === 1 ? "next" : ""}>
+          <span className="small">{i === 0 ? (playing ? "🎤 Joue" : "➡️ À suivre") : i === 1 ? (playing ? "➡️ Ensuite" : "Puis") : ""}</span>
+          <b>{name}</b>
+        </li>
+      ))}
+      {!wl.final && wl.out.map((name) => <li key={name} className="gone"><b>{name}</b></li>)}
+    </ol>
+  );
+}
+
 function Verdict({ verdict }) {
   const names = Object.keys(verdict.stats).sort((a, b) => (verdict.tally[b] ?? 0) - (verdict.tally[a] ?? 0));
   return (
@@ -104,7 +119,7 @@ export default function WeakestTv({ state, audioRef, themeLabel }) {
   const roundLeft = wl.roundDeadline ? Math.min(wl.roundMs, wl.roundDeadline - now) : null;
 
   return (
-    <div className="stack">
+    <div className="stack fill">
       <div className="weakest-bar">
         <div className="card"><span className="small">Cagnotte</span><b className="title-l">{wl.pot} €</b></div>
         {!final && <div className="card"><span className="small">Manche {wl.round}</span><b className="title-l">{phase === "vote" || phase === "verdict" ? "Vote" : roundLeft > 0 ? clock(roundLeft) : "Gong !"}</b></div>}
@@ -134,7 +149,7 @@ export default function WeakestTv({ state, audioRef, themeLabel }) {
       {final && <FinalBoard final={final} />}
 
       {q && (
-        <div className={final ? "stack" : "weakest-stage"}>
+        <div className={`weakest-stage ${final ? "finale" : ""}`}>
           {!final && <Chain steps={wl.steps} chain={wl.chain} lost={revealed ? result?.lost : 0} />}
           <div className="question-wrap stack">
             <p className="turn">🎤 <b>{q.player}</b> <span className="pill">{themeLabel(q.theme)}</span></p>
@@ -159,10 +174,10 @@ export default function WeakestTv({ state, audioRef, themeLabel }) {
               </p>
             )}
             {canBank && <p className="lead">{wl.next}, <b>banque</b> sur ton téléphone pour garder {amount} €, ou tente de continuer !</p>}
-            {revealed && !canBank && wl.next && <p className="lead">Au tour de <b>{wl.next}</b></p>}
             {revealed && wl.lastBank && !final && wl.chain === 0 && result?.correct && <p className="lead">🏦 {wl.lastBank.player} met {wl.lastBank.amount} € en banque</p>}
             {revealed && q.source && <p className="notice">{SOURCE_ICONS[q.type] ?? "📷"} {q.source}</p>}
           </div>
+          <Turns wl={wl} playing={!revealed} />
         </div>
       )}
 
