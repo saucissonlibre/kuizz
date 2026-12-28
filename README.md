@@ -141,7 +141,7 @@ The smoke test uses an isolated SQLite directory, binds to loopback, and covers 
 
 ## Deploy on Railway
 
-1. Deploy from GitHub with the checked-in `railway.json`; its healthcheck is `/api/leaderboard`.
+1. Deploy from GitHub with the checked-in `railway.json`; its healthcheck is `/api/leaderboard`. Railway runs `scripts/start.mjs` directly so shutdown signals reach Node without npm intercepting them. The wrapper exits cleanly only for requested `SIGTERM`/`SIGINT` shutdowns, preserves unexpected failures, and has 10 seconds to drain during deployment teardown.
 2. Mount a volume at `/app/data` for SQLite and generated VAPID keys, or configure Postgres with `DATABASE_URL`.
 3. Set `KUIZZ_ADMIN_USERNAMES`, stable VAPID keys, and optionally `KUIZZ_ALLOW_LEGACY_CLAIMS=0` for a public event.
 4. Keep **one replica**, use the HTTPS `*.railway.app` URL, and rehearse TV + phones on the venue network before doors open.

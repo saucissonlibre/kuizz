@@ -5,8 +5,9 @@
     "buildCommand": "npm run build"
   },
   "deploy": {
-    "startCommand": "npm start",
+    "startCommand": "node scripts/start.mjs",
     "restartPolicyType": "ON_FAILURE",
-    "healthcheckPath": "/api/leaderboard"
+    "healthcheckPath": "/api/leaderboard",
+    "drainingSeconds": "10"
   }
 }
