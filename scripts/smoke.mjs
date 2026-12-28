@@ -66,7 +66,7 @@ async function waitPhase(code, phase, timeout = 20000) {
 let child = null;
 
 function startServer() {
-  child = spawn(path.join(root, "node_modules/.bin/next"), ["start", "-H", "127.0.0.1", "-p", String(PORT)], {
+  child = spawn(process.execPath, [path.join(root, "scripts/start.mjs"), "-H", "127.0.0.1", "-p", String(PORT)], {
     cwd: root,
     env: { ...process.env, KUIZZ_FAST: "1", PORT: String(PORT), KUIZZ_DATA_DIR: DATA_DIR, KUIZZ_ADMIN_USERNAMES: "alice" },
     stdio: ["ignore", "pipe", "pipe"],
@@ -76,9 +76,12 @@ function startServer() {
 }
 
 function stopServer() {
-  return new Promise((resolve) => {
+  return new Promise((resolve, reject) => {
     if (!child) return resolve();
-    child.once("exit", () => resolve());
+    child.once("exit", (code, signal) => {
+      if (code === 0) resolve();
+      else reject(new Error(`server shutdown returned code ${code} and signal ${signal}`));
+    });
     child.kill("SIGTERM");
   });
 }
