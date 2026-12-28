@@ -299,6 +299,7 @@ try {
   const island = await api("/api/party/create", { mode: "brume", questionMs: 20000 }, "alice");
   await api("/api/party/join", { code: island.code }, "bob");
   check("nuit de brume starts", (await api("/api/party/start", { code: island.code }, "alice")).ok);
+  check("the rules are shown first", (await state(island.code)).phase === "intro" && (await api("/api/party/next", { code: island.code }, "alice")).ok);
   s = await state(island.code);
   const secrets = Object.fromEntries(await Promise.all(["alice", "bob"].map(async (name) => [name, (await api(`/api/party/brume?code=${island.code}`, null, name)).secret])));
   check("each phone gets its own cards", secrets.alice.hand.length + secrets.bob.hand.length === 17 && !secrets.alice.hand.some((id) => secrets.bob.hand.includes(id)));

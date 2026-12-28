@@ -1,23 +1,39 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { SUSPECTS, cardOf } from "../../../lib/game/brume/board.js";
+import { DETECTIVES, SUSPECTS, cardOf, characterOf } from "../../../lib/game/brume/board.js";
 import Header from "../Header.jsx";
 import JoinQrCode from "../JoinQrCode.jsx";
 import TimerBar from "../TimerBar.jsx";
 import Board from "./Board.jsx";
 import Dice from "./Dice.jsx";
 import { Card, Portrait } from "./Art.jsx";
+import { Film, FilmReplay } from "./Film.jsx";
+import useNow from "../useNow.js";
+import { play, useChange, useSound } from "./sounds.js";
 import { Solution } from "./Solution.jsx";
 
+const STEPS = [["roll", "Dés"], ["move", "Trajet"], ["ask", "Hypothèse"], ["wrap", "Fin"]];
+
 function sentence({ phase, turn, ask, dice }) {
-  if (phase === "roll") return "à toi de jouer : lance les dés sur ton téléphone";
-  if (phase === "move") return `${dice.values[0] + dice.values[1]} pas. Où vas-tu ?`;
-  if (phase === "ask") return "prépare une hypothèse…";
+  if (phase === "roll") return "lance les dés sur ton téléphone";
+  if (phase === "move") return `avance de ${dice.values[0] + dice.values[1]} pas au plus. Où aller ?`;
+  if (phase === "ask") return "propose un voleur et un objet…";
   if (phase === "show") return `attend une carte de ${ask.holder}…`;
   if (ask?.by === turn && ask.status === "shown") return `a vu une carte de ${ask.shownBy}`;
   if (ask?.by === turn && ask.status === "nobody") return "n’a été contredit par personne !";
   return "termine son tour";
+}
+
+// What everybody in the room should hear.
+function useTvSounds({ brume, final }) {
+  useChange(brume?.turn ? `${brume.round}` : null, () => play("turn"));
+  useChange(brume?.dice?.id, () => play("dice"));
+  useChange(brume?.trip?.id, () => (brume.trip.how === "ferry" ? play("horn") : play("steps", brume.trip.path.length)));
+  useChange(brume?.flash?.id, () => play("thunder"));
+  useChange(brume?.accusation?.id, () => play("wrong"));
+  useChange(brume?.ask && `${brume.ask.id}-${brume.ask.status}`, () => play({ asking: "ask", shown: "card", nobody: "nobody" }[brume.ask.status]));
+  useChange(final ? "final" : null, () => play(final.winner ? "win" : "horn"));
 }
 
 // Something everybody should see at once: a wrong accusation, a flash of lightning.
@@ -44,6 +60,11 @@ function useMoment(brume) {
 export default function BrumeTv({ state, me, origin, connected, notice, busy, control, cancel, end, kick }) {
   const { brume, final } = state;
   const moment = useMoment(brume);
+  const sound = useSound();
+  const [replay, setReplay] = useState(false);
+  const now = useNow(state.paused || state.phase !== "intro" ? 1 : null);
+  useTvSounds(state);
+  const soundButton = <button className="ghost small-button" onClick={sound.toggle} aria-pressed={sound.on}>{sound.on ? "🔊 Son activé" : "🔇 Activer le son"}</button>;
   const isHost = Boolean(me && state.host === me);
   const current = brume?.players.find((player) => player.name === brume.turn);
 
@@ -72,13 +93,14 @@ export default function BrumeTv({ state, me, origin, connected, notice, busy, co
   if (state.phase === "lobby") {
     return (
       <main className="brume br-tv stack">
-        <Header><span className="pill">{brume.players.length} / {SUSPECTS.length} joueurs</span></Header>
+        <Header><span className="pill">{brume.players.length} / {DETECTIVES.length} joueurs</span>{soundButton}</Header>
+        {replay && <FilmReplay onClose={() => setReplay(false)} />}
         {!connected && <p className="notice" role="status">Reconnexion au direct…</p>}
         <div className="notice" role="status">{notice}</div>
         <div className="br-lobby">
           <div className="stack">
             <h1 className="br-title">Nuit de Brume</h1>
-            <p className="br-pitch">Cette nuit, la lentille du phare a été volée. Qui l’a prise, avec quel objet, et où est-elle cachée ? Le bateau de la police n’arrive qu’à l’aube : à vous de trouver.</p>
+            <p className="br-pitch">Cette nuit, la lentille du phare a été volée. Vous êtes les enquêteurs : trouvez qui l’a prise, avec quel objet, et où elle est cachée.</p>
             <div className="br-join">
               {origin && <JoinQrCode value={`${origin}/play?code=${state.code}`} />}
               <div>
@@ -87,6 +109,7 @@ export default function BrumeTv({ state, me, origin, connected, notice, busy, co
                 <p className="small">De 2 à 6 joueurs. Garde ton téléphone pour toi : tes cartes y sont secrètes.</p>
               </div>
             </div>
+            <button className="ghost self-center" onClick={() => setReplay(true)}>▶ Voir les règles en vidéo (1 min)</button>
             {isHost ? (
               <div className="row">
                 <button onClick={() => control("start")} disabled={busy || brume.players.length < 2}>Lancer l’enquête</button>
@@ -95,19 +118,43 @@ export default function BrumeTv({ state, me, origin, connected, notice, busy, co
             ) : <p>En attente du lancement par l’hôte ({state.host})…</p>}
             {kickList}
           </div>
-          <ul className="br-cast">
-            {SUSPECTS.map((suspect) => {
-              const player = brume.players.find((p) => p.role === suspect.id);
-              return (
-                <li key={suspect.id} className={player ? "taken" : ""} style={{ "--role": suspect.color }}>
-                  <Portrait id={suspect.id} />
-                  <b>{suspect.name}</b>
-                  <span className="small">{suspect.job}</span>
-                  <span className="br-seat">{player ? player.name : "Libre"}</span>
-                </li>
-              );
-            })}
-          </ul>
+          <div className="stack">
+            <h2>Les enquêteurs, c’est vous</h2>
+            <ul className="br-cast">
+              {DETECTIVES.map((detective) => {
+                const player = brume.players.find((p) => p.role === detective.id);
+                return (
+                  <li key={detective.id} className={player ? "taken" : ""} style={{ "--role": detective.color }}>
+                    <Portrait id={detective.id} />
+                    <span>{detective.name}, {detective.job}</span>
+                    <span className="br-seat">{player ? player.name : "Libre"}</span>
+                  </li>
+                );
+              })}
+            </ul>
+            <h2>Les six suspects</h2>
+            <ul className="br-lineup">{SUSPECTS.map((suspect) => <li key={suspect.id}><Portrait id={suspect.id} /><span className="small">{suspect.name}</span></li>)}</ul>
+          </div>
+        </div>
+      </main>
+    );
+  }
+
+  if (brume.phase === "intro") {
+    const left = state.paused ? brume.remaining : brume.deadline - now;
+    return (
+      <main className="brume br-tv br-intro">
+        <Film elapsed={Math.max(0, brume.total - left)} loud={!state.paused} />
+        <div className="row">
+          {soundButton}
+          {notice && <p className="notice" role="status">{notice}</p>}
+          <span className="flex-spacer" />
+          {isHost ? (
+            <>
+              <button className="ghost" onClick={() => control(state.paused ? "resume" : "pause")} disabled={busy}>{state.paused ? "▶ Reprendre" : "⏸ Pause"}</button>
+              {!state.paused && <button onClick={() => control("next")} disabled={busy}>Passer, on connaît les règles ▶</button>}
+            </>
+          ) : <p>L’hôte peut passer cette vidéo.</p>}
         </div>
       </main>
     );
@@ -136,13 +183,14 @@ export default function BrumeTv({ state, me, origin, connected, notice, busy, co
       <aside className="br-side">
         {!connected && <p className="notice" role="status">Reconnexion au direct…</p>}
         {notice && <p className="notice" role="status">{notice}</p>}
-        <section className="br-turn" style={{ "--role": cardOf(current.role).color }}>
+        <section className="br-turn" style={{ "--role": characterOf(current.role).color }}>
           <Portrait id={current.role} />
           <div>
             <b className="br-name">{current.name}</b>
             <p>{sentence(brume)}</p>
           </div>
           <Dice dice={brume.dice} />
+          <ol className="br-steps">{STEPS.map(([id, label]) => <li key={id} className={id === (brume.phase === "show" ? "ask" : brume.phase) ? "on" : ""}>{label}</li>)}</ol>
           <TimerBar deadline={brume.deadline} total={brume.total} paused={state.paused} remaining={brume.remaining} />
         </section>
 
@@ -154,7 +202,7 @@ export default function BrumeTv({ state, me, origin, connected, notice, busy, co
               {ask.empty.length > 0 && <>Rien à montrer : <b>{ask.empty.join(", ")}</b>. </>}
               {ask.status === "asking" && <><b>{ask.holder}</b> choisit une carte…</>}
               {ask.status === "shown" && <><b>{ask.shownBy}</b> a montré une carte en secret.</>}
-              {ask.status === "nobody" && "Personne ne peut la contredire."}
+              {ask.status === "nobody" && `Personne n’a ces cartes. Soit ${ask.by} en a une, soit elles sont dans le coffre !`}
             </p>
           </section>
         ) : (
@@ -174,14 +222,17 @@ export default function BrumeTv({ state, me, origin, connected, notice, busy, co
           ))}
         </ul>
         {brume.open.length > 0 && <p className="small">Cartes face visible : {brume.open.map((id) => cardOf(id).name).join(", ")}</p>}
-        {isHost && (
-          <div className="br-host">
+        <div className="br-host">
+          {soundButton}
+          {isHost && (
+          <>
             {kickList}
             <button className="ghost small-button" onClick={() => control(state.paused ? "resume" : "pause")} disabled={busy}>{state.paused ? "▶ Reprendre" : "⏸ Pause"}</button>
             {!state.paused && <button className="ghost small-button" onClick={() => control("next")} disabled={busy}>Passer ▶</button>}
             <button className="ghost small-button" onClick={end} disabled={busy}>Terminer</button>
-          </div>
-        )}
+          </>
+          )}
+        </div>
       </aside>
     </main>
   );

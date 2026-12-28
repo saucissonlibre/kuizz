@@ -7,6 +7,7 @@
 .brume::before { content: ""; position: fixed; inset: 0; z-index: -1; background: radial-gradient(circle at 50% 38%, #17535f, var(--sea) 45%, var(--deep)); }
 .brume h1, .brume h2, .brume h3 { font-family: var(--display); font-weight: 400; text-transform: none; line-height: 1.12; letter-spacing: 0; margin: 0; }
 .brume h2 { font-size: 1.35rem; }
+.brume .topbar * { text-transform: uppercase; } .brume .topbar .pill, .brume .topbar button { text-transform: none; }
 .brume h3 { font-size: 1rem; color: var(--lamp); }
 .brume p { margin: 0; }
 .brume button, .brume .button { background: var(--lamp); color: var(--dark); border-radius: 8px; font-family: "Space Grotesk", system-ui, sans-serif; font-weight: 700; font-size: 1rem; text-transform: none; }
@@ -76,7 +77,7 @@ main.br-tv { max-width: 1500px; }
 .br-join .join-url { margin: 6px 0; }
 .br-cast { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .br-cast li { display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; padding: 16px 10px; border-radius: 12px; background: rgba(19, 69, 81, 0.5); }
-.br-cast li > .br-portrait { width: 100px; opacity: 0.55; }
+.br-cast li > .br-portrait { width: 80px; opacity: 0.55; }
 .br-cast li.taken { background: var(--panel); box-shadow: inset 0 0 0 3px var(--role); } .br-cast li.taken > .br-portrait { opacity: 1; }
 .br-seat { margin-top: 4px; font-weight: 700; color: var(--muted); } .taken .br-seat { color: var(--role); font-size: 1.2rem; }
 
@@ -85,7 +86,7 @@ main.br-tv.br-game { max-width: none; width: 100%; height: 100vh; height: 100dvh
 .br-side { display: flex; flex-direction: column; gap: 12px; min-height: 0; overflow: hidden auto; }
 .br-side > * { flex: none; }
 .br-turn { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 8px 14px; align-items: center; padding: 14px; border-radius: 12px; background: var(--panel); box-shadow: inset 0 0 0 4px var(--role); }
-.br-turn .br-dice, .br-turn .timer-row { grid-column: 1 / -1; }
+.br-turn .br-dice, .br-turn .timer-row, .br-turn .br-steps { grid-column: 1 / -1; }
 .br-name { font-family: var(--display); font-weight: 400; font-size: 1.6rem; overflow-wrap: anywhere; }
 .br-side .br-log { flex: 1 1 0; min-height: 90px; overflow: hidden; }
 .br-log ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; line-height: 1.3; }
@@ -111,7 +112,7 @@ main.br-tv.br-game { max-width: none; width: 100%; height: 100vh; height: 100dvh
 .br-pad.stack { gap: 14px; }
 .br-me { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; gap: 12px; align-items: center; }
 .br-me p { display: flex; flex-direction: column; grid-column: 2; }
-.br-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px; border-radius: 10px; background: var(--deep); position: sticky; top: 6px; z-index: 3; }
+.br-tabs { display: grid; grid-template-columns: repeat(4, auto); gap: 4px; padding: 4px; border-radius: 10px; background: var(--deep); position: sticky; top: 6px; z-index: 3; }
 .brume .br-tabs button { min-height: 44px; padding: 4px; background: transparent; color: var(--muted); font-size: 0.95rem; }
 .brume .br-tabs button.picked { background: var(--panel); color: #fff; }
 .br-roles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
@@ -140,6 +141,48 @@ main.br-tv.br-game { max-width: none; width: 100%; height: 100vh; height: 100dvh
 .br-notebook .star { color: #a83d1f; }
 .br-mark { font-weight: 700; white-space: nowrap; }
 
+/* ---------- turn steps, line-up ---------- */
+.br-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+.br-steps li { padding: 4px 2px; text-align: center; font-size: 0.8rem; border-bottom: 4px solid var(--edge); color: var(--muted); }
+.br-steps li.on { border-color: var(--lamp); color: #fff; font-weight: 700; }
+.br-lineup { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; text-align: center; }
+.br-lineup .br-portrait { max-width: 64px; margin: 0 auto 4px; }
+
+/* ---------- film ---------- */
+.br-film { display: flex; flex-direction: column; gap: 18px; width: 100%; min-height: 0; flex: 1; }
+.br-scene { flex: 1; min-height: 250px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 20px; padding: 18px; border-radius: 14px; background: var(--deep); overflow: hidden; }
+.br-scene > svg { height: 100%; max-height: 460px; max-width: 100%; }
+.br-scene > svg.br-chest { width: min(230px, 45%); height: auto; }
+.br-scene > svg.br-film-trail { width: 100%; max-width: 760px; height: auto; }
+.br-caption { min-height: 4.6em; text-align: center; font-size: 1.15rem; line-height: 1.4; font-weight: 700; text-wrap: balance; }
+.br-film-dots { display: flex; gap: 6px; justify-content: center; } .br-film-dots i { width: 26px; height: 5px; border-radius: 3px; background: var(--edge); } .br-film-dots i.on { background: var(--lamp); }
+.br-film-group { flex: 1 1 240px; display: grid; gap: 12px; text-align: center; } .br-film-group > div { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 420px; width: 100%; margin: 0 auto; }
+.br-film-group:last-child { animation: br-rise 0.7s 2.4s both; }
+.br-film-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 150px)); gap: 12px; justify-content: center; width: 100%; }
+.br-film-cards.deal > * { animation: br-rise 0.5s both; } .br-film-cards > :nth-child(2) { animation-delay: 0.35s !important; } .br-film-cards > :nth-child(3) { animation-delay: 0.7s !important; }
+.br-film-cards.drop > * { animation: br-drop 1.4s 2.4s ease-in both; } .scene-coffre .br-film-cards.drop > :nth-child(1) { animation-delay: 2s !important; } .scene-coffre .br-film-cards.drop > :nth-child(2) { animation-delay: 2.6s !important; } .scene-coffre .br-film-cards.drop > :nth-child(3) { animation-delay: 3.2s !important; }
+.br-film-notes { list-style: none; margin: 0; padding: 12px 22px; border-radius: 8px; background: var(--paper); color: var(--dark); line-height: 1.7; }
+.br-film-notes li { background: linear-gradient(#a83d1f, #a83d1f) no-repeat 0 55% / 0 3px; animation: br-cross 0.5s 3s forwards; } .br-film-notes li:nth-child(2) { animation-delay: 3.5s; } .br-film-notes li:nth-child(3) { animation-delay: 4s; }
+.br-film-walk { animation: br-walk 3.2s 1.8s steps(5, end) both; }
+.br-film-face { width: 110px; flex: none; } .br-film-say { flex: 1 1 220px; max-width: 480px; display: grid; gap: 14px; padding: 16px; border-radius: 14px; background: var(--panel); font-weight: 700; }
+.br-film-who { width: 100px; text-align: center; font-size: 0.95rem; } .br-film-who.late { animation: br-rise 0.5s 2.5s both; } .br-film-who:last-child { animation: br-rise 0.5s 6s both; }
+.br-film-secret { width: 120px; animation: br-give 1s 4s both; }
+.br-film-stamp { font-family: var(--display); font-size: 2.6rem; color: var(--coral); animation: br-stamp 0.4s 2s both; }
+.br-film-lamp { fill: #ffe89a; animation: br-off 0.2s 2.5s forwards; } .br-film-light { fill: #ffe89a; opacity: 0.45; animation: br-fade 0.2s 2.5s forwards; }
+.br-film-gone { font: 400 34px "Alfa Slab One", serif; fill: var(--lamp); opacity: 0; animation: br-show 0.3s 3s forwards; }
+@keyframes br-rise { from { opacity: 0; transform: translateY(26px); } }
+@keyframes br-drop { to { opacity: 0; transform: translateY(150px) scale(0.3); } }
+@keyframes br-cross { to { background-size: 100% 3px; } }
+@keyframes br-walk { to { transform: translateX(375px); } }
+@keyframes br-give { from { opacity: 0; transform: translateX(-70px) rotateY(90deg); } }
+@keyframes br-stamp { from { opacity: 0; transform: scale(2.4) rotate(-14deg); } to { transform: rotate(-5deg); } }
+@keyframes br-off { to { fill: #22333a; } } @keyframes br-fade { to { opacity: 0; } } @keyframes br-show { to { opacity: 1; } }
+main.br-tv.br-intro { height: 100vh; height: 100dvh; display: flex; flex-direction: column; gap: 14px; padding: 22px; }
+.br-intro .br-caption { font-size: clamp(1.4rem, 2.5vw, 2.3rem); min-height: 2.9em; }
+.br-intro .br-film-face, .br-intro .br-film-who { width: 170px; font-size: 1.2rem; } .br-intro .br-film-secret { width: 190px; } .br-intro .br-film-say { max-width: 640px; font-size: 1.4rem; } .br-intro .br-film-notes { font-size: 1.6rem; }
+.br-intro .br-film-cards { grid-template-columns: repeat(3, minmax(0, 200px)); } .br-intro .scene-mains .br-film-cards { width: auto; grid-template-columns: repeat(3, 180px); }
+.br-replay { position: fixed; inset: 0; z-index: 20; display: flex; flex-direction: column; gap: 14px; padding: 18px; background: var(--sea); overflow: auto; }
+
 @media (max-width: 900px) {
   .br-lobby { grid-template-columns: minmax(0, 1fr); }
   main.br-tv.br-game { height: auto; grid-template-columns: minmax(0, 1fr); overflow: visible; }
@@ -154,4 +197,5 @@ main.br-tv.br-game { max-width: none; width: 100%; height: 100vh; height: 100dvh
 @media (prefers-reduced-motion: reduce) {
   .br-beam, .br-sails g, .br-wheel g, .br-fog, .br-pulse, .br-moment.flash { animation: none; }
   .br-die, .br-pawn { transition: none; }
+  .br-film *, .br-film-group:last-child { animation-duration: 0.01s !important; }
 }

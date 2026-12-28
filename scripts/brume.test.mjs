@@ -10,8 +10,8 @@ process.env.KUIZZ_DATA_DIR = dataDir;
 test.after(() => rmSync(dataDir, { recursive: true, force: true }));
 
 const { clearTimers, publicState } = await import("../lib/game/engine.js");
-const { default: brume, secretOf } = await import("../lib/game/modes/brume.js");
-const { CARDS, NEIGHBOURS, NODES, PLACE_IDS, SUSPECTS, TOOLS, destinations, wayTo } = await import("../lib/game/brume/board.js");
+const { default: brume, arm, secretOf } = await import("../lib/game/modes/brume.js");
+const { CARDS, NEIGHBOURS, DETECTIVES, NODES, PLACE_IDS, SUSPECTS, TOOLS, destinations, wayTo } = await import("../lib/game/brume/board.js");
 const { serializeRoom } = await import("../lib/game/persist.js");
 
 const act = (room, action, username, payload = {}) => brume.actions[action](room, { username, ...payload });
@@ -20,6 +20,8 @@ function game(names = ["ana", "bob", "cid"], options = {}) {
   const room = brume.create({ username: names[0], questionMs: 300_000, ...options });
   for (const name of names.slice(1)) assert.equal(act(room, "join", name), true);
   assert.equal(act(room, "start", names[0]), true);
+  assert.equal(room.phase, "intro");
+  if (!options.film) assert.equal(act(room, "next", names[0]), true);
   return room;
 }
 const turnOf = (room) => room.br.turn;
@@ -58,6 +60,30 @@ test("six players at most, each with their own character", () => {
   end(room);
 });
 
+test("players are detectives, never suspects", () => {
+  const room = game();
+  for (const { role } of Object.values(room.br.players)) {
+    assert.ok(DETECTIVES.some((d) => d.id === role));
+    assert.equal(SUSPECTS.some((s) => s.id === role), false);
+  }
+  assert.equal(Object.keys(room.br.pos).length, 3);
+  // A game saved by the first version, where players were suspects, is refused.
+  room.br.players.ana.role = SUSPECTS[0].id;
+  assert.throws(() => arm(room));
+  end(room);
+});
+
+test("the rules come first, and somebody may leave meanwhile", () => {
+  const room = game(["ana", "bob", "cid"], { film: true });
+  assert.equal(publicState(room).brume.turn, null);
+  assert.equal(act(room, "next", "bob"), false);
+  assert.equal(act(room, "leave", "bob"), true);
+  assert.equal(act(room, "pause", "ana") && act(room, "resume", "ana"), true);
+  assert.equal(act(room, "next", "ana"), true);
+  assert.equal(room.phase, "roll");
+  end(room);
+});
+
 test("dice move a pawn, only on its turn", () => {
   const room = game();
   const name = turnOf(room);
@@ -86,6 +112,8 @@ test("a theory is contradicted in secret", () => {
   for (const p of Object.values(players)) p.hand = p.hand.filter((id) => id !== tool);
   players[holder].hand.push(tool);
   place(room, name, solution.place);
+  room.phase = "ask";
+  const before = { ...room.br.pos };
   assert.equal(act(room, "ask", name, { suspect: solution.suspect, tool }), true);
   assert.equal(room.phase, "show");
   assert.equal(room.br.ask.holder, holder);
@@ -96,10 +124,9 @@ test("a theory is contradicted in secret", () => {
   assert.deepEqual(secretOf(room, name).shown, { card: tool, from: holder });
   assert.equal(secretOf(room, silent).shown, null);
   assert.equal(secretOf(room, "stranger"), null);
-  // The named suspect is brought to the place, and one cannot ask there twice.
-  assert.equal(room.br.pos[solution.suspect], solution.place);
+  // A question moves nobody, and one cannot ask again without moving.
+  assert.deepEqual(room.br.pos, before);
   room.phase = "roll";
-  room.br.players[name].moved = false;
   assert.equal(act(room, "ask", name, { suspect: solution.suspect, tool }), false);
   end(room);
 });
@@ -109,6 +136,7 @@ test("the shared state never holds a secret", () => {
   const name = turnOf(room);
   const { solution } = room.br;
   place(room, name, "port");
+  room.phase = "ask";
   act(room, "ask", name, { suspect: SUSPECTS[0].id, tool: TOOLS[0].id });
   if (room.phase === "show") {
     const { holder } = room.br.ask;
@@ -175,6 +203,7 @@ test("somebody leaving, on their turn or while asked, does not block the game", 
   for (const p of Object.values(room.br.players)) p.hand = [];
   room.br.players[holder].hand = [card];
   place(room, asker, "port");
+  room.phase = "ask";
   act(room, "ask", asker, { suspect: SUSPECTS[0].id, tool: card });
   assert.equal(room.br.ask.holder, holder);
   act(room, "kick", room.host, { target: holder });

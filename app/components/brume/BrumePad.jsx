@@ -1,17 +1,34 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { CARDS, KINDS, PLACES, SUSPECTS, TOOLS, cardOf, destinations, isPlace, placeOf } from "../../../lib/game/brume/board.js";
+import { CARDS, KINDS, DETECTIVES, PLACES, SUSPECTS, TOOLS, cardOf, characterOf, destinations, isPlace, placeOf } from "../../../lib/game/brume/board.js";
 import Header from "../Header.jsx";
 import TimerBar from "../TimerBar.jsx";
 import { YOUR_TURN, buzz } from "../buzz.js";
 import Board from "./Board.jsx";
 import Dice from "./Dice.jsx";
 import { Card, Portrait } from "./Art.jsx";
+import { Film, FilmReplay } from "./Film.jsx";
+import useNow from "../useNow.js";
+import { play as playSound, useSound } from "./sounds.js";
 import { Solution } from "./Solution.jsx";
 
 const MARKS = ["", "✗", "?", "★"];
 const MARK_LABELS = ["à vérifier", "écarté", "douteux", "suspecté"];
+
+const STEPS = [["roll", "Dés"], ["move", "Trajet"], ["ask", "Hypothèse"], ["wrap", "Fin"]];
+
+const RULES = (
+  <ol className="br-rules">
+    <li><b>Ton but :</b> deviner les trois cartes du coffre, c’est-à-dire le voleur, l’objet et la cachette.</li>
+    <li><b>Ton rôle :</b> tu es enquêteur. Les suspects sont les habitants de l’île, aucun joueur n’est coupable.</li>
+    <li><b>Lance les dés</b> et va vers un lieu. Le bac relie le Port, le Café et la Grotte sans lancer les dés.</li>
+    <li><b>Dans un lieu, fais une hypothèse :</b> un voleur, un objet, et ce lieu comme cachette. Pour en faire une autre, il faudra changer de lieu.</li>
+    <li><b>Les autres répondent chacun leur tour.</b> Le premier qui a une de ces cartes te la montre en secret. Elle n’est donc pas dans le coffre : ton carnet la raye.</li>
+    <li><b>Un double aux dés :</b> tu aperçois en plus une carte d’un autre joueur.</li>
+    <li><b>Sûr de toi ? Accuse.</b> Un seul essai : juste, tu gagnes ; faux, tu n’enquêtes plus, mais tu montres encore tes cartes.</li>
+  </ol>
+);
 
 // The player's own pencil marks stay on their phone.
 function useMarks(code, user) {
@@ -69,7 +86,7 @@ function HiddenCard({ id, label }) {
   return open ? (
     <div className="br-reveal"><Card id={id} /><button className="ghost small-button" onClick={() => setOpen(false)}>Cacher</button></div>
   ) : (
-    <button className="br-back" onClick={() => setOpen(true)}><span aria-hidden="true">🌫️</span>{label}</button>
+    <button className="br-back" onClick={() => { setOpen(true); playSound("card"); }}><span aria-hidden="true">🌫️</span>{label}</button>
   );
 }
 
@@ -127,7 +144,7 @@ function Ask({ here, facts, marks, busy, onSend }) {
   return (
     <section className="br-panel">
       <h2>Ton hypothèse</h2>
-      <p>La lentille serait cachée ici : <b>{placeOf(here).name}</b>.</p>
+      <p>Cachette : <b>{placeOf(here).name}</b>, puisque tu y es. Choisis un voleur et un objet que tu n’as pas encore rayés : si quelqu’un a une de ces cartes, il te la montrera.</p>
       <h3>Volée par qui ?</h3><Picker cards={SUSPECTS} value={suspect} onChange={setSuspect} facts={facts} marks={marks} />
       <h3>Avec quoi ?</h3><Picker cards={TOOLS} value={tool} onChange={setTool} facts={facts} marks={marks} />
       <button disabled={!suspect || !tool || busy} onClick={() => onSend("ask", { suspect, tool })}>Poser la question à tous</button>
@@ -149,9 +166,14 @@ export default function BrumePad({ state, user, connected, notice, busy, act, co
   const mustShow = Boolean(mine) && phase === "show" && brume.ask?.holder === user;
   const isHost = state.host === user;
 
+  const [replay, setReplay] = useState(false);
+  const sound = useSound();
+  const now = useNow(state.paused || state.phase !== "intro" ? 1 : null);
+
   useEffect(() => {
     if (state.phase !== "lobby" && ((myTurn && phase === "roll") || mustShow)) {
       buzz(YOUR_TURN);
+      playSound(mustShow ? "knock" : "turn");
       setTab("play");
     }
   }, [myTurn, mustShow, phase === "roll", brume?.round]);
@@ -201,9 +223,9 @@ export default function BrumePad({ state, user, connected, notice, busy, act, co
         <h1 className="br-title">Nuit de Brume</h1>
         {mine ? (
           <>
-            <p>La lentille du phare a été volée. Choisis ton personnage : il enquête, mais il est suspect lui aussi.</p>
+            <p>La lentille du phare a été volée, et c’est toi qui enquêtes. Choisis ton enquêteur :</p>
             <div className="br-roles">
-              {SUSPECTS.map((suspect) => {
+              {DETECTIVES.map((suspect) => {
                 const owner = brume.players.find((player) => player.role === suspect.id);
                 return (
                   <button key={suspect.id} className={owner?.name === user ? "picked" : ""} style={{ "--role": suspect.color }} disabled={busy || Boolean(owner)} aria-pressed={owner?.name === user} onClick={() => act("role", { role: suspect.id })}>
@@ -214,16 +236,8 @@ export default function BrumePad({ state, user, connected, notice, busy, act, co
                 );
               })}
             </div>
-            <details className="br-panel">
-              <summary>Comment on joue ?</summary>
-              <ol className="br-rules">
-                <li>Trois cartes sont secrètes : un voleur, un objet, une cachette. Les autres sont distribuées.</li>
-                <li>Lance les dés et rejoins un lieu, ou prends le bac entre le Port, le Café et la Grotte.</li>
-                <li>Dans un lieu, fais une hypothèse. Le premier joueur qui peut la contredire te montre une carte, sur ton téléphone seulement.</li>
-                <li>Un double aux dés ? L’éclair te dévoile une carte de plus.</li>
-                <li>Quand tu es sûr de toi, accuse. Tu n’as droit qu’à un essai !</li>
-              </ol>
-            </details>
+            <button className="ghost" onClick={() => setReplay(true)}>▶ Voir les règles en vidéo (1 min)</button>
+            {replay && <FilmReplay onClose={() => setReplay(false)} />}
             {isHost
               ? <button onClick={() => control("start")} disabled={busy || brume.players.length < 2}>{brume.players.length < 2 ? "Il faut au moins 2 joueurs" : "Lancer l’enquête"}</button>
               : <p className="center">En attente de l’hôte…</p>}
@@ -232,10 +246,23 @@ export default function BrumePad({ state, user, connected, notice, busy, act, co
           </>
         ) : (
           <>
-            <p>{brume.players.length >= SUSPECTS.length ? "Les six personnages sont déjà pris. Tu peux suivre l’enquête sur la TV." : "Entrée dans la partie…"}</p>
+            <p>{brume.players.length >= DETECTIVES.length ? "Les six enquêteurs sont déjà pris. Tu peux suivre l’enquête sur la TV." : "Entrée dans la partie…"}</p>
             <a className="button ghost" href="/">Retour à l’accueil</a>
           </>
         )}
+      </main>
+    );
+  }
+
+  if (phase === "intro") {
+    const left = state.paused ? brume.remaining : brume.deadline - now;
+    return (
+      <main className="brume phone stack">
+        {top}
+        <p className="center">Les règles, en même temps que sur la TV</p>
+        <Film elapsed={Math.max(0, brume.total - left)} />
+        {isHost && !state.paused && <button onClick={() => control("next")} disabled={busy}>Passer, on connaît les règles ▶</button>}
+        {hostPanel}
       </main>
     );
   }
@@ -248,7 +275,7 @@ export default function BrumePad({ state, user, connected, notice, busy, act, co
 
   const here = mine ? brume.pos[mine.role] : null;
   const locked = busy || state.paused;
-  const canAsk = myTurn && mine.canAsk && (phase === "ask" || phase === "roll");
+  const canAsk = myTurn && phase === "ask";
   const flash = secret?.seen.findLast((seen) => seen.how === "flash");
   const flashed = myTurn && phase === "move" && brume.flash?.player === user && brume.dice?.values[0] === brume.dice?.values[1] && flash;
   const steps = brume.dice ? brume.dice.values[0] + brume.dice.values[1] : 0;
@@ -258,20 +285,21 @@ export default function BrumePad({ state, user, connected, notice, busy, act, co
     <section className="br-panel"><h2>Mode spectateur</h2><p>C’est au tour de <b>{brume.turn}</b>. Tout se passe sur la TV.</p></section>
   ) : mustShow ? (
     <section className="br-panel br-urgent">
-      <h2>{brume.ask.by} t’interroge</h2>
-      <p>Choisis la carte à montrer. Elle restera entre {brume.ask.by} et toi.</p>
+      <h2>{brume.ask.by} vérifie une hypothèse</h2>
+      <p>« {cardOf(brume.ask.cards[0]).name}, {cardOf(brume.ask.cards[1]).name}, {cardOf(brume.ask.cards[2]).name} ? » Ce n’est pas toi qu’on accuse : tu as une de ces cartes, tu dois donc en montrer une. Seulement {brume.ask.by} et toi la verrez.</p>
       <div className="br-trio">{(secret?.choices ?? []).map((id) => <Card key={id} id={id} disabled={locked} onClick={() => act("show", { card: id })} />)}</div>
     </section>
   ) : !myTurn ? (
     <section className="br-panel">
       <h2>{mine.out ? "Tu n’enquêtes plus" : `Au tour de ${brume.turn}`}</h2>
-      <p>{mine.out ? "Ton accusation était fausse. Garde ton téléphone : on peut encore t’interroger." : "Regarde la TV et complète ton carnet. On peut t’interroger à tout moment."}</p>
+      <p>{mine.out ? "Ton accusation était fausse. Garde ton téléphone : tu dois encore montrer tes cartes quand on les cite." : `Regarde la TV et complète ton carnet. Si ${brume.turn} cite une de tes cartes, ton téléphone te demandera de la montrer.`}</p>
     </section>
   ) : (
     <>
       {phase === "roll" && (
         <section className="br-panel br-urgent">
           <h2>À toi de jouer !</h2>
+          <p>Lance les dés pour rejoindre un lieu et y faire une hypothèse.</p>
           <Dice dice={null} />
           <button className="br-roll" onClick={() => act("roll")} disabled={locked}>Lancer les dés</button>
           {placeOf(here)?.dock && (
@@ -287,6 +315,7 @@ export default function BrumePad({ state, user, connected, notice, busy, act, co
       {phase === "move" && (
         <section className="br-panel">
           <div className="br-rolled"><Dice dice={brume.dice} /><h2>{steps} pas</h2></div>
+          <p>Touche le lieu où aller. Vise un lieu qui n’est pas encore rayé dans ton carnet.</p>
           {flashed && <HiddenCard key={flash.card} id={flash.card} label={`Un éclair ! Vois une carte de ${flash.from}`} />}
           <Board brume={brume} compact targets={targets} onPlace={locked ? undefined : (place) => act("move", { place })} />
           <div className="br-targets">
@@ -304,15 +333,15 @@ export default function BrumePad({ state, user, connected, notice, busy, act, co
         <section className="br-panel br-urgent">
           <h2>{secret.shown.from} te montre une carte</h2>
           <HiddenCard key={brume.ask.id} id={secret.shown.card} label="Touche pour la retourner, à l’abri des regards" />
+          <p>Elle n’est donc pas dans le coffre. Ton carnet l’a déjà rayée.</p>
         </section>
       )}
       {phase === "wrap" && brume.ask?.status === "nobody" && (
-        <section className="br-panel br-urgent"><h2>Personne ne te contredit</h2><p>Si aucune de ces cartes n’est à toi, tu tiens peut-être la solution…</p></section>
+        <section className="br-panel br-urgent"><h2>Personne ne te contredit</h2><p>Aucun autre joueur n’a ces trois cartes. Celles que tu n’as pas en main sont donc dans le coffre !</p></section>
       )}
       {phase === "wrap" && !brume.ask && <section className="br-panel"><h2>En chemin</h2><p>Tu continueras au prochain tour.</p></section>}
       {canAsk && isPlace(here) && !accusing && (
         <>
-          {phase === "roll" && <p className="center">ou enquêter ici, puisqu’on t’y a fait venir :</p>}
           <Ask key={brume.round} here={here} facts={facts} marks={marks} busy={locked} onSend={act} />
         </>
       )}
@@ -329,7 +358,7 @@ export default function BrumePad({ state, user, connected, notice, busy, act, co
     <main className="brume phone stack br-pad">
       <div className="br-me">
         {mine && <Portrait id={mine.role} />}
-        <p><b>{user}</b><span className="small">{mine ? cardOf(mine.role).name : "spectateur"}{here && isPlace(here) ? ` · ${placeOf(here).name}` : ""}</span></p>
+        <p><b>{user}</b><span className="small">{mine ? characterOf(mine.role).name : "spectateur"}{here && isPlace(here) ? ` · ${placeOf(here).name}` : ""}</span></p>
         <button className="ghost small-button" onClick={quit} disabled={busy}>Quitter</button>
       </div>
       {top}
@@ -337,13 +366,14 @@ export default function BrumePad({ state, user, connected, notice, busy, act, co
       <TimerBar deadline={brume.deadline} total={brume.total} paused={state.paused} remaining={brume.remaining} vibrate={myTurn || mustShow} questionId={`${brume.round}-${phase}`} />
       {mine && (
         <nav className="br-tabs" aria-label="Écrans">
-          {[["play", "Enquête"], ["notes", "Carnet"], ["hand", "Mes cartes"]].map(([id, label]) => (
+          {[["play", "Enquête"], ["notes", "Carnet"], ["hand", "Mes cartes"], ["rules", "Règles"]].map(([id, label]) => (
             <button key={id} aria-pressed={tab === id} className={tab === id ? "picked" : ""} onClick={() => setTab(id)}>{label}{id === "play" && tab !== "play" && (myTurn || mustShow) ? " •" : ""}</button>
           ))}
         </nav>
       )}
       {tab === "play" && (
         <>
+          {myTurn && <ol className="br-steps">{STEPS.map(([id, label]) => <li key={id} className={id === (phase === "show" ? "ask" : phase) ? "on" : ""}>{label}</li>)}</ol>}
           {play}
           <section className="br-panel br-log">
             <h3>Dernières nouvelles</h3>
@@ -351,6 +381,15 @@ export default function BrumePad({ state, user, connected, notice, busy, act, co
           </section>
         </>
       )}
+      {tab === "rules" && (
+        <section className="br-panel">
+          <h2>Comment on joue</h2>
+          {RULES}
+          <button onClick={() => setReplay(true)}>▶ Revoir la vidéo</button>
+          <button className="ghost" onClick={sound.toggle} aria-pressed={sound.on}>{sound.on ? "🔊 Son activé" : "🔇 Activer le son"}</button>
+        </section>
+      )}
+      {replay && <FilmReplay onClose={() => setReplay(false)} />}
       {tab === "notes" && <Notebook facts={facts} marks={marks} cycle={cycle} />}
       {tab === "hand" && (
         <section className="stack">

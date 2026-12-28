@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { LIGHTHOUSE, NEIGHBOURS, NODES, PLACES, SUSPECTS } from "../../../lib/game/brume/board.js";
+import { LIGHTHOUSE, NEIGHBOURS, NODES, PLACES, characterOf } from "../../../lib/game/brume/board.js";
 import { Building, Face } from "./Art.jsx";
 
 const STEP_MS = 280;
@@ -38,8 +38,7 @@ export default function Board({ brume, targets = null, onPlace, compact = false 
   const positions = usePositions(brume.pos, brume.trip);
   const turnRole = brume.players.find((player) => player.name === brume.turn)?.role;
   const spots = {};
-  for (const { id } of SUSPECTS) (spots[positions[id] ?? "phare"] ??= []).push(id);
-  const ownerOf = (role) => brume.players.find((player) => player.role === role);
+  for (const { role } of brume.players) (spots[positions[role] ?? "phare"] ??= []).push(role);
 
   return (
     <svg className="br-board" viewBox="0 0 1000 650" role={onPlace ? "group" : "img"} aria-label="Plateau : l’île et ses huit lieux">
@@ -98,7 +97,7 @@ export default function Board({ brume, targets = null, onPlace, compact = false 
           <ellipse cx="180" cy="320" rx="190" ry="28" /><ellipse cx="820" cy="385" rx="210" ry="26" /><ellipse cx="500" cy="625" rx="260" ry="26" />
         </g>
       )}
-      {SUSPECTS.map(({ id, color }) => {
+      {brume.players.map(({ role: id }) => {
         const node = NODES[positions[id] ?? "phare"];
         const group = spots[node.id];
         const at = group.indexOf(id);
@@ -107,13 +106,12 @@ export default function Board({ brume, targets = null, onPlace, compact = false 
         const dx = group.length > 1 || node.place || node.id === "phare" ? (at - (group.length - 1) / 2) * gap : 0;
         const dy = node.place ? 78 : node.id === "phare" ? 48 : -8;
         const size = compact ? 0.72 : 0.6;
-        const owner = ownerOf(id);
         return (
-          <g key={id} className="br-pawn" style={{ transform: `translate(${node.x + dx}px, ${node.y + dy}px)` }} opacity={owner ? 1 : 0.6}>
-            {id === turnRole && <circle r="27" className="br-pulse" stroke={color} />}
+          <g key={id} className="br-pawn" style={{ transform: `translate(${node.x + dx}px, ${node.y + dy}px)` }}>
+            {id === turnRole && <circle r="27" className="br-pulse" stroke={characterOf(id).color} />}
             <g transform={`scale(${size}) translate(-32 -32)`}>
               <Face id={id} />
-              <circle cx="32" cy="32" r="32" fill="none" stroke={owner ? "#fff" : color} strokeWidth="5" />
+              <circle cx="32" cy="32" r="32" fill="none" stroke="#fff" strokeWidth="5" />
             </g>
           </g>
         );

@@ -1,4 +1,4 @@
-import { cardOf } from "../../../lib/game/brume/board.js";
+import { cardOf, characterOf } from "../../../lib/game/brume/board.js";
 
 const INK = "#0c2229";
 
@@ -47,7 +47,7 @@ const FACES = {
     front: (
       <>
         <path d="M15 32c-1-14 7-20 17-20s18 6 17 20c-5-3-7-8-8-12-6 4-16 5-20 4-1 3-3 6-6 8z" fill="#b3265f" />
-        <path d="M14 42l1.5 3 3.5.500-2.5 2.5.500 3.5-3-1.5-3 1.5.500-3.5L9 45.5l3.5-.5zM50 42l1.5 3 3.5.500-2.5 2.5.500 3.5-3-1.5-3 1.5.500-3.5-2.5-2.5 3.5-.5z" fill="#ffd25e" />
+        <path d="M14 42l1.5 3 3.5.5-2.5 2.5.5 3.5-3-1.5-3 1.5.5-3.5L9 45.5l3.5-.5zM50 42l1.5 3 3.5.5-2.5 2.5.5 3.5-3-1.5-3 1.5.5-3.5-2.5-2.5 3.5-.5z" fill="#ffd25e" />
         <circle cx="22" cy="40" r="2.5" fill="#ff8fc7" /><circle cx="42" cy="40" r="2.5" fill="#ff8fc7" />
       </>
     ),
@@ -79,9 +79,63 @@ const FACES = {
   },
 };
 
+// The detectives: animals in yellow oilskins, not to be mistaken for the suspects.
+const eyes = (y, dx, r = 3) => <><circle cx={32 - dx} cy={y} r={r} fill={INK} /><circle cx={32 + dx} cy={y} r={r} fill={INK} /><circle cx={33 - dx} cy={y - 1} r="1" fill="#fff" /><circle cx={33 + dx} cy={y - 1} r="1" fill="#fff" /></>;
+const ANIMALS = {
+  loutre: (
+    <>
+      <circle cx="16" cy="20" r="5" fill="#7a4e33" /><circle cx="48" cy="20" r="5" fill="#7a4e33" /><ellipse cx="32" cy="30" rx="19" ry="18" fill="#8d5c3d" />
+      <ellipse cx="32" cy="38" rx="13" ry="9" fill="#ecd3b4" />{eyes(27, 8)}<ellipse cx="32" cy="33" rx="4.5" ry="3" fill={INK} />
+      <path d="M32 36v3q-4 4-7 1M32 39q4 4 7 1M20 37l-10-2M20 40l-9 2M44 37l10-2M44 40l9 2" stroke={INK} strokeWidth="1.5" fill="none" strokeLinecap="round" />
+    </>
+  ),
+  hibou: (
+    <>
+      <path d="M13 9l12 7h14l12-7-2 23q-2 17-17 17T15 32z" fill="#7d6242" /><circle cx="23" cy="28" r="10" fill="#f5e7c6" /><circle cx="41" cy="28" r="10" fill="#f5e7c6" />
+      <circle cx="23" cy="28" r="5.5" fill="#ffb52e" /><circle cx="41" cy="28" r="5.5" fill="#ffb52e" />{eyes(28, 9)}<path d="M28 33h8l-4 8z" fill="#e8792b" />
+    </>
+  ),
+  renard: (
+    <>
+      <path d="M12 6l14 10h12L52 6l-1 22L32 49 13 28z" fill="#e8692c" /><path d="M16 12l7 7-7 5zM48 12l-7 7 7 5z" fill="#3a2119" />
+      <path d="M14 29q12-1 18 10 6-11 18-10L32 49z" fill="#fff3e2" />{eyes(27, 8, 2.6)}<circle cx="32" cy="46" r="3.6" fill={INK} />
+    </>
+  ),
+  chat: (
+    <>
+      <path d="M13 7l13 9h12l13-9v24q-2 17-19 17T13 31z" fill="#59616f" /><path d="M17 14l6 5-6 5zM47 14l-6 5 6 5z" fill="#f0a9b8" /><path d="M32 16v8M26 17v5M38 17v5" stroke="#343a46" strokeWidth="3" strokeLinecap="round" />
+      <ellipse cx="24" cy="30" rx="5" ry="5.5" fill="#d8f06a" /><ellipse cx="40" cy="30" rx="5" ry="5.5" fill="#d8f06a" /><path d="M24 26v8M40 26v8" stroke={INK} strokeWidth="2.5" strokeLinecap="round" />
+      <path d="M29.5 36h5L32 39z" fill="#f0a9b8" /><path d="M32 39q-3 5-6 2M32 39q3 5 6 2M18 37l-9-1M18 40l-8 3M46 37l9-1M46 40l8 3" stroke="#fff" strokeWidth="1.3" fill="none" strokeLinecap="round" />
+    </>
+  ),
+  mouette: (
+    <>
+      <path d="M15 48V28q0-18 17-18t17 18v20z" fill="#fff" /><path d="M31 10q1-6 6-6-2 3 0 7z" fill="#fff" />{eyes(26, 9)}
+      <path d="M22 31q10-7 20 0l-6 10q-4 5-8 0z" fill="#ffae2b" /><path d="M23 32q9 5 18 0" stroke="#b8650d" strokeWidth="1.5" fill="none" /><circle cx="33" cy="41" r="2" fill="#d2452f" />
+    </>
+  ),
+  crapaud: (
+    <>
+      <circle cx="19" cy="17" r="9" fill="#5f9a3b" /><circle cx="45" cy="17" r="9" fill="#5f9a3b" /><ellipse cx="32" cy="33" rx="23" ry="16" fill="#6cac44" /><ellipse cx="32" cy="42" rx="16" ry="6" fill="#cfe39a" />
+      <circle cx="19" cy="17" r="5.5" fill="#fff" /><circle cx="45" cy="17" r="5.5" fill="#fff" />{eyes(17, 13)}
+      <path d="M15 34q17 10 34 0" stroke={INK} strokeWidth="2" fill="none" strokeLinecap="round" /><circle cx="29" cy="28" r="1.2" fill={INK} /><circle cx="35" cy="28" r="1.2" fill={INK} />
+    </>
+  ),
+};
+
 export function Face({ id }) {
+  const { color } = characterOf(id);
+  if (ANIMALS[id]) {
+    return (
+      <g>
+        <circle cx="32" cy="32" r="32" fill={INK} /><circle cx="32" cy="32" r="32" fill={color} opacity="0.5" />
+        <path d="M7 55q6-11 25-11t25 11a32 32 0 0 1-50 0z" fill="#ffd25e" />
+        {ANIMALS[id]}
+        <path d="M22 47l10 6 10-6" stroke="#b98a16" strokeWidth="3" fill="none" strokeLinecap="round" />
+      </g>
+    );
+  }
   const face = FACES[id];
-  const { color } = cardOf(id);
   return (
     <g>
       <circle cx="32" cy="32" r="32" fill={INK} />
@@ -101,7 +155,7 @@ export function Portrait({ id, className = "" }) {
   return (
     <svg viewBox="-2 -2 68 68" className={`br-portrait ${className}`} aria-hidden="true">
       <Face id={id} />
-      <circle cx="32" cy="32" r="32" fill="none" stroke={cardOf(id).color} strokeWidth="3" />
+      <circle cx="32" cy="32" r="32" fill="none" stroke={characterOf(id).color} strokeWidth="3" />
     </svg>
   );
 }
